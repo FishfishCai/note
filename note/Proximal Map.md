@@ -8,7 +8,7 @@ Let $f : \mathcal{E} \to \overline{\mathbb{R}}$, and $\alpha > 0$. The proximal 
 
 ::: theorem:Nonexpansiveness of the Proximal Map
 Let $f : \mathcal{E} \to \overline{\mathbb{R}}$, and $\alpha > 0$. Assume $f$ is proper, closed, and convex. $\|\operatorname{prox}_{\alpha f}(x) - \operatorname{prox}_{\alpha f}(y)\| \leq \|x - y\|$ for any $x, y \in \mathcal{E}$.
-:::
+::: ^nonexpansiveness-of-the-proximal-map
 
 *Proof.*
 Set $p := \operatorname{prox}_{\alpha f}(x)$ and $q := \operatorname{prox}_{\alpha f}(y)$. Since $\frac{x - p}{\alpha} \in \partial f(p)$ and $\frac{y - q}{\alpha} \in \partial f(q)$,
