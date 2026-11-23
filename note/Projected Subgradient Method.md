@@ -1,4 +1,4 @@
-::: definition:Projected subgradient method
+::: definition:Projected Subgradient Method
 Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathcal{X}$, and $\alpha_k > 0$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, closed, and convex, and $f$ is convex. The projected subgradient method generates the iterates $x_{k + 1} = \operatorname{proj}_{\mathcal{X}}(x_k - \alpha_kg_k)$ with $g_k \in \partial f(x_k)$, and outputs $\bar{x}_T = \frac{1}{A_T}\sum_{k = 0}^{T - 1}\alpha_kx_k$ with $A_T = \sum_{k = 0}^{T - 1}\alpha_k$, computed online by $\bar{x}_1 = x_0$ and $\bar{x}_{T + 1} = \frac{A_T}{A_{T + 1}}\bar{x}_T + \frac{\alpha_T}{A_{T + 1}}x_T$.
 :::
 

@@ -428,11 +428,11 @@ Let $A \in \mathbb{C}^{n, n}$ and $b \in \mathbb{C}^n$. Assume $A$ is nonsingula
 For $p \in P_k$, $\|p(A)\|_2 = \|Xp(\Lambda)X^{-1}\|_2 \le \kappa_2(X)\underset{\lambda \in \sigma(A)}{\max}|p(\lambda)|$. Apply the GMRES polynomial bound.
 
 ::: note
-The CG recurrence, orthogonality, subspace minimization, polynomial error bound, finite termination, and Chebyshev bound are collected in [[Conjugate Gradient]]. For complex Hermitian $A \succ 0$, the same recurrence uses the Hermitian inner product $\langle u,v\rangle = u^Hv$.
+The CG recurrence, orthogonality, subspace minimization, polynomial error bound, finite termination, and Chebyshev bound are collected in [[Conjugate Gradient Method]]. For complex Hermitian $A \succ 0$, the same recurrence uses the Hermitian inner product $\langle u,v\rangle = u^Hv$.
 :::
 
 ::: note
-For [[Conjugate Gradient#^cg-subspace-optimality|CG subspace optimality]], nested search spaces give $\lVert x_k-x^*\rVert_A \leq \lVert x_{k-1}-x^*\rVert_A$. The corresponding polynomial characterization is $\lVert x_k-x^*\rVert_A = \underset{q\in\mathcal P_k}{\min}\lVert q(A)(x_0-x^*)\rVert_A$, with $\mathcal P_k$ as in the [[Conjugate Gradient#^cg-polynomial-bound|polynomial error bound]].
+For [[Conjugate Gradient Method#^cg-subspace-optimality|CG subspace optimality]], nested search spaces give $\lVert x_k-x^*\rVert_A \leq \lVert x_{k-1}-x^*\rVert_A$. The corresponding polynomial characterization is $\lVert x_k-x^*\rVert_A = \underset{q\in\mathcal P_k}{\min}\lVert q(A)(x_0-x^*)\rVert_A$, with $\mathcal P_k$ as in the [[Conjugate Gradient Method#^cg-polynomial-bound|polynomial error bound]].
 :::
 
 ::: definition:Biorthogonal Vectors
@@ -458,7 +458,7 @@ for $j = 1,2,\ldots$, stopping before division if $u = 0$, $z = 0$, or $z^Hu = 0
 :::
 
 ::: definition:CGN
-Let $A \in \mathbb{C}^{n, n}$ and $b \in \mathbb{C}^n$. Assume $A$ is nonsingular. CGN applies [[Conjugate Gradient#^conjugate-gradient-method|CG]] to $A^HAx = A^Hb$, evaluating products as $A^H(Av)$ without forming $A^HA$.
+Let $A \in \mathbb{C}^{n, n}$ and $b \in \mathbb{C}^n$. Assume $A$ is nonsingular. CGN applies [[Conjugate Gradient Method#^conjugate-gradient-method|CG]] to $A^HAx = A^Hb$, evaluating products as $A^H(Av)$ without forming $A^HA$.
 :::
 
 ::: proposition
@@ -485,5 +485,5 @@ Let $A,M \in \mathbb{C}^{n, n}$ and $b \in \mathbb{C}^n$. Assume $A$ and $M$ are
 :::
 
 ::: note
-The preconditioned CG recurrence and error bound are given in [[Conjugate Gradient]]. For $M = C^TC \succ 0$ and $A \succ 0$, $M^{-1}A = C^{-1}(C^{-T}AC^{-1})C$, so $\kappa_2(C^{-T}AC^{-1}) = \frac{\lambda_{\max}(M^{-1}A)}{\lambda_{\min}(M^{-1}A)}$. This eigenvalue ratio need not equal $\kappa_2(M^{-1}A)$, since $M^{-1}A$ need not be symmetric.
+The preconditioned CG recurrence and error bound are given in [[Conjugate Gradient Method]]. For $M = C^TC \succ 0$ and $A \succ 0$, $M^{-1}A = C^{-1}(C^{-T}AC^{-1})C$, so $\kappa_2(C^{-T}AC^{-1}) = \frac{\lambda_{\max}(M^{-1}A)}{\lambda_{\min}(M^{-1}A)}$. This eigenvalue ratio need not equal $\kappa_2(M^{-1}A)$, since $M^{-1}A$ need not be symmetric.
 :::

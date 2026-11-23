@@ -14,7 +14,7 @@ Let $M$, $N$, and $P$ be subsets of Euclidean spaces and $f : M \to N$ and $g : 
 Let $M \subset \mathbb{R}^k$ and $N \subset \mathbb{R}^l$. A map $f : M \to N$ is a diffeomorphism if $f$ is a homeomorphism and both $f$ and $f^{-1}$ are smooth.
 :::
 
-::: definition:Smooth manifold
+::: definition:Smooth Manifold
 Let $M \subset \mathbb{R}^k$ and $m\geq 0$. $M$ is a smooth manifold of dimension $m$ if for each $x \in M$ there exists an open neighborhood $W \subset \mathbb{R}^k$ of $x$ s.t. $W \cap M$ is diffeomorphic to an open set $U \subset \mathbb{R}^m$. Here smooth manifolds are embedded in Euclidean spaces and have no boundary.
 :::
 
@@ -46,7 +46,7 @@ Let $U \subset \mathbb{R}^k$ and $V \subset \mathbb{R}^l$ be open sets and $x \i
 Let $M$ be a nonempty smooth manifold. The dimension of $M$ is uniquely determined.
 :::
 
-::: definition:Tangent space
+::: definition:Tangent Space
 Let $M \subset \mathbb{R}^k$ be a smooth manifold of dimension $m$, $x \in M$, $U \subset \mathbb{R}^m$ be open, $g : U \to \mathbb{R}^k$ be smooth, and $u \in U$. Assume $g$ parametrizes a neighborhood of $x$ in $M$ and $g(u) = x$. The tangent space of $M$ at $x$ is $TM_x = dg_u(\mathbb{R}^m)$.
 :::
 
@@ -74,19 +74,19 @@ Let $M$, $N$, and $P$ be smooth manifolds, $f : M \to N$ and $g : N \to P$ be sm
 Let $M \subset \mathbb{R}^k$ and $N \subset \mathbb{R}^l$ be smooth manifolds and $x \in M$. If $f : M \to N$ is a diffeomorphism, then $\dim M = \dim N$ and $df_x : TM_x \to TN_{f(x)}$ is an isomorphism.
 :::
 
-::: definition:Regular point
+::: definition:Regular Point
 Let $M$ and $N$ be smooth manifolds, $f : M \to N$ be smooth, and $x \in M$. The point $x$ is a regular point of $f$ if $df_x$ is surjective.
 :::
 
-::: definition:Critical point
+::: definition:Critical Point
 Let $M$ and $N$ be smooth manifolds, $f : M \to N$ be smooth, and $x \in M$. The point $x$ is a critical point of $f$ if $df_x$ is not surjective.
 :::
 
-::: definition:Regular value
+::: definition:Regular Value
 Let $M$ and $N$ be smooth manifolds, $f : M \to N$ be smooth, and $y \in N$. The point $y$ is a regular value of $f$ if $f^{-1}(y)$ contains only regular points. This includes the case $y \notin f(M)$, where $f^{-1}(y)$ is empty.
 :::
 
-::: definition:Critical value
+::: definition:Critical Value
 Let $M$ and $N$ be smooth manifolds, $f : M \to N$ be smooth, and $y \in N$. The point $y$ is a critical value of $f$ if $f^{-1}(y)$ contains at least one critical point.
 :::
 

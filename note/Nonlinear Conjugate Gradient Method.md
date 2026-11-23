@@ -22,7 +22,7 @@ Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x_0 \in \mathbb{R}^n$. Assume $f \in 
 ::: ^nonlinear-pr
 
 ::: note
-For $f(x) = \frac{1}{2}x^TAx - b^Tx$ with $A \succ 0$ and exact line searches, Fletcher–Reeves, Polak–Ribière, and PR+ coincide with [[Conjugate Gradient#^conjugate-gradient-method|Definition 7 (Conjugate Gradient Method)]]. For general $f$, if $\widetilde p_{k+1} \approx \widetilde p_k$, then Fletcher–Reeves gives $\beta_{k+1} \approx 1$ and keeps a poor direction, while Polak–Ribière gives $\beta_{k+1} \approx 0$ and restarts automatically.
+For $f(x) = \frac{1}{2}x^TAx - b^Tx$ with $A \succ 0$ and exact line searches, Fletcher–Reeves, Polak–Ribière, and PR+ coincide with [[Conjugate Gradient Method#^conjugate-gradient-method|Definition 7 (Conjugate Gradient Method)]]. For general $f$, if $\widetilde p_{k+1} \approx \widetilde p_k$, then Fletcher–Reeves gives $\beta_{k+1} \approx 1$ and keeps a poor direction, while Polak–Ribière gives $\beta_{k+1} \approx 0$ and restarts automatically.
 :::
 
 ::: definition:Restart and Descent Safeguard
@@ -30,7 +30,7 @@ Let $(x_k, p_k)$ be iterates of [[#^nonlinear-cg|Definition 1 (Nonlinear Conjuga
 :::
 
 ::: lemma:Zoutendijk Condition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$, $\mathcal{L} = \{x : f(x) \leq f(x_0)\}$ is bounded, $\nabla f$ is $L$-Lipschitz on a neighborhood of $\mathcal{L}$, every $p_k$ satisfies $\langle\widetilde p_k,p_k\rangle > 0$, and every $\alpha_k$ satisfies [[Sufficient Descent#^weak-wolfe-conditions|Definition 13 (Weak Wolfe conditions)]] with constants $c_1, c_2$. Set $x_{k+1} = x_k + \alpha_kp_k$. $\sum_{k=0}^{\infty}\frac{\langle\widetilde p_k,p_k\rangle^2}{\lVert p_k\rVert^2} < \infty$.
+Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$, $\mathcal{L} = \{x : f(x) \leq f(x_0)\}$ is bounded, $\nabla f$ is $L$-Lipschitz on a neighborhood of $\mathcal{L}$, every $p_k$ satisfies $\langle\widetilde p_k,p_k\rangle > 0$, and every $\alpha_k$ satisfies [[Sufficient Descent#^weak-wolfe-conditions|Definition 13 (Weak Wolfe Conditions)]] with constants $c_1, c_2$. Set $x_{k+1} = x_k + \alpha_kp_k$. $\sum_{k=0}^{\infty}\frac{\langle\widetilde p_k,p_k\rangle^2}{\lVert p_k\rVert^2} < \infty$.
 ::: ^nonlinear-zoutendijk
 
 *Proof.*
@@ -44,7 +44,7 @@ Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $0 < c_1 < c_
 Suppose $\lVert\widetilde p_k\rVert \geq \varepsilon > 0$ for any $k$. Set $s_k = \frac{\langle\widetilde p_k,p_k\rangle}{\lVert\widetilde p_k\rVert^2}$ and $u_k = \frac{\lVert p_k\rVert^2}{\lVert\widetilde p_k\rVert^4}$. Expanding the update gives $u_k = u_{k-1} + \frac{2s_k - 1}{\lVert\widetilde p_k\rVert^2}$, so [[#^fr-sufficient-descent|Proposition 4]] gives $u_k \leq u_{k-1} + \frac{1 + c_2}{(1 - c_2)\varepsilon^2}$, hence $u_k \leq C(k + 1)$. Then $\frac{\langle\widetilde p_k,p_k\rangle^2}{\lVert p_k\rVert^2} = \frac{s_k^2}{u_k} \geq \left(\frac{1 - 2c_2}{1 - c_2}\right)^2\frac{1}{C(k + 1)}$, whose sum diverges, contradicting [[#^nonlinear-zoutendijk|Lemma 7 (Zoutendijk Condition)]].
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$, $\mathcal{L} = \{x : f(x) \leq f(x_0)\}$ is bounded, and $\nabla f$ is Lipschitz continuous on a neighborhood of $\mathcal{L}$. Set $\{x_k\}$ and $\{p_k\}$ as the iterates of [[#^nonlinear-cg|Definition 1 (Nonlinear Conjugate Gradient Method)]] s.t. every $p_k$ satisfies $\langle\widetilde p_k,p_k\rangle > 0$, every $\alpha_k$ satisfies [[Sufficient Descent#^weak-wolfe-conditions|Definition 13 (Weak Wolfe conditions)]] with constants $c_1, c_2$, and restarts occur at infinitely many indices $k_j$. $\underset{j \to \infty}{\lim}\lVert\nabla f(x_{k_j})\rVert = 0$.
+Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$, $\mathcal{L} = \{x : f(x) \leq f(x_0)\}$ is bounded, and $\nabla f$ is Lipschitz continuous on a neighborhood of $\mathcal{L}$. Set $\{x_k\}$ and $\{p_k\}$ as the iterates of [[#^nonlinear-cg|Definition 1 (Nonlinear Conjugate Gradient Method)]] s.t. every $p_k$ satisfies $\langle\widetilde p_k,p_k\rangle > 0$, every $\alpha_k$ satisfies [[Sufficient Descent#^weak-wolfe-conditions|Definition 13 (Weak Wolfe Conditions)]] with constants $c_1, c_2$, and restarts occur at infinitely many indices $k_j$. $\underset{j \to \infty}{\lim}\lVert\nabla f(x_{k_j})\rVert = 0$.
 :::
 
 *Proof.*

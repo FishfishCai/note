@@ -1,4 +1,4 @@
-::: definition:Projected gradient method
+::: definition:Projected Gradient Method
 Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathcal{X}$, and $\alpha_k > 0$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, closed, and convex, and $f \in \mathcal{C}^1$. The projected gradient method generates the iterates $x_{k + 1} = \operatorname{proj}_{\mathcal{X}}(x_k - \alpha_k\nabla f(x_k))$.
 :::
 
@@ -90,7 +90,7 @@ $$
 $$
 so $f(x_{k + 1}) - f(x^*) \leq \left(1 - \frac{m}{L}\right)(f(x_k) - f(x^*))$.
 
-::: definition:Projected backtracking line search
+::: definition:Projected Backtracking Line Search
 Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_k \in \mathcal{X}$, $\bar{\alpha} > 0$, $\rho \in (0, 1)$, and $c \in (0, 1)$. Assume $\mathcal{X}$ is nonempty, closed, and convex, and $f \in \mathcal{C}^1$. Set $z(\alpha) = \operatorname{proj}_{\mathcal{X}}(x_k - \alpha\nabla f(x_k))$. Projected backtracking line search chooses $\alpha_k$ as the first value in $\bar{\alpha}, \rho\bar{\alpha}, \rho^2\bar{\alpha}, \ldots$ satisfying $f(z(\alpha_k)) \leq f(x_k) + c\nabla f(x_k)^T(z(\alpha_k) - x_k)$.
 :::
 
@@ -98,7 +98,7 @@ Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_
 Projected backtracking line search terminates. Since [[Projection and Separation#^projection-onto-a-closed-convex-set|Theorem 4 (Projection onto a Closed Convex Set)]] gives $\nabla f(x_k)^T(z(\alpha) - x_k) \leq -\frac{1}{\alpha}\|z(\alpha) - x_k\|^2$, the $L$-smoothness of $f$ makes the test hold whenever $\alpha \leq \frac{2(1 - c)}{L}$, so $\alpha_k \geq \min\left\{\bar{\alpha}, \frac{2\rho(1 - c)}{L}\right\}$.
 :::
 
-::: definition:Accelerated projected gradient method
+::: definition:Accelerated Projected Gradient Method
 Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathcal{X}$, $\alpha_k > 0$, and $\beta_k \geq 0$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, closed, and convex, and $f \in \mathcal{C}^1$. Set $x_{-1} = x_0$. The accelerated projected gradient method generates the iterates $y_k = x_k + \beta_k(x_k - x_{k - 1})$ and $x_{k + 1} = \operatorname{proj}_{\mathcal{X}}(y_k - \alpha_k\nabla f(y_k))$.
 :::
 

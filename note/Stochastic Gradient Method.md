@@ -1,4 +1,4 @@
-::: definition:Stochastic gradient method
+::: definition:Stochastic Gradient Method
 Let $f : \mathbb{R}^n \to \mathbb{R}$, $g : \mathbb{R}^n \times \Xi \to \mathbb{R}^n$, $x_0 \in \mathbb{R}^n$, and $\alpha_k > 0$ for $k \geq 0$. Assume $f \in \mathcal{C}^1$ and $\mathbb{E}_\xi[g(x, \xi)] = \nabla f(x)$ for any $x \in \mathbb{R}^n$. The stochastic gradient method generates the iterates $x_{k + 1} = x_k - \alpha_kg(x_k, \xi_k)$ with independent samples $\xi_k \in \Xi$.
 :::
 

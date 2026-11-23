@@ -1,5 +1,4 @@
-
-::: definition:Proximal gradient method
+::: definition:Proximal Gradient Method
 Let $f : \mathbb{R}^n \to \mathbb{R}$, $g : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$, $x_0 \in \operatorname{dom} g$, and $\alpha_k > 0$ for $k \geq 0$. Assume $f \in \mathcal{C}^1$ and $g$ is proper, closed, and convex. The proximal gradient method generates the iterates $x_{k + 1} = \underset{z \in \mathbb{R}^n}{\operatorname{argmin}}\left\{\nabla f(x_k)^T(z - x_k) + \frac{1}{2\alpha_k}\|z - x_k\|^2 + g(z)\right\}$, equivalently $x_{k + 1} = \operatorname{prox}_{\alpha_kg}(x_k - \alpha_k\nabla f(x_k))$.
 :::
 
@@ -73,7 +72,7 @@ $$
 With $\alpha = \frac{2}{m + L}$, the $\|\overline{\nabla f(x_k)}\|^2$ term vanishes and [[#^proximal-gradient-strongly-convex-rate|Proposition 5]] gives $\|x_k - x^*\| \leq \left(\frac{L - m}{L + m}\right)^k\|x_0 - x^*\|$.
 :::
  
-::: definition:Proximal point method
+::: definition:Proximal Point Method
 Let $g : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$, $x_0 \in \mathbb{R}^n$, and $\alpha_k > 0$ for $k \geq 0$. Assume $g$ is proper, closed, and convex. The proximal point method generates the iterates $x_{k + 1} = \operatorname{prox}_{\alpha_kg}(x_k)$.
 :::
 

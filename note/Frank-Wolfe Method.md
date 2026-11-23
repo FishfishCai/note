@@ -1,4 +1,4 @@
-::: definition:Frank-Wolfe method
+::: definition:Frank-Wolfe Method
 Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathcal{X}$, and $\gamma_k \in [0, 1]$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, compact, and convex, and $f \in \mathcal{C}^1$. The Frank-Wolfe method generates the iterates $v_k \in \underset{v \in \mathcal{X}}{\arg\min}\nabla f(x_k)^T v$ and $x_{k + 1} = x_k + \gamma_k(v_k - x_k)$.
 :::
 

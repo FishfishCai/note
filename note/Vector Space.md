@@ -230,7 +230,7 @@ The Loewner order is a partial order on bounded self-adjoint operators. It is no
 
 ## Example
 ### Real Vector Space
-::: definition:$l_{p}$-norm in $\mathbb{R}^{n}$
+::: definition:$l_{p}$-Norm in $\mathbb{R}^{n}$
 Let $a \in \mathbb{R}^n$. The $l_{p}$-norm in $\mathbb{R}^{n}$ is $\|a\|_{p} := \left(\sum_{i = 1}^{n}|a_{i}|^{p}\right)^{\frac{1}{p}}$ for $1 \leqslant p < \infty$, and $\|a\|_{\infty} := \underset{1 \leqslant i \leqslant n}{\max}|a_i|$.
 :::
 
@@ -291,7 +291,7 @@ Let $A \in \mathbb{R}^{n, n}$. With the standard inner product, $A$ is self-adjo
 :::
 
 ### Complex Vector Space
-::: definition:$l_{p}$-norm in $\mathbb{C}^{n}$
+::: definition:$l_{p}$-Norm in $\mathbb{C}^{n}$
 Let $a \in \mathbb{C}^n$. The $l_{p}$-norm in $\mathbb{C}^{n}$ is $\|a\|_{p} := \left(\sum_{i = 1}^{n}|a_{i}|^{p}\right)^{\frac{1}{p}}$ for $1 \leqslant p < \infty$, and $\|a\|_{\infty} := \underset{1 \leqslant i \leqslant n}{\max}|a_i|$.
 :::
 

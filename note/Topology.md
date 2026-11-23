@@ -7,11 +7,11 @@ Let $X$ be a set and $\mathcal{T} \subseteq \mathcal{P}(X)$. The family $\mathca
 The pair $(X,\mathcal{T})$ is a topological space.
 :::
 
-::: definition:Open set
+::: definition:Open Set
 Let $X$ be a topological space. The open sets in $X$ are the members of the topology.
 :::
 
-::: definition:Closed set
+::: definition:Closed Set
 Let $X$ be a topological space and $E \subset X$. $E$ is closed if its complement is open.
 :::
 
@@ -19,15 +19,15 @@ Let $X$ be a topological space and $E \subset X$. $E$ is closed if its complemen
 Let $X$ be a topological space and $E \subset X$. The closure $\overline{E}$ is the smallest closed set in $X$ which contains $E$.
 :::
 
-::: definition:F-sigma set
+::: definition:F-Sigma Set
 Let $X$ be a topological space. A subset of $X$ is an $F_\sigma$ set if it is a countable union of closed sets.
 :::
 
-::: definition:G-delta set
+::: definition:G-Delta Set
 Let $X$ be a topological space. A subset of $X$ is a $G_\delta$ set if it is a countable intersection of open sets.
 :::
 
-::: definition:Continuous function
+::: definition:Continuous Function
 Let $X$ and $Y$ be topological spaces and $f : X \to Y$. $f$ is continuous if $f^{-1}(V)$ is open in $X$ for every open $V$ in $Y$.
 :::
 
@@ -43,11 +43,11 @@ Let $X$ and $Y$ be topological spaces and $f : X \to Y$. $f$ is continuous iff $
 Let $X,Y,Z$ be topological spaces and $f : X \to Y$ and $g : Y \to Z$ be continuous. The composition $g \circ f$ is continuous.
 :::
 
-::: definition:Hausdorff space
+::: definition:Hausdorff Space
 Let $X$ be a topological space. $X$ is a Hausdorff space if for any $p, q \in X$ with $p \neq q$, $p$ has a neighborhood $U$ and $q$ has a neighborhood $V$ s.t. $U \cap V = \emptyset$.
 :::
 
-::: definition:Compact set
+::: definition:Compact Set
 Let $X$ be a topological space and $K \subset X$. $K$ is compact if every open cover of $K$ contains a finite subcover.
 :::
 
@@ -96,7 +96,7 @@ Let $X$ and $Y$ be topological spaces and $K \subset X$ compact. If $f : X \to Y
 :::
 
 ## Semicontinuity
-::: definition:Lower semicontinuous function
+::: definition:Lower Semicontinuous Function
 Let $X$ be a topological space and $f : X \to [-\infty, \infty]$. $f$ is lower semicontinuous if $\{x : f(x) > \alpha\}$ is open for every real $\alpha$.
 :::
 
@@ -104,7 +104,7 @@ Let $X$ be a topological space and $f : X \to [-\infty, \infty]$. $f$ is lower s
 The indicator of an open set is lower semicontinuous. The pointwise supremum of any family of lower semicontinuous functions is lower semicontinuous.
 :::
 
-::: definition:Upper semicontinuous function
+::: definition:Upper Semicontinuous Function
 Let $X$ be a topological space and $f : X \to [-\infty, \infty]$. $f$ is upper semicontinuous if $\{x : f(x) < \alpha\}$ is open for every real $\alpha$.
 :::
 

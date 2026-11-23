@@ -1,4 +1,4 @@
-::: definition:Gradient descent method
+::: definition:Gradient Descent Method
 Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $\alpha_k > 0$ for $k \geq 0$. Assume $f \in \mathcal{C}^1$. The gradient descent method generates the iterates $x_{k + 1} = x_k - \alpha_k\nabla f(x_k)$.
 :::
 
@@ -74,16 +74,16 @@ f(x^*) &\geq f(x_k) + \nabla f(x_k)^T(x^* - x_k) + \frac{m}{2}\|x^* - x_k\|^2 \\
 $$
 Substituting $\|\nabla f(x_k)\|^2 \geq 2m(f(x_k) - f(x^*))$ into the first inequality gives $f(x_{k + 1}) - f(x^*) \leq \left(1 - \frac{m}{L}\right)(f(x_k) - f(x^*))$.
 
-::: definition:Approximate second-order necessary point
+::: definition:Approximate Second-Order Necessary Point
 Let $f : \mathbb{R}^n \to \mathbb{R}$, $x \in \mathbb{R}^n$, and $\varepsilon_g, \varepsilon_H > 0$. Assume $f \in \mathcal{C}^2$. $x$ is an approximate second-order necessary point if $\|\nabla f(x)\| \leq \varepsilon_g$ and $\lambda_{\min}(\nabla^2 f(x)) \geq -\varepsilon_H$.
 :::
 
-::: definition:Gradient and negative-curvature descent
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $\varepsilon_g, \varepsilon_H > 0$. Assume $f \in \mathcal{C}^2$ is $L$-smooth and its Hessian is Lipschitz continuous with constant $M$. Gradient and negative-curvature descent takes $x_{k + 1} = x_k - \frac{1}{L}\nabla f(x_k)$ if $\|\nabla f(x_k)\| > \varepsilon_g$. Otherwise, compute $\lambda_k = \lambda_{\min}(\nabla^2 f(x_k))$. If $\lambda_k < -\varepsilon_H$, choose $p_k$ s.t. $\|p_k\| = 1$, $\nabla^2 f(x_k)p_k = \lambda_k p_k$, and $\nabla f(x_k)^T p_k \leq 0$, and take $x_{k + 1} = x_k + \frac{2|\lambda_k|}{M}p_k$. Otherwise, it stops at $x_k$.
+::: definition:Gradient and Negative-Curvature Method
+Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $\varepsilon_g, \varepsilon_H > 0$. Assume $f \in \mathcal{C}^2$ is $L$-smooth and its Hessian is Lipschitz continuous with constant $M$. The gradient and negative-curvature method takes $x_{k + 1} = x_k - \frac{1}{L}\nabla f(x_k)$ if $\|\nabla f(x_k)\| > \varepsilon_g$. Otherwise, compute $\lambda_k = \lambda_{\min}(\nabla^2 f(x_k))$. If $\lambda_k < -\varepsilon_H$, choose $p_k$ s.t. $\|p_k\| = 1$, $\nabla^2 f(x_k)p_k = \lambda_k p_k$, and $\nabla f(x_k)^T p_k \leq 0$, and take $x_{k + 1} = x_k + \frac{2|\lambda_k|}{M}p_k$. Otherwise, it stops at $x_k$.
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, $\bar{f} \in \mathbb{R}$, and $\varepsilon_g, \varepsilon_H > 0$. Assume $f \in \mathcal{C}^2$ is $L$-smooth, its Hessian is Lipschitz continuous with constant $M$, and $f(x) \geq \bar{f}$ for any $x \in \mathbb{R}^n$. Set $\{x_k\}$ as the gradient and negative-curvature descent iterates with tolerances $\varepsilon_g, \varepsilon_H$. $x_k$ is an approximate second-order necessary point for some integer $k \leq \frac{f(x_0) - \bar{f}}{\min\left\{\frac{\varepsilon_g^2}{2L}, \frac{2\varepsilon_H^3}{3M^2}\right\}}$.
+Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, $\bar{f} \in \mathbb{R}$, and $\varepsilon_g, \varepsilon_H > 0$. Assume $f \in \mathcal{C}^2$ is $L$-smooth, its Hessian is Lipschitz continuous with constant $M$, and $f(x) \geq \bar{f}$ for any $x \in \mathbb{R}^n$. Set $\{x_k\}$ as the gradient and negative-curvature method iterates with tolerances $\varepsilon_g, \varepsilon_H$. $x_k$ is an approximate second-order necessary point for some integer $k \leq \frac{f(x_0) - \bar{f}}{\min\left\{\frac{\varepsilon_g^2}{2L}, \frac{2\varepsilon_H^3}{3M^2}\right\}}$.
 ::: ^negative-curvature-decrease
 
 *Proof.*
@@ -100,12 +100,12 @@ f(x_{k + 1}) &\leq f(x_k) + \alpha_k\nabla f(x_k)^T p_k + \frac{\alpha_k^2}{2}\l
 $$
 Each step before stopping decreases $f$ by at least $\min\left\{\frac{\varepsilon_g^2}{2L}, \frac{2\varepsilon_H^3}{3M^2}\right\}$. Since $f(x) \geq \bar{f}$, the method stops within the stated number of steps, and it stops only at an approximate second-order necessary point.
 
-::: definition:Accelerated gradient descent
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, $\alpha_k > 0$, and $\beta_k \geq 0$ for $k \geq 0$. Assume $f \in \mathcal{C}^1$. Set $x_{-1} = x_0$. Accelerated gradient descent generates the iterates $y_k = x_k + \beta_k(x_k - x_{k - 1})$ and $x_{k + 1} = y_k - \alpha_k\nabla f(y_k)$.
+::: definition:Accelerated Gradient Method
+Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, $\alpha_k > 0$, and $\beta_k \geq 0$ for $k \geq 0$. Assume $f \in \mathcal{C}^1$. Set $x_{-1} = x_0$. The accelerated gradient method generates the iterates $y_k = x_k + \beta_k(x_k - x_{k - 1})$ and $x_{k + 1} = y_k - \alpha_k\nabla f(y_k)$.
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x^*, x_0 \in \mathbb{R}^n$. Assume $f$ is $L$-smooth and strongly convex with modulus $m$, and $x^*$ is its global minimizer. Set $\kappa = \frac{L}{m}$ and $\{x_k\}$ as the accelerated gradient descent iterates with $\alpha_k = \frac{1}{L}$ and $\beta_k = \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}$. $f(x_K) - f(x^*) \leq \frac{L + m}{2}\|x_0 - x^*\|^2\left(1 - \frac{1}{\sqrt{\kappa}}\right)^K$ for any integer $K \geq 1$. In particular, $f(x_K) - f(x^*) \leq \varepsilon$ for any $\varepsilon > 0$ and integer $K \geq \sqrt{\kappa}\ln\frac{(L + m)\|x_0 - x^*\|^2}{2\varepsilon}$.
+Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x^*, x_0 \in \mathbb{R}^n$. Assume $f$ is $L$-smooth and strongly convex with modulus $m$, and $x^*$ is its global minimizer. Set $\kappa = \frac{L}{m}$ and $\{x_k\}$ as the accelerated gradient method iterates with $\alpha_k = \frac{1}{L}$ and $\beta_k = \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}$. $f(x_K) - f(x^*) \leq \frac{L + m}{2}\|x_0 - x^*\|^2\left(1 - \frac{1}{\sqrt{\kappa}}\right)^K$ for any integer $K \geq 1$. In particular, $f(x_K) - f(x^*) \leq \varepsilon$ for any $\varepsilon > 0$ and integer $K \geq \sqrt{\kappa}\ln\frac{(L + m)\|x_0 - x^*\|^2}{2\varepsilon}$.
 :::
 
 ::: note
@@ -138,7 +138,7 @@ $$\begin{aligned} f(u_k) - f(x^*) &\leq V_k(x^*) - f(x^*) \leq (1 - q)^{k + 1}\l
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x^*, x_0 \in \mathbb{R}^n$. Assume $f$ is convex and $L$-smooth, and $x^*$ is its global minimizer. Set $\lambda_0 = 0$, $\lambda_{k + 1} = \frac{1 + \sqrt{1 + 4\lambda_k^2}}{2}$ for $k \geq 0$, and $\{x_k\}$ as the accelerated gradient descent iterates with $\alpha_k = \frac{1}{L}$, $\beta_0 = 0$, and $\beta_k = \frac{\lambda_k - 1}{\lambda_{k + 1}}$ for $k \geq 1$. $f(x_K) - f(x^*) \leq \frac{2L\|x_0 - x^*\|^2}{(K + 1)^2}$ for any integer $K \geq 1$. In particular, $f(x_K) - f(x^*) \leq \varepsilon$ for any $\varepsilon > 0$ and integer $K \geq \|x_0 - x^*\|\sqrt{\frac{2L}{\varepsilon}}$.
+Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x^*, x_0 \in \mathbb{R}^n$. Assume $f$ is convex and $L$-smooth, and $x^*$ is its global minimizer. Set $\lambda_0 = 0$, $\lambda_{k + 1} = \frac{1 + \sqrt{1 + 4\lambda_k^2}}{2}$ for $k \geq 0$, and $\{x_k\}$ as the accelerated gradient method iterates with $\alpha_k = \frac{1}{L}$, $\beta_0 = 0$, and $\beta_k = \frac{\lambda_k - 1}{\lambda_{k + 1}}$ for $k \geq 1$. $f(x_K) - f(x^*) \leq \frac{2L\|x_0 - x^*\|^2}{(K + 1)^2}$ for any integer $K \geq 1$. In particular, $f(x_K) - f(x^*) \leq \varepsilon$ for any $\varepsilon > 0$ and integer $K \geq \|x_0 - x^*\|\sqrt{\frac{2L}{\varepsilon}}$.
 :::
 
 ::: note
@@ -173,14 +173,14 @@ Letting $\gamma_{-1} \to \infty$ and using $\gamma_k = \frac{L}{\lambda_{k + 1}^
 :::
 
 ::: proposition:Regularization
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x^*, x_0 \in \mathbb{R}^n$, and $R, \varepsilon > 0$. Assume $f$ is convex and $L$-smooth, $x^*$ is its global minimizer, and $\|x_0 - x^*\| \leq R$. Set $\mu = \frac{\varepsilon}{R^2}$, $F_\mu(x) = f(x) + \frac{\mu}{2}\|x - x_0\|^2$, $\kappa_\mu = \frac{L + \mu}{\mu}$, and $\{x_k\}$ as the accelerated gradient descent iterates for $F_\mu$ with $\alpha_k = \frac{1}{L + \mu}$ and $\beta_k = \frac{\sqrt{\kappa_\mu} - 1}{\sqrt{\kappa_\mu} + 1}$. $f(x_k) - f(x^*) \leq \frac{L + 2\mu}{2}R^2\left(1 - \frac{1}{\sqrt{\kappa_\mu}}\right)^k + \frac{\varepsilon}{2}$ for any integer $k \geq 1$, and $f(x_k) - f(x^*) \leq \varepsilon$ for any integer $k \geq \sqrt{1 + \frac{LR^2}{\varepsilon}}\ln\left(2 + \frac{LR^2}{\varepsilon}\right)$.
+Let $f : \mathbb{R}^n \to \mathbb{R}$, $x^*, x_0 \in \mathbb{R}^n$, and $R, \varepsilon > 0$. Assume $f$ is convex and $L$-smooth, $x^*$ is its global minimizer, and $\|x_0 - x^*\| \leq R$. Set $\mu = \frac{\varepsilon}{R^2}$, $F_\mu(x) = f(x) + \frac{\mu}{2}\|x - x_0\|^2$, $\kappa_\mu = \frac{L + \mu}{\mu}$, and $\{x_k\}$ as the accelerated gradient method iterates for $F_\mu$ with $\alpha_k = \frac{1}{L + \mu}$ and $\beta_k = \frac{\sqrt{\kappa_\mu} - 1}{\sqrt{\kappa_\mu} + 1}$. $f(x_k) - f(x^*) \leq \frac{L + 2\mu}{2}R^2\left(1 - \frac{1}{\sqrt{\kappa_\mu}}\right)^k + \frac{\varepsilon}{2}$ for any integer $k \geq 1$, and $f(x_k) - f(x^*) \leq \varepsilon$ for any integer $k \geq \sqrt{1 + \frac{LR^2}{\varepsilon}}\ln\left(2 + \frac{LR^2}{\varepsilon}\right)$.
 :::
 
 ::: proposition:Restarting
-Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x^*, x_0 \in \mathbb{R}^n$. Assume $f$ is $L$-smooth and strongly convex with modulus $m$, and $x^*$ is its global minimizer. Set $N = \left\lceil\sqrt{\frac{8L}{m}}\right\rceil$, $z_0 = x_0$, and $z_{t + 1}$ as the $N$th accelerated gradient descent iterate started from $z_t$ with $\alpha_k = \frac{1}{L}$, $\beta_0 = 0$, and $\beta_k = \frac{\lambda_k - 1}{\lambda_{k + 1}}$, where $\lambda_0 = 0$ and $\lambda_{k + 1} = \frac{1 + \sqrt{1 + 4\lambda_k^2}}{2}$. $f(z_t) - f(x^*) \leq 2^{-t}(f(x_0) - f(x^*))$ for any integer $t \geq 0$, and $f(z_T) - f(x^*) \leq \varepsilon$ after $NT$ gradient evaluations for any $\varepsilon > 0$ and integer $T \geq \log_2\frac{f(x_0) - f(x^*)}{\varepsilon}$.
+Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x^*, x_0 \in \mathbb{R}^n$. Assume $f$ is $L$-smooth and strongly convex with modulus $m$, and $x^*$ is its global minimizer. Set $N = \left\lceil\sqrt{\frac{8L}{m}}\right\rceil$, $z_0 = x_0$, and $z_{t + 1}$ as the $N$th accelerated gradient method iterate started from $z_t$ with $\alpha_k = \frac{1}{L}$, $\beta_0 = 0$, and $\beta_k = \frac{\lambda_k - 1}{\lambda_{k + 1}}$, where $\lambda_0 = 0$ and $\lambda_{k + 1} = \frac{1 + \sqrt{1 + 4\lambda_k^2}}{2}$. $f(z_t) - f(x^*) \leq 2^{-t}(f(x_0) - f(x^*))$ for any integer $t \geq 0$, and $f(z_T) - f(x^*) \leq \varepsilon$ after $NT$ gradient evaluations for any $\varepsilon > 0$ and integer $T \geq \log_2\frac{f(x_0) - f(x^*)}{\varepsilon}$.
 :::
 
-::: theorem:Nesterov lower bound for convex functions
+::: theorem:Nesterov Lower Bound for Convex Functions
 Let $L > 0$ and integers $K \geq 1$ and $n \geq 2K + 1$. There exist $f : \mathbb{R}^n \to \mathbb{R}$ and $x^* \in \mathbb{R}^n$ s.t. $f$ is convex and $L$-smooth, $x^*$ is its global minimizer, and $f(x_K) - f(x^*) \geq \frac{3L\|x_0 - x^*\|^2}{32(K + 1)^2}$ for any sequence $\{x_k\}$ with $x_0 = 0$ and $x_{k + 1} \in \operatorname{span}\{\nabla f(x_0), \ldots, \nabla f(x_k)\}$. In particular, $f(x_K) - f(x^*) \leq \varepsilon$ requires $K + 1 \geq \|x_0 - x^*\|\sqrt{\frac{3L}{32\varepsilon}}$ for any $\varepsilon > 0$.
 :::
 
@@ -188,7 +188,7 @@ Let $L > 0$ and integers $K \geq 1$ and $n \geq 2K + 1$. There exist $f : \mathb
 With $d = 2K + 1$ and $A_d \in \mathbb{R}^{d, d}$ tridiagonal with diagonal entries $2$ and off-diagonal entries $-1$, the bound holds for $f(x) = \frac{L}{8}x^TA_dx - \frac{L}{4}e_1^Tx$ on the first $d$ coordinates, whose minimizer is $x_i^* = 1 - \frac{i}{d + 1}$ for $1 \leq i \leq d$.
 :::
 
-::: theorem:Nesterov lower bound for strongly convex functions
+::: theorem:Nesterov Lower Bound for Strongly Convex Functions
 Let $0 < m < L$, $\eta \in (0, 1)$, and an integer $K \geq 0$. Set $\kappa = \frac{L}{m}$ and $r = \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}$. There exist an integer $n$, $f : \mathbb{R}^n \to \mathbb{R}$, and $x^* \in \mathbb{R}^n$ s.t. $f$ is $L$-smooth and strongly convex with modulus $m$, $x^*$ is its global minimizer, and $f(x_K) - f(x^*) \geq (1 - \eta)\frac{m}{2}r^{2K}\|x_0 - x^*\|^2$ for any sequence $\{x_k\}$ with $x_0 = 0$ and $x_{k + 1} \in \operatorname{span}\{\nabla f(x_0), \ldots, \nabla f(x_k)\}$. In particular, $f(x_K) - f(x^*) \leq \varepsilon$ requires $K \geq \frac{\sqrt{\kappa} - 1}{4}\ln\frac{(1 - \eta)m\|x_0 - x^*\|^2}{2\varepsilon}$ for any $\varepsilon > 0$.
 :::
 

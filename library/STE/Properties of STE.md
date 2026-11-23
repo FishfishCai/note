@@ -61,10 +61,6 @@ $$
 \end{cases}
 $$
 
-::: corollary
-Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$, $d$, $D$, $T$ be as in [[#^ste-threshold-confinement|Theorem 3 (Threshold Confinement)]], and a random variable $\nu \in \{0, 1, \ldots\} \cup \{\infty\}$ with $\nu \geq \rho$. Assume the assumptions of [[#^ste-threshold-confinement|Theorem 3 (Threshold Confinement)]] only for $\rho \leq t < \nu$. Its conclusions hold for $t \leq \nu$, with $t + n - 1 \leq \nu$ in the bound on $n$.
-:::
-
 ::: theorem:Threshold Excursions
 Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$ be as in [[#^ste-slice|Definition 2 (Coordinate slice)]], $d > 0$, $D > 0$, and $\delta > 0$. Assume $\eta L \leq 1$, $p \in \Delta\mathbb{Z} + \frac{\Delta}{2}$, and a.s. $|\tau_t - p| \leq \frac{\Delta}{2} - d$ and $|\varepsilon_t| \leq D$ for any integer $t \geq \rho$. Set $T = \min\{t > \rho : s_t \neq s_\rho\}$, $T_\delta = \min\{t \geq \rho : |y_t| \geq \delta\}$, and $N_\delta = \#\{t : \rho \leq t < T,\ |y_t| \geq \delta\}$. $\mathbb{E}[T - \rho \mid \mathcal{G}_\rho] \leq \frac{|y_\rho| + \eta(L(\Delta - d) + D)}{\eta md}$ on $\{\rho < \infty\}$, and
 $$
@@ -117,11 +113,25 @@ $$
 $$
 
 ::: corollary
-Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$, $d$, $D$, $\delta$, $T$, $T_\delta$, $N_\delta$ be as in [[#^ste-threshold-excursions|Theorem 5 (Threshold Excursions)]], and a random variable $\nu \in \{0, 1, \ldots\} \cup \{\infty\}$ with $\nu \geq \rho$. Assume $\{\nu \leq t\} \in \mathcal{G}_t$ for any integer $t \geq 0$, and the assumptions of [[#^ste-threshold-excursions|Theorem 5 (Threshold Excursions)]] only for $\rho \leq t < \nu$. Its conclusions hold with $T$ replaced by $\min\{T, \nu\}$, also in $N_\delta$, and $\rho < \infty$ replaced by $\rho < \nu$.
+Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$, $d$, $D$ be as in [[#^ste-threshold-excursions|Theorem 4 (Threshold Excursions)]], an integer $k \geq 1$, and a random variable $\nu \in \{0, 1, \ldots\} \cup \{\infty\}$ with $\nu \geq \rho$. Assume $\{\nu \leq t\} \in \mathcal{G}_t$ for any integer $t \geq 0$, and the assumptions of [[#^ste-threshold-excursions|Theorem 4 (Threshold Excursions)]] only for $\rho \leq t < \nu$.
+$$
+\begin{aligned}
+\mathbb{P}\left(\underset{\rho \leq t < \nu}{\max}|y_t| \geq k\Delta \mid \mathcal{G}_\rho\right) &\leq \exp\left(-\frac{2md(k\Delta - |y_\rho|)}{\eta D^2}\right) + \mathbb{E}[\nu - \rho \mid \mathcal{G}_\rho]\exp\left(-\frac{2md(k\Delta - \eta(L(\Delta - d) + D))}{\eta D^2}\right), \\
+\mathbb{E}[\#\{t : \rho \leq t < \nu,\ |y_t| \geq k\Delta\} \mid \mathcal{G}_\rho] &\leq \left(\exp\left(-\frac{2md(k\Delta - |y_\rho|)}{\eta D^2}\right) + \mathbb{E}[\nu - \rho \mid \mathcal{G}_\rho]\exp\left(-\frac{2md(k\Delta - \eta(L(\Delta - d) + D))}{\eta D^2}\right)\right)\frac{k\Delta + \eta(L(\Delta - d) + 2D)}{\eta md}
+\end{aligned}
+$$
+on $\{\rho < \infty\}$.
 :::
 
 *Proof.*
-The bounds on $y_{t + 1}$ in the proof of [[#^ste-threshold-excursions|Theorem 5 (Threshold Excursions)]] hold for $t < \nu$, so that proof with $T$ replaced by $\min\{T, \nu\}$ gives the conclusions, where its equality for $\mathbb{P}(T_\delta < T,\ T_\delta \leq \rho + n \mid \mathcal{G}_\rho)$ becomes $\leq$.
+Set $S_0 = \rho$ and $S_{j + 1} = \min\{t > S_j : s_t \neq s_{S_j}\}$, which satisfy $\{S_j \leq t\} \in \mathcal{G}_t$ for any integer $t \geq 0$. The bounds on $y_{t + 1}$ in the proof of [[#^ste-threshold-excursions|Theorem 4 (Threshold Excursions)]] hold for $t < \nu$, so that proof with $\rho$ replaced by $S_j$, $T$ by $\min\{S_{j + 1}, \nu\}$, and $\delta$ by $k\Delta$, where the equality before Markov's inequality becomes $\leq$, gives on $\{S_j < \nu\}$ that, conditioned on $\mathcal{G}_{S_j}$, the probability of $|y_t| \geq k\Delta$ for some $S_j \leq t < \min\{S_{j + 1}, \nu\}$ is at most $\exp\left(-\frac{2md(k\Delta - |y_{S_j}|)}{\eta D^2}\right)$, and the expected number of such $t$ is at most $\exp\left(-\frac{2md(k\Delta - |y_{S_j}|)}{\eta D^2}\right)\frac{k\Delta + \eta(L(\Delta - d) + 2D)}{\eta md}$. For $j \geq 1$, $s_{S_j} \neq s_{S_j - 1}$, so the steps in the proof of [[#^ste-threshold-confinement|Theorem 3 (Threshold Confinement)]] give $|y_{S_j}| \leq \eta(L(\Delta - d) + D)$, and $S_j \geq \rho + j$ gives $\#\{j \geq 1 : S_j < \nu\} \leq \nu - \rho$. Thus
+$$
+\begin{aligned}
+\sum_{j \geq 0}\mathbb{E}\left[\mathbb{1}_{\{S_j < \nu\}}\exp\left(-\frac{2md(k\Delta - |y_{S_j}|)}{\eta D^2}\right) \mid \mathcal{G}_\rho\right] &\leq \exp\left(-\frac{2md(k\Delta - |y_\rho|)}{\eta D^2}\right) + \exp\left(-\frac{2md(k\Delta - \eta(L(\Delta - d) + D))}{\eta D^2}\right)\mathbb{E}[\#\{j \geq 1 : S_j < \nu\} \mid \mathcal{G}_\rho] \\
+&\leq \exp\left(-\frac{2md(k\Delta - |y_\rho|)}{\eta D^2}\right) + \mathbb{E}[\nu - \rho \mid \mathcal{G}_\rho]\exp\left(-\frac{2md(k\Delta - \eta(L(\Delta - d) + D))}{\eta D^2}\right),
+\end{aligned}
+$$
+and summing the two bounds over $j$ gives the conclusions.
 
 ::: theorem:Cell Confinement
 Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$ be as in [[#^ste-slice|Definition 2 (Coordinate slice)]], $d \geq 0$, and $D \geq 0$. Assume $\eta L \leq 1$, $p \in \Delta\mathbb{Z}$, and a.s. $|\tau_t - p| \leq d$ and $|\varepsilon_t| \leq D < m(\Delta - d)$ for any integer $t \geq \rho$. Set $T = \min\{t > \rho : s_t \neq s_\rho\}$. $|y_t| \leq \frac{\Delta}{2} + \eta(Ld + D)$ for any integer $t \geq T$, and
@@ -167,16 +177,39 @@ $$
 \end{cases}
 $$
 
-::: corollary
-Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$, $d$, $D$, $T$ be as in [[#^ste-cell-confinement|Theorem 7 (Cell Confinement)]], and a random variable $\nu \in \{0, 1, \ldots\} \cup \{\infty\}$ with $\nu \geq \rho$. Assume the assumptions of [[#^ste-cell-confinement|Theorem 7 (Cell Confinement)]] only for $\rho \leq t < \nu$. Its conclusions hold for $t \leq \nu$, with $t + n - 1 \leq \nu$ in the bound on $n$.
-:::
-
-::: theorem:Cell Excursions
-Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$ be as in [[#^ste-slice|Definition 2 (Coordinate slice)]], $d \in [0, \Delta)$, $D > 0$, and $\delta > \frac{\Delta}{2}$. Assume $\eta L \leq 1$, $p \in \Delta\mathbb{Z}$, and a.s. $|\tau_t - p| \leq d$ and $|\varepsilon_t| \leq D$ for any integer $t \geq \rho$. Set $T = \min\{t > \rho : s_t \neq s_\rho\}$, $T_\delta = \min\{t \geq \rho : |y_t| \geq \delta\}$, and $N_\delta = \#\{t : \rho \leq t < T,\ |y_t| \geq \delta\}$.
+::: theorem:Cell Residence
+Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$ be as in [[#^ste-slice|Definition 2 (Coordinate slice)]], $d \geq 0$, and $D > 0$. Assume $p \in \Delta\mathbb{Z}$, and a.s. $|\tau_t - p| \leq d$ and $|\varepsilon_t| \leq D$ for any integer $t \geq \rho$. Set $T = \min\{t > \rho : s_t \neq s_\rho\}$.
 $$
 \frac{\Delta}{2} - |y_\rho| \leq \eta Ld\,\mathbb{E}[T - \rho \mid \mathcal{G}_\rho] + \eta D\sqrt{\mathbb{E}[T - \rho \mid \mathcal{G}_\rho]}
 $$
-on $\{\rho < \infty,\ s_\rho = 0\}$, $\mathbb{E}[T - \rho \mid \mathcal{G}_\rho] \leq \frac{|y_\rho| - \frac{\Delta}{2} + \eta(L(\Delta + d) + D)}{\eta m(\Delta - d)}$ on $\{\rho < \infty,\ s_\rho \neq 0\}$, and
+on $\{\rho < \infty,\ s_\rho = 0\}$.
+::: ^ste-cell-residence
+
+*Proof.*
+On $\{\rho < \infty,\ s_\rho = 0\}$, $q_{t,i} = p$ for $\rho \leq t < T$, so [[#^ste-slice|Definition 2 (Coordinate slice)]] gives $|f_t'(p)| \leq L|p - \tau_t| \leq Ld$. Set $T_n = \min\{T, \rho + n\}$ and $E_n = \sum_{t = \rho}^{T_n - 1}\varepsilon_t$. Due to $y_{t + 1} = y_t - \eta f_t'(p) - \eta\varepsilon_t$ for $\rho \leq t < T$,
+$$
+|y_{T_n} - y_\rho| \leq \eta Ld(T_n - \rho) + \eta|E_n|.
+$$
+Jensen's inequality, orthogonality of the increments $\varepsilon_t$, and $|\varepsilon_t| \leq D$ give
+$$
+\begin{aligned}
+\mathbb{E}[|E_n| \mid \mathcal{G}_\rho] &\leq \sqrt{\mathbb{E}[E_n^2 \mid \mathcal{G}_\rho]} \\
+&= \sqrt{\mathbb{E}\left[\sum_{t = \rho}^{T_n - 1}\varepsilon_t^2 \mid \mathcal{G}_\rho\right]} \\
+&\leq D\sqrt{\mathbb{E}[T_n - \rho \mid \mathcal{G}_\rho]}.
+\end{aligned}
+$$
+On $\{T \leq \rho + n\}$, $s_T \neq 0$, so $|y_T| \geq \frac{\Delta}{2}$ and $|y_{T_n} - y_\rho| \geq \frac{\Delta}{2} - |y_\rho|$. Thus
+$$
+\begin{aligned}
+\left(\frac{\Delta}{2} - |y_\rho|\right)\mathbb{P}(T \leq \rho + n \mid \mathcal{G}_\rho) &\leq \mathbb{E}[|y_{T_n} - y_\rho| \mid \mathcal{G}_\rho] \\
+&\leq \eta Ld\,\mathbb{E}[T_n - \rho \mid \mathcal{G}_\rho] + \eta\mathbb{E}[|E_n| \mid \mathcal{G}_\rho] \\
+&\leq \eta Ld\,\mathbb{E}[T_n - \rho \mid \mathcal{G}_\rho] + \eta D\sqrt{\mathbb{E}[T_n - \rho \mid \mathcal{G}_\rho]}.
+\end{aligned}
+$$
+Letting $n \to \infty$, with $\mathbb{E}[T - \rho \mid \mathcal{G}_\rho] = \infty$ on $\{\mathbb{P}(T < \infty \mid \mathcal{G}_\rho) < 1\}$, gives the bound.
+
+::: theorem:Cell Excursions
+Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$ be as in [[#^ste-slice|Definition 2 (Coordinate slice)]], $d \in [0, \Delta)$, $D > 0$, and $\delta > \frac{\Delta}{2}$. Assume $\eta L \leq 1$, $p \in \Delta\mathbb{Z}$, and a.s. $|\tau_t - p| \leq d$ and $|\varepsilon_t| \leq D$ for any integer $t \geq \rho$. Set $T = \min\{t > \rho : s_t \neq s_\rho\}$, $T_\delta = \min\{t \geq \rho : |y_t| \geq \delta\}$, and $N_\delta = \#\{t : \rho \leq t < T,\ |y_t| \geq \delta\}$. $\mathbb{E}[T - \rho \mid \mathcal{G}_\rho] \leq \frac{|y_\rho| - \frac{\Delta}{2} + \eta(L(\Delta + d) + D)}{\eta m(\Delta - d)}$ on $\{\rho < \infty,\ s_\rho \neq 0\}$, and
 $$
 \begin{aligned}
 \mathbb{P}(T_\delta < T \mid \mathcal{G}_\rho) &\leq \exp\left(-\frac{2m(\Delta - d)(\delta - |y_\rho|)}{\eta D^2}\right), \\
@@ -187,40 +220,32 @@ on $\{\rho < \infty,\ s_\rho \neq 0,\ |y_\rho| < \delta\}$.
 ::: ^ste-cell-excursions
 
 *Proof.*
-On $\{\rho < \infty,\ s_\rho = 0\}$, $q_{t,i} = p$ for $\rho \leq t < T$, and the proof of [[#^ste-cell-confinement|Theorem 7 (Cell Confinement)]] gives $|f_t'(p)| \leq Ld$. Set $T_n = \min\{T, \rho + n\}$ and $M_n = \sum_{t = \rho}^{T_n - 1}\varepsilon_t$. Due to $y_{t + 1} = y_t - \eta f_t'(p) - \eta\varepsilon_t$ for $\rho \leq t < T$,
-$$
-|y_{T_n} - y_\rho| \leq \eta Ld(T_n - \rho) + \eta|M_n|.
-$$
-Jensen's inequality, orthogonality of the increments $\varepsilon_t$, and $|\varepsilon_t| \leq D$ give
-$$
-\begin{aligned}
-\mathbb{E}[|M_n| \mid \mathcal{G}_\rho] &\leq \sqrt{\mathbb{E}[M_n^2 \mid \mathcal{G}_\rho]} \\
-&= \sqrt{\mathbb{E}\left[\sum_{t = \rho}^{T_n - 1}\varepsilon_t^2 \mid \mathcal{G}_\rho\right]} \\
-&\leq D\sqrt{\mathbb{E}[T_n - \rho \mid \mathcal{G}_\rho]}.
-\end{aligned}
-$$
-On $\{T \leq \rho + n\}$, $s_T \neq 0$, so $|y_T| \geq \frac{\Delta}{2}$ and $|y_{T_n} - y_\rho| \geq \frac{\Delta}{2} - |y_\rho|$. Thus
-$$
-\begin{aligned}
-\left(\frac{\Delta}{2} - |y_\rho|\right)\mathbb{P}(T \leq \rho + n \mid \mathcal{G}_\rho) &\leq \mathbb{E}[|y_{T_n} - y_\rho| \mid \mathcal{G}_\rho] \\
-&\leq \eta Ld\,\mathbb{E}[T_n - \rho \mid \mathcal{G}_\rho] + \eta\mathbb{E}[|M_n| \mid \mathcal{G}_\rho] \\
-&\leq \eta Ld\,\mathbb{E}[T_n - \rho \mid \mathcal{G}_\rho] + \eta D\sqrt{\mathbb{E}[T_n - \rho \mid \mathcal{G}_\rho]}.
-\end{aligned}
-$$
-Letting $n \to \infty$, with $\mathbb{E}[T - \rho \mid \mathcal{G}_\rho] = \infty$ on $\{\mathbb{P}(T < \infty \mid \mathcal{G}_\rho) < 1\}$, gives the first bound.
-
-Without loss of generality, assume $s_\rho = 1$ on $\{\rho < \infty,\ s_\rho \neq 0\}$, so $T = \min\{t > \rho : y_t < \frac{\Delta}{2}\}$. For $y_t \geq \frac{\Delta}{2}$, the steps in the proof of [[#^ste-cell-confinement|Theorem 7 (Cell Confinement)]] give
+Without loss of generality, assume $s_\rho = 1$ on $\{\rho < \infty,\ s_\rho \neq 0\}$, so $T = \min\{t > \rho : y_t < \frac{\Delta}{2}\}$. For $y_t \geq \frac{\Delta}{2}$, the steps in the proof of [[#^ste-cell-confinement|Theorem 6 (Cell Confinement)]] give
 $$
 \frac{\Delta}{2} - \eta(L(\Delta + d) + D) \leq y_{t + 1} \leq y_t - \eta m(\Delta - d) - \eta\varepsilon_t.
 $$
-So the proof of [[#^ste-threshold-excursions|Theorem 5 (Threshold Excursions)]] with $p$ replaced by $p + \frac{\Delta}{2}$, $\delta$ by $\delta - \frac{\Delta}{2}$, $md$ by $m(\Delta - d)$, and $L(\Delta - d)$ by $L(\Delta + d)$ gives the other bounds.
+So the proof of [[#^ste-threshold-excursions|Theorem 4 (Threshold Excursions)]] with $p$ replaced by $p + \frac{\Delta}{2}$, $\delta$ by $\delta - \frac{\Delta}{2}$, $md$ by $m(\Delta - d)$, and $L(\Delta - d)$ by $L(\Delta + d)$ gives the bounds.
 
 ::: corollary
-Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$, $d$, $D$, $\delta$, $T$, $T_\delta$, $N_\delta$ be as in [[#^ste-cell-excursions|Theorem 9 (Cell Excursions)]], and a random variable $\nu \in \{0, 1, \ldots\} \cup \{\infty\}$ with $\nu \geq \rho$. Assume $\{\nu \leq t\} \in \mathcal{G}_t$ for any integer $t \geq 0$, and the assumptions of [[#^ste-cell-excursions|Theorem 9 (Cell Excursions)]] only for $\rho \leq t < \nu$. Its conclusions hold with $T$ replaced by $\min\{T, \nu\}$, also in $N_\delta$, $\rho < \infty$ replaced by $\rho < \nu$, and $\frac{\Delta}{2} - |y_\rho|$ replaced by $\left(\frac{\Delta}{2} - |y_\rho|\right)\mathbb{P}(T \leq \nu \mid \mathcal{G}_\rho)$.
+Let $\{w_t\}$, $i$, $m$, $L$, $\rho$, $p$, $d$, $D$ be as in [[#^ste-cell-excursions|Theorem 8 (Cell Excursions)]], an integer $k \geq 1$, and a random variable $\nu \in \{0, 1, \ldots\} \cup \{\infty\}$ with $\nu \geq \rho$. Assume $\{\nu \leq t\} \in \mathcal{G}_t$ for any integer $t \geq 0$, and the assumptions of [[#^ste-cell-excursions|Theorem 8 (Cell Excursions)]] only for $\rho \leq t < \nu$.
+$$
+\begin{aligned}
+\mathbb{P}\left(\underset{\rho \leq t < \nu}{\max}|y_t| \geq \left(k + \frac{1}{2}\right)\Delta \mid \mathcal{G}_\rho\right) &\leq \mathbb{1}_{\{s_\rho \neq 0\}}\exp\left(-\frac{2m(\Delta - d)\left(\left(k + \frac{1}{2}\right)\Delta - |y_\rho|\right)}{\eta D^2}\right) + \mathbb{E}[\nu - \rho \mid \mathcal{G}_\rho]\exp\left(-\frac{2m(\Delta - d)(k\Delta - \eta(Ld + D))}{\eta D^2}\right), \\
+\mathbb{E}\left[\#\left\{t : \rho \leq t < \nu,\ |y_t| \geq \left(k + \frac{1}{2}\right)\Delta\right\} \mid \mathcal{G}_\rho\right] &\leq \left(\mathbb{1}_{\{s_\rho \neq 0\}}\exp\left(-\frac{2m(\Delta - d)\left(\left(k + \frac{1}{2}\right)\Delta - |y_\rho|\right)}{\eta D^2}\right) + \mathbb{E}[\nu - \rho \mid \mathcal{G}_\rho]\exp\left(-\frac{2m(\Delta - d)(k\Delta - \eta(Ld + D))}{\eta D^2}\right)\right)\frac{k\Delta + \eta(L(\Delta + d) + 2D)}{\eta m(\Delta - d)}
+\end{aligned}
+$$
+on $\{\rho < \infty\}$.
 :::
 
 *Proof.*
-The bounds on $f_t'(p)$ and $y_{t + 1}$ in the proof of [[#^ste-cell-excursions|Theorem 9 (Cell Excursions)]] hold for $t < \nu$, so that proof with $T$ replaced by $\min\{T, \nu\}$ gives the conclusions, where $\{T \leq \rho + n\}$ becomes $\{T \leq \min\{\nu, \rho + n\}\}$, and the equality for $\mathbb{P}(T_\delta < T,\ T_\delta \leq \rho + n \mid \mathcal{G}_\rho)$ becomes $\leq$.
+Set $S_0 = \rho$ and $S_{j + 1} = \min\{t > S_j : s_t \neq s_{S_j}\}$, which satisfy $\{S_j \leq t\} \in \mathcal{G}_t$ for any integer $t \geq 0$. On $\{s_{S_j} = 0\}$, $|y_t| \leq \frac{\Delta}{2}$ for $S_j \leq t < S_{j + 1}$. The bounds on $y_{t + 1}$ in the proof of [[#^ste-cell-excursions|Theorem 8 (Cell Excursions)]] hold for $t < \nu$, so that proof with $\rho$ replaced by $S_j$, $T$ by $\min\{S_{j + 1}, \nu\}$, and $\delta$ by $\left(k + \frac{1}{2}\right)\Delta$, where the equality before Markov's inequality becomes $\leq$, gives on $\{S_j < \nu,\ s_{S_j} \neq 0\}$ that, conditioned on $\mathcal{G}_{S_j}$, the probability of $|y_t| \geq \left(k + \frac{1}{2}\right)\Delta$ for some $S_j \leq t < \min\{S_{j + 1}, \nu\}$ is at most $\exp\left(-\frac{2m(\Delta - d)\left(\left(k + \frac{1}{2}\right)\Delta - |y_{S_j}|\right)}{\eta D^2}\right)$, and the expected number of such $t$ is at most $\exp\left(-\frac{2m(\Delta - d)\left(\left(k + \frac{1}{2}\right)\Delta - |y_{S_j}|\right)}{\eta D^2}\right)\frac{k\Delta + \eta(L(\Delta + d) + 2D)}{\eta m(\Delta - d)}$. For $j \geq 1$, $s_{S_j} \neq s_{S_j - 1}$, so the steps in the proof of [[#^ste-cell-confinement|Theorem 6 (Cell Confinement)]] give $|y_{S_j}| \leq \frac{\Delta}{2} + \eta(Ld + D)$, and $S_j \geq \rho + j$ gives $\#\{j \geq 1 : S_j < \nu\} \leq \nu - \rho$. Thus
+$$
+\begin{aligned}
+\sum_{j \geq 0}\mathbb{E}\left[\mathbb{1}_{\{S_j < \nu,\ s_{S_j} \neq 0\}}\exp\left(-\frac{2m(\Delta - d)\left(\left(k + \frac{1}{2}\right)\Delta - |y_{S_j}|\right)}{\eta D^2}\right) \mid \mathcal{G}_\rho\right] &\leq \mathbb{1}_{\{s_\rho \neq 0\}}\exp\left(-\frac{2m(\Delta - d)\left(\left(k + \frac{1}{2}\right)\Delta - |y_\rho|\right)}{\eta D^2}\right) + \exp\left(-\frac{2m(\Delta - d)(k\Delta - \eta(Ld + D))}{\eta D^2}\right)\mathbb{E}[\#\{j \geq 1 : S_j < \nu\} \mid \mathcal{G}_\rho] \\
+&\leq \mathbb{1}_{\{s_\rho \neq 0\}}\exp\left(-\frac{2m(\Delta - d)\left(\left(k + \frac{1}{2}\right)\Delta - |y_\rho|\right)}{\eta D^2}\right) + \mathbb{E}[\nu - \rho \mid \mathcal{G}_\rho]\exp\left(-\frac{2m(\Delta - d)(k\Delta - \eta(Ld + D))}{\eta D^2}\right),
+\end{aligned}
+$$
+and summing the two bounds over $j$ gives the conclusions.
 
 ::: note
 $|f_t'(v) - f_s'(v)| \leq \sum_{j \neq i}\kappa_{ij}\frac{|q_{t,j} - q_{s,j}|}{\Delta_j}$ for any integers $s, t \geq 0$ and $v \in \Delta\mathbb{Z}$, where $\kappa_{ij} = \underset{z \in \Lambda}{\sup}|\partial_i f(z + \Delta_je_j) - \partial_i f(z)|$. If some $v \in \Delta\mathbb{Z}$ lies between $\tau_s$ and $\tau_t$, [[#^ste-slice|Definition 2 (Coordinate slice)]] at $v$ gives $|\tau_t - \tau_s| \leq \frac{1}{m}\sum_{j \neq i}\kappa_{ij}\frac{|q_{t,j} - q_{s,j}|}{\Delta_j}$.
