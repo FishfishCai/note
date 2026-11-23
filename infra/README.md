@@ -28,7 +28,7 @@ trainer.train(max_steps=max_steps, train_step=train_step, train_loader=train_loa
 ```
 
 ```python
-def train_step(models, batch, update):       # one iteration
+def train_step(models, batch, update):       # one batch
     pred = models["decoder"](models["encoder"](batch["x"]))
     update(mse(pred, batch["x"]))            # backward, clip, step, schedule, zero the gradients
     return {"pred": pred.detach(), "x": batch["x"]}   # keyword arguments of every train metric
@@ -40,9 +40,11 @@ def eval_step(models, batch):
 ## Rules
 
 - `update(loss)` steps every optimizer. `update(loss, ["d"])` steps only the named ones, with
-  gradients reaching only their parameters. An iteration may call it any number of times.
-- `update(loss, ["d"], accumulate=True)` only adds gradients. A later call on the same optimizers
-  applies them, within the iteration or across iterations. Scale each loss yourself.
+  gradients reaching only their parameters. A call of `train_step` may call it any number of times.
+- `update(loss, accumulate=4)` accumulates: each call adds the gradient of `loss / 4` and the
+  fourth applies them. Calls of `train_step` that leave gradients waiting form one step with the
+  call that applies them, so `max_steps`, the intervals, and `step_N.pth` count updates, while
+  `train_step` and the train metrics still run once per batch.
 - Each `update` takes a loss from its own forward pass.
 - `train_loader` is iterated again when exhausted, so it is never a one-shot iterator.
 - With several processes, an `eval_step` over a `DataLoader` returns only tensors whose first
@@ -50,7 +52,7 @@ def eval_step(models, batch):
 - A scheduler has the name of the optimizer it follows and steps once per update of it.
 - A parameter in no optimizer takes no gradient. A model with no parameter in any optimizer is
   frozen and stays in evaluation mode.
-- An average of a model moves once per iteration that updates the model. Evaluation uses the
+- An average of a model moves once per step that updates the model. Evaluation uses the
   average of every model that has one.
 - `config_path` ending in `.pth` resumes the whole run. With no `optimizer` it only evaluates,
   on the averages the checkpoint stores.

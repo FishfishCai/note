@@ -129,7 +129,7 @@ class Trainer:
             Default is None.
         ema_decay : Dict[str, float] | None
             Decay per model name of the exponential moving average of its weights, updated
-            after each iteration that updates the model, stored in checkpoints, and used
+            after each step that updates the model, stored in checkpoints, and used
             for evaluation. Models left out keep no average. Default is None.
         seed : int
             Base seed for Python, NumPy, and torch. Each process is offset by its rank so
@@ -210,7 +210,7 @@ class Trainer:
 
         self._loaders: Dict[DataLoader, DataLoader] = {}
         self._stepped: Set[str] = set()
-        self._pending: Dict[str, Any] = {}
+        self._pending: Dict[str, Tuple[Any, int]] = {}
         self._window_loss: Dict[str, Any] = {}
         self._window_updates: Dict[str, int] = {}
         self._train_mode()
@@ -233,9 +233,10 @@ class Trainer:
         save_interval: int = 1000,
     ) -> None:
         """
-        Train until ``max_steps`` iterations, logging, evaluating, and saving on schedule.
+        Train until ``max_steps`` steps, logging, evaluating, and saving on schedule.
 
-        A step is one call of ``train_step``. Each of the three intervals also fires on the
+        A step is one call of ``train_step``, or as many calls as it takes to apply every
+        gradient they accumulate, one batch per call. Each of the three intervals also fires on the
         final step.
 
         Parameters
@@ -244,7 +245,7 @@ class Trainer:
             Global step at which training stops, counted from zero across resumes.
         train_step : TrainStepFn
             Callable receiving the named models, one batch, and ``Trainer.update``. It
-            computes each loss and passes it to ``update`` in the order the iteration
+            computes each loss and passes it to ``update`` in the order the step
             requires, then returns a dict forwarded to ``train_metrics``.
         train_loader : Iterable[Any]
             Any iterable of batches. A finite one is iterated again when exhausted, so it
@@ -321,6 +322,9 @@ class Trainer:
                 result = train_step(self.models, to_device(batch, self.device), self.update)
             for metric in train_metrics.values():
                 metric.update(**result)
+            # Gradients still waiting to be applied mean the step continues on the next batch.
+            if self._pending:
+                continue
             self._update_ema()
             self.step += 1
             last = self.step >= max_steps
@@ -356,7 +360,7 @@ class Trainer:
         self,
         loss: torch.Tensor,
         optimizers: Sequence[str] | None = None,
-        accumulate: bool = False,
+        accumulate: int = 1,
     ) -> None:
         """
         Apply one loss to a set of optimizers, the only way a training step changes weights.
@@ -373,10 +377,11 @@ class Trainer:
         optimizers : Sequence[str] | None
             Names of the optimizers this loss updates, whose parameters must not overlap
             within one update. All optimizers when omitted. Default is None.
-        accumulate : bool
-            Whether to stop after the backward pass, leaving the gradients for a later
-            call on the same optimizers to add to and apply. The losses of the calls sum
-            into the one the update logs, so each is scaled by the caller. Default is False.
+        accumulate : int
+            Number of calls on the same optimizers that share one update. Each call adds the
+            gradient of ``loss / accumulate``, and the last one applies the sum, which is the
+            mean loss the update logs. The calls may lie in one call of the training step or
+            in consecutive ones, which then form a single step. Default is 1.
         """
         names = sorted(self.optimizers if optimizers is None else optimizers)
         label = "loss" if len(names) == len(self.optimizers) else "loss/" + "+".join(names)
@@ -387,11 +392,13 @@ class Trainer:
         scaler = self.accelerator.scaler
         # The step runs under mixed-precision casting, which the backward pass and the updates leave.
         with torch.autocast(self.device.type, enabled=False):
+            loss = loss / accumulate
             (loss if scaler is None else scaler.scale(loss)).backward(
                 inputs=[param for name in names for param in self._params[name]]
             )
-            self._pending[label] = self._pending.get(label, 0.0) + loss.detach()
-            if accumulate:
+            total, n_calls = self._pending.get(label, (0.0, 0))
+            self._pending[label] = (total + loss.detach(), n_calls + 1)
+            if n_calls + 1 < accumulate:
                 return
             for name in names:
                 built = self.optimizers[name]
@@ -410,7 +417,7 @@ class Trainer:
                         nn.utils.clip_grad_norm_(self._params[name], max_norm)
                     scaler.step(built)
                 built.zero_grad(set_to_none=True)
-        self._window_loss[label] = self._window_loss.get(label, 0.0) + self._pending.pop(label)
+        self._window_loss[label] = self._window_loss.get(label, 0.0) + self._pending.pop(label)[0]
         self._window_updates[label] = self._window_updates.get(label, 0) + 1
         if scaler is not None:
             # The scale falls exactly when the scaler skipped the step, which leaves the weights unchanged.
@@ -688,7 +695,7 @@ class Trainer:
     def _update_ema(
         self,
     ) -> None:
-        """Move the moving average of every model this iteration updated toward its weights and copy its buffers."""
+        """Move the moving average of every model this step updated toward its weights and copy its buffers."""
         for name, ema in self._ema_modules.items():
             if self._stepped.isdisjoint(self._owners[name]):
                 continue
