@@ -5,9 +5,9 @@ and
 $$f(x + p) = f(x) + \nabla f(x + t p)^T p \text{ for some } t \in (0, 1).$$
 Assume $f \in \mathcal{C}^2$.
 $$\nabla f(x + p) = \nabla f(x) + \int_0^1 \nabla^2 f(x + t p) p \, dt,$$
-$$f(x + p) = f(x) + \nabla f(x)^T p + \frac{1}{2} p^T \nabla^2 f(x + t p) p \text{ for some } t \in (0, 1)$$
-and
 $$f(x + p) = f(x) + \nabla f(x)^T p + \int_0^1 (1 - t)p^T \nabla^2 f(x + tp)p \, dt.$$
+and thus
+$$f(x + p) = f(x) + \nabla f(x)^T p + \frac{1}{2} p^T \nabla^2 f(x + t p) p \text{ for some } t \in (0, 1)$$
 :::
 
 ::: corollary

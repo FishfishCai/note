@@ -19,7 +19,11 @@ Let $f : \mathbb{R}^n \to \mathbb{R}$, $x^* \in \mathbb{R}^n$, and $\{x_k\}$ be 
 ::: ^sufficient-decrease-convex-rate
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x^* \in \mathbb{R}^n$, and $\{x_k\}$ be a sequence in $\mathbb{R}^n$. Assume $f \in \mathcal{C}^1$ has Polyak-Łojasiewicz condition with constant $m$, $x^*$ is its global minimizer, $\{x_k\}$ has the sufficient decrease property with constant $\beta$, and $0 < m\beta \leq 1$. $f(x_T) - f(x^*) \leq (1 - m\beta)^T(f(x_0) - f(x^*))$. In particular, $f(x_T) - f(x^*) \leq \varepsilon$ for any $\varepsilon > 0$ and integer $T \geq \frac{1}{m\beta}\ln\frac{f(x_0) - f(x^*)}{\varepsilon}$.
+Let $f : \mathbb{R}^n \to \mathbb{R}$, $x^* \in \mathbb{R}^n$, and $\{x_k\}$ be a sequence in $\mathbb{R}^n$. Assume $f \in \mathcal{C}^1$ is strongly convex with modulus $m$, $x^*$ is its global minimizer, $\{x_k\}$ has the sufficient decrease property with constant $\beta$, and $m\beta \leq 1$. $f(x_T) - f(x^*) \leq (1 - m\beta)^T(f(x_0) - f(x^*))$. In particular, $f(x_T) - f(x^*) \leq \varepsilon$ for any $\varepsilon > 0$ and integer $T \geq \frac{1}{m\beta}\ln\frac{f(x_0) - f(x^*)}{\varepsilon}$.
+::: ^sufficient-decrease-strongly-convex-rate
+
+::: note
+The same bound of [[#^sufficient-decrease-strongly-convex-rate|Proposition 6]] holds under the Polyak-Łojasiewicz condition.
 :::
 
 ::: definition:Line-Search Direction Conditions
@@ -54,9 +58,20 @@ Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, $\alpha > 0$
 Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, and $\alpha_k > 0$. Assume $f$ is $L$-smooth, $d_k$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_1, \gamma_2$, and $\alpha_k$ satisfies the weak Wolfe conditions with constants $c_1, c_2$. Set $x_{k + 1} = x_k + \alpha_k d_k$. $f(x_{k + 1}) \leq f(x_k) - \frac{c_1(1 - c_2)\varepsilon^2}{L}\|\nabla f(x_k)\|^2$. The sequence has the sufficient decrease property with constant $\beta = \frac{2c_1(1 - c_2)\varepsilon^2}{L}$.
 ::: ^weak-wolfe-decrease
 
+::: proposition
+Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$, $\nabla f(x_k)^T d_k < 0$, and $f$ is bounded below along the ray $x_k + \alpha d_k$ for $\alpha > 0$. There exists an open interval in $(0, \infty)$ s.t. every $\alpha$ in it satisfies the weak Wolfe conditions.
+:::
+
+*Proof.*
+Since $f(x_k + \alpha d_k) = f(x_k) + \alpha\nabla f(x_k)^T d_k + o(\alpha)$, $\nabla f(x_k)^T d_k < 0$, and $c_1 < 1$, the first condition holds strictly for small $\alpha > 0$, and since $f$ is bounded below along the ray, it fails for large $\alpha$. Let $\alpha_1 > 0$ be the smallest $\alpha$ with equality in the first condition, so the first condition holds strictly on $(0, \alpha_1)$. The mean value theorem gives $\alpha_2 \in (0, \alpha_1)$ s.t.
+$$
+\nabla f(x_k + \alpha_2 d_k)^T d_k = \frac{f(x_k + \alpha_1 d_k) - f(x_k)}{\alpha_1} = c_1\nabla f(x_k)^T d_k > c_2\nabla f(x_k)^T d_k.
+$$
+By continuity of $\nabla f$, both conditions hold on an open interval around $\alpha_2$.
+
 ::: definition:Strong Wolfe Conditions
 Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, $\alpha > 0$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$ and $\nabla f(x_k)^T d_k < 0$. $\alpha$ satisfies the strong Wolfe conditions if $f(x_k + \alpha d_k) \leq f(x_k) + c_1\alpha\nabla f(x_k)^T d_k$ and $|\nabla f(x_k + \alpha d_k)^T d_k| \leq c_2|\nabla f(x_k)^T d_k|$.
-:::
+::: ^strong-wolfe-conditions
 
 ::: note
 A steplength satisfying the strong Wolfe conditions also satisfies the weak Wolfe conditions with the same constants, so [[#^weak-wolfe-decrease|Proposition 14]] gives the same sufficient decrease property with constant $\beta = \frac{2c_1(1 - c_2)\varepsilon^2}{L}$.
