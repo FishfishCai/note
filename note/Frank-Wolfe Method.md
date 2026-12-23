@@ -1,61 +1,61 @@
 ::: definition:Frank-Wolfe Method
-Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathcal{X}$, and $\gamma_k \in [0, 1]$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, compact, and convex, and $f \in \mathcal{C}^1$. The Frank-Wolfe method generates the iterates $v_k \in \underset{v \in \mathcal{X}}{\arg\min}\nabla f(x_k)^T v$ and $x_{k + 1} = x_k + \gamma_k(v_k - x_k)$.
+Let $\mathcal{X} \subseteq \mathbb{R}^{n}$, $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{0} \in \mathcal{X}$, and $\gamma_{k} \in [0, 1]$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, compact, and convex, and $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$. The Frank-Wolfe method generates the iterates $\mathbf{v}_{k} \in \underset{\mathbf{v} \in \mathcal{X}}{\operatorname{argmin}}\nabla f(\mathbf{x}_{k})^{T} \mathbf{v}$ and $\mathbf{x}_{k + 1} = \mathbf{x}_{k} + \gamma_{k}(\mathbf{v}_{k} - \mathbf{x}_{k})$.
 :::
 
 ::: lemma
-Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x^*, x_0 \in \mathcal{X}$, and $\gamma_k \in [0, 1]$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, compact, and convex, $f$ is convex and $L$-smooth, and $x^*$ solves $\underset{x \in \mathcal{X}}{\min} f(x)$. Set $D = \underset{x, y \in \mathcal{X}}{\max}\|x - y\|$ and $\{x_k\}$ as the Frank-Wolfe iterates with steplengths $\gamma_k$. $f(x_{k + 1}) - f(x^*) \leq (1 - \gamma_k)(f(x_k) - f(x^*)) + \frac{LD^2}{2}\gamma_k^2$ for any integer $k \geq 0$.
+Let $\mathcal{X} \subseteq \mathbb{R}^{n}$, $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathcal{X}$, and $\gamma_{k} \in [0, 1]$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, compact, and convex, $f$ is convex and $L$-smooth, and $\mathbf{x}_{*}$ solves $\underset{\mathbf{x} \in \mathcal{X}}{\min} f(\mathbf{x})$. Set $D := \underset{\mathbf{x}, \mathbf{y} \in \mathcal{X}}{\max}\lVert \mathbf{x} - \mathbf{y}\rVert_{2}$ and $\{\mathbf{x}_{k}\}$ as the Frank-Wolfe iterates with steplengths $\gamma_{k}$. For any integer $k \geq 0$, $f(\mathbf{x}_{k + 1}) - f(\mathbf{x}_{*}) \leq (1 - \gamma_{k})(f(\mathbf{x}_{k}) - f(\mathbf{x}_{*})) + \frac{LD^{2}}{2}\gamma_{k}^{2}$.
 ::: ^frank-wolfe-recurrence
 
 *Proof.*
-Smoothness and $\|v_k - x_k\| \leq D$ give
+Smoothness and $\lVert \mathbf{v}_{k} - \mathbf{x}_{k}\rVert_{2} \leq D$ give
 $$
-f(x_{k + 1}) \leq f(x_k) + \gamma_k\nabla f(x_k)^T(v_k - x_k) + \frac{L\gamma_k^2}{2}\|v_k - x_k\|^2 \leq f(x_k) + \gamma_k\nabla f(x_k)^T(v_k - x_k) + \frac{LD^2}{2}\gamma_k^2.
+f(\mathbf{x}_{k + 1}) \leq f(\mathbf{x}_{k}) + \gamma_{k}\nabla f(\mathbf{x}_{k})^{T}(\mathbf{v}_{k} - \mathbf{x}_{k}) + \frac{L\gamma_{k}^{2}}{2}\lVert \mathbf{v}_{k} - \mathbf{x}_{k}\rVert_{2}^{2} \leq f(\mathbf{x}_{k}) + \gamma_{k}\nabla f(\mathbf{x}_{k})^{T}(\mathbf{v}_{k} - \mathbf{x}_{k}) + \frac{LD^{2}}{2}\gamma_{k}^{2}.
 $$
-Since $v_k$ minimizes $\nabla f(x_k)^T v$ over $\mathcal{X}$, convexity gives
+Since $\mathbf{v}_{k}$ minimizes $\nabla f(\mathbf{x}_{k})^{T} \mathbf{v}$ over $\mathcal{X}$, convexity gives
 $$
-\nabla f(x_k)^T(v_k - x_k) \leq \nabla f(x_k)^T(x^* - x_k) \leq f(x^*) - f(x_k).
+\nabla f(\mathbf{x}_{k})^{T}(\mathbf{v}_{k} - \mathbf{x}_{k}) \leq \nabla f(\mathbf{x}_{k})^{T}(\mathbf{x}_{*} - \mathbf{x}_{k}) \leq f(\mathbf{x}_{*}) - f(\mathbf{x}_{k}).
 $$
-Substituting this bound and subtracting $f(x^*)$ gives
+Substituting this bound and subtracting $f(\mathbf{x}_{*})$ gives
 $$
-f(x_{k + 1}) - f(x^*) \leq f(x_k) - f(x^*) - \gamma_k(f(x_k) - f(x^*)) + \frac{LD^2}{2}\gamma_k^2 = (1 - \gamma_k)(f(x_k) - f(x^*)) + \frac{LD^2}{2}\gamma_k^2.
+f(\mathbf{x}_{k + 1}) - f(\mathbf{x}_{*}) \leq f(\mathbf{x}_{k}) - f(\mathbf{x}_{*}) - \gamma_{k}(f(\mathbf{x}_{k}) - f(\mathbf{x}_{*})) + \frac{LD^{2}}{2}\gamma_{k}^{2} = (1 - \gamma_{k})(f(\mathbf{x}_{k}) - f(\mathbf{x}_{*})) + \frac{LD^{2}}{2}\gamma_{k}^{2}.
 $$
 
 ::: proposition
-Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, and $x^*, x_0 \in \mathcal{X}$. Assume $\mathcal{X}$ is nonempty, compact, and convex, $f$ is convex and $L$-smooth, and $x^*$ solves $\underset{x \in \mathcal{X}}{\min} f(x)$. Set $D = \underset{x, y \in \mathcal{X}}{\max}\|x - y\|$ and $\{x_k\}$ as the Frank-Wolfe iterates with $\gamma_k = \frac{2}{k + 2}$. $f(x_k) - f(x^*) \leq \frac{2LD^2}{k + 2}$ for any integer $k \geq 1$.
+Let $\mathcal{X} \subseteq \mathbb{R}^{n}$, $f : \mathbb{R}^{n} \to \mathbb{R}$, and $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathcal{X}$. Assume $\mathcal{X}$ is nonempty, compact, and convex, $f$ is convex and $L$-smooth, and $\mathbf{x}_{*}$ solves $\underset{\mathbf{x} \in \mathcal{X}}{\min} f(\mathbf{x})$. Set $D := \underset{\mathbf{x}, \mathbf{y} \in \mathcal{X}}{\max}\lVert \mathbf{x} - \mathbf{y}\rVert_{2}$ and $\{\mathbf{x}_{k}\}$ as the Frank-Wolfe iterates with $\gamma_{k} := \frac{2}{k + 2}$. For any integer $k \geq 1$, $f(\mathbf{x}_{k}) - f(\mathbf{x}_{*}) \leq \frac{2LD^{2}}{k + 2}$.
 :::
 
 *Proof.*
-This follows by induction on $k$ from [[#^frank-wolfe-recurrence|Lemma 2]], since $\gamma_0 = 1$ gives $f(x_1) - f(x^*) \leq \frac{LD^2}{2}$.
+This follows by induction on $k$ from [[#^frank-wolfe-recurrence|Lemma 2]], since $\gamma_{0} = 1$ gives $f(\mathbf{x}_{1}) - f(\mathbf{x}_{*}) \leq \frac{LD^{2}}{2}$.
 
 ::: lemma
-Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathcal{X}$, and $a_k > 0$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, compact, and convex, and $f$ is $L$-smooth. Set $D = \underset{x, y \in \mathcal{X}}{\max}\|x - y\|$, $A_k = \sum_{i = 0}^{k} a_i$, $\{x_k\}$ and $\{v_k\}$ as the Frank-Wolfe iterates with $\gamma_k = \frac{a_k}{A_k}$, $\ell_k = f(x_k) + \nabla f(x_k)^T(v_k - x_k)$, $B_k = \frac{1}{A_k}\sum_{i = 0}^{k} a_i\ell_i$, and $H_k = f(x_{k + 1}) - B_k$. $H_k \leq \frac{LD^2}{2A_k}\sum_{i = 0}^{k}\frac{a_i^2}{A_i}$ for any integer $k \geq 0$.
+Let $\mathcal{X} \subseteq \mathbb{R}^{n}$, $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{0} \in \mathcal{X}$, and $a_{k} > 0$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, compact, and convex, and $f$ is $L$-smooth. Set $D := \underset{\mathbf{x}, \mathbf{y} \in \mathcal{X}}{\max}\lVert \mathbf{x} - \mathbf{y}\rVert_{2}$, $A_{k} := \sum_{i = 0}^{k} a_{i}$, $\{\mathbf{x}_{k}\}$ and $\{\mathbf{v}_{k}\}$ as the Frank-Wolfe iterates with $\gamma_{k} := \frac{a_{k}}{A_{k}}$, $\ell_{k} := f(\mathbf{x}_{k}) + \nabla f(\mathbf{x}_{k})^{T}(\mathbf{v}_{k} - \mathbf{x}_{k})$, $B_{k} := \frac{1}{A_{k}}\sum_{i = 0}^{k} a_{i}\ell_{i}$, and $H_{k} := f(\mathbf{x}_{k + 1}) - B_{k}$. For any integer $k \geq 0$, $H_{k} \leq \frac{LD^{2}}{2A_{k}}\sum_{i = 0}^{k}\frac{a_{i}^{2}}{A_{i}}$.
 ::: ^weighted-gap-bound
 
 *Proof.*
-For $k \geq 1$, $A_k = A_{k - 1} + a_k$ gives
+For $k \geq 1$, $A_{k} = A_{k - 1} + a_{k}$ gives
 $$
-A_kH_k - A_{k - 1}H_{k - 1} = A_k(f(x_{k + 1}) - f(x_k)) - a_k\nabla f(x_k)^T(v_k - x_k).
+A_{k}H_{k} - A_{k - 1}H_{k - 1} = A_{k}(f(\mathbf{x}_{k + 1}) - f(\mathbf{x}_{k})) - a_{k}\nabla f(\mathbf{x}_{k})^{T}(\mathbf{v}_{k} - \mathbf{x}_{k}).
 $$
-Smoothness, $x_{k + 1} - x_k = \frac{a_k}{A_k}(v_k - x_k)$, and $\|v_k - x_k\| \leq D$ give
+Smoothness, $\mathbf{x}_{k + 1} - \mathbf{x}_{k} = \frac{a_{k}}{A_{k}}(\mathbf{v}_{k} - \mathbf{x}_{k})$, and $\lVert \mathbf{v}_{k} - \mathbf{x}_{k}\rVert_{2} \leq D$ give
 $$
-A_k(f(x_{k + 1}) - f(x_k)) \leq a_k\nabla f(x_k)^T(v_k - x_k) + \frac{La_k^2}{2A_k}D^2,
+A_{k}(f(\mathbf{x}_{k + 1}) - f(\mathbf{x}_{k})) \leq a_{k}\nabla f(\mathbf{x}_{k})^{T}(\mathbf{v}_{k} - \mathbf{x}_{k}) + \frac{La_{k}^{2}}{2A_{k}}D^{2},
 $$
-so $A_kH_k - A_{k - 1}H_{k - 1} \leq \frac{La_k^2}{2A_k}D^2$. For $k = 0$, $x_1 = v_0$ and the same argument give $A_0H_0 \leq \frac{La_0^2}{2A_0}D^2$. Summing these inequalities gives the claim.
+so $A_{k}H_{k} - A_{k - 1}H_{k - 1} \leq \frac{La_{k}^{2}}{2A_{k}}D^{2}$. For $k = 0$, $\mathbf{x}_{1} = \mathbf{v}_{0}$ and the same argument give $A_{0}H_{0} \leq \frac{La_{0}^{2}}{2A_{0}}D^{2}$. Summing these inequalities gives the claim.
 
 ::: proposition
-Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, and $x^*, x_0 \in \mathcal{X}$. Assume $\mathcal{X}$ is nonempty, compact, and convex, $f$ is convex and $L$-smooth, and $x^*$ solves $\underset{x \in \mathcal{X}}{\min} f(x)$. Set $D = \underset{x, y \in \mathcal{X}}{\max}\|x - y\|$, $a_k = k + 1$, $A_k = \sum_{i = 0}^{k} a_i$, $\{x_k\}$ and $\{v_k\}$ as the Frank-Wolfe iterates with $\gamma_k = \frac{2}{k + 2}$, $\ell_k = f(x_k) + \nabla f(x_k)^T(v_k - x_k)$, $B_k = \frac{1}{A_k}\sum_{i = 0}^{k} a_i\ell_i$, and $H_k = f(x_{k + 1}) - B_k$. $0 \leq f(x_{k + 1}) - f(x^*) \leq H_k \leq \frac{2LD^2}{k + 2}$ for any integer $k \geq 0$.
+Let $\mathcal{X} \subseteq \mathbb{R}^{n}$, $f : \mathbb{R}^{n} \to \mathbb{R}$, and $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathcal{X}$. Assume $\mathcal{X}$ is nonempty, compact, and convex, $f$ is convex and $L$-smooth, and $\mathbf{x}_{*}$ solves $\underset{\mathbf{x} \in \mathcal{X}}{\min} f(\mathbf{x})$. Set $D := \underset{\mathbf{x}, \mathbf{y} \in \mathcal{X}}{\max}\lVert \mathbf{x} - \mathbf{y}\rVert_{2}$, $a_{k} := k + 1$, $A_{k} := \sum_{i = 0}^{k} a_{i}$, $\{\mathbf{x}_{k}\}$ and $\{\mathbf{v}_{k}\}$ as the Frank-Wolfe iterates with $\gamma_{k} := \frac{2}{k + 2}$, $\ell_{k} := f(\mathbf{x}_{k}) + \nabla f(\mathbf{x}_{k})^{T}(\mathbf{v}_{k} - \mathbf{x}_{k})$, $B_{k} := \frac{1}{A_{k}}\sum_{i = 0}^{k} a_{i}\ell_{i}$, and $H_{k} := f(\mathbf{x}_{k + 1}) - B_{k}$. For any integer $k \geq 0$, $0 \leq f(\mathbf{x}_{k + 1}) - f(\mathbf{x}_{*}) \leq H_{k} \leq \frac{2LD^{2}}{k + 2}$.
 :::
 
 *Proof.*
-Since $v_i$ minimizes $\nabla f(x_i)^T v$ over $\mathcal{X}$, convexity gives
+Since $\mathbf{v}_{i}$ minimizes $\nabla f(\mathbf{x}_{i})^{T} \mathbf{v}$ over $\mathcal{X}$, convexity gives
 $$
-\ell_i \leq f(x_i) + \nabla f(x_i)^T(x^* - x_i) \leq f(x^*)
+\ell_{i} \leq f(\mathbf{x}_{i}) + \nabla f(\mathbf{x}_{i})^{T}(\mathbf{x}_{*} - \mathbf{x}_{i}) \leq f(\mathbf{x}_{*})
 $$
-for any $0 \leq i \leq k$. Averaging these lower bounds with weights $\frac{a_i}{A_k}$ gives $B_k \leq f(x^*)$, so $0 \leq f(x_{k + 1}) - f(x^*) \leq H_k$ since $x_{k + 1} \in \mathcal{X}$. Since $A_i = \frac{(i + 1)(i + 2)}{2}$, $\gamma_i = \frac{a_i}{A_i}$ and $\frac{a_i^2}{A_i} = \frac{2(i + 1)}{i + 2} \leq 2$, so [[#^weighted-gap-bound|Lemma 4]] gives
+for any $0 \leq i \leq k$. Averaging these lower bounds with weights $\frac{a_{i}}{A_{k}}$ gives $B_{k} \leq f(\mathbf{x}_{*})$, so $0 \leq f(\mathbf{x}_{k + 1}) - f(\mathbf{x}_{*}) \leq H_{k}$ since $\mathbf{x}_{k + 1} \in \mathcal{X}$. Since $A_{i} = \frac{(i + 1)(i + 2)}{2}$, $\gamma_{i} = \frac{a_{i}}{A_{i}}$ and $\frac{a_{i}^{2}}{A_{i}} = \frac{2(i + 1)}{i + 2} \leq 2$, so [[#^weighted-gap-bound|Lemma 4]] gives
 $$
-H_k \leq \frac{LD^2(k + 1)}{A_k} = \frac{2LD^2}{k + 2}.
+H_{k} \leq \frac{LD^{2}(k + 1)}{A_{k}} = \frac{2LD^{2}}{k + 2}.
 $$
 
-::: note
-The Frank-Wolfe iterates are sparse: $x_k \in \operatorname{conv}(\{x_0, v_0, \ldots, v_{k - 1}\})$, so when each $v_i$ is an extreme point of $\mathcal{X}$, $x_k$ combines at most $k + 1$ extreme points. On the probability simplex with $x_0$ a vertex, $x_k$ has at most $k + 1$ nonzero entries.
+::: remark
+The Frank-Wolfe iterates are sparse: $\mathbf{x}_{k} \in \operatorname{conv} \{\mathbf{x}_{0}, \mathbf{v}_{0}, \ldots, \mathbf{v}_{k - 1}\}$, so when each $\mathbf{v}_{i}$ is an extreme point of $\mathcal{X}$, $\mathbf{x}_{k}$ combines at most $k + 1$ extreme points. On the probability simplex with $\mathbf{x}_{0}$ a vertex, $\mathbf{x}_{k}$ has at most $k + 1$ nonzero entries.
 :::

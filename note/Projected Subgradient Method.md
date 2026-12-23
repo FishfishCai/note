@@ -1,47 +1,47 @@
 ::: definition:Projected Subgradient Method
-Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathcal{X}$, and $\alpha_k > 0$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, closed, and convex, and $f$ is convex. The projected subgradient method generates the iterates $x_{k + 1} = \operatorname{proj}_{\mathcal{X}}(x_k - \alpha_kg_k)$ with $g_k \in \partial f(x_k)$, and outputs $\bar{x}_T = \frac{1}{A_T}\sum_{k = 0}^{T - 1}\alpha_kx_k$ with $A_T = \sum_{k = 0}^{T - 1}\alpha_k$, computed online by $\bar{x}_1 = x_0$ and $\bar{x}_{T + 1} = \frac{A_T}{A_{T + 1}}\bar{x}_T + \frac{\alpha_T}{A_{T + 1}}x_T$.
+Let $\mathcal{X} \subseteq \mathbb{R}^{n}$, $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{0} \in \mathcal{X}$, and $\alpha_{k} > 0$ for $k \geq 0$. Assume $\mathcal{X}$ is nonempty, closed, and convex, and $f$ is convex. The projected subgradient method generates the iterates $\mathbf{x}_{k + 1} = \operatorname{proj}_{\mathcal{X}}(\mathbf{x}_{k} - \alpha_{k} \mathbf{g}_{k})$ with $\mathbf{g}_{k} \in \partial f(\mathbf{x}_{k})$, and outputs $\bar{\mathbf{x}}_{T} := \frac{1}{A_{T}}\sum_{k = 0}^{T - 1}\alpha_{k} \mathbf{x}_{k}$ with $A_{T} := \sum_{k = 0}^{T - 1}\alpha_{k}$, computed online by $\bar{\mathbf{x}}_{1} = \mathbf{x}_{0}$ and $\bar{\mathbf{x}}_{T + 1} = \frac{A_{T}}{A_{T + 1}} \bar{\mathbf{x}}_{T} + \frac{\alpha_{T}}{A_{T + 1}} \mathbf{x}_{T}$.
 :::
 
 ::: proposition
-Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, and $x^*, x_0 \in \mathcal{X}$. Assume $\mathcal{X}$ is nonempty, closed, and convex, $f$ is convex and $L$-Lipschitz continuous, and $x^*$ solves $\underset{x \in \mathcal{X}}{\min} f(x)$. Set $x_{k + 1} = \operatorname{proj}_{\mathcal{X}}(x_k - \alpha_kg_k)$ with $\alpha_k > 0$ and $g_k \in \partial f(x_k)$, $A_T = \sum_{k = 0}^{T - 1}\alpha_k$, and $\bar{x}_T = \frac{1}{A_T}\sum_{k = 0}^{T - 1}\alpha_kx_k$. $f(\bar{x}_T) - f(x^*) \leq \frac{\|x_0 - x^*\|^2 + L^2\sum_{k = 0}^{T - 1}\alpha_k^2}{2A_T}$ for any integer $T \geq 1$.
+Let $\mathcal{X} \subseteq \mathbb{R}^{n}$, $f : \mathbb{R}^{n} \to \mathbb{R}$, and $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathcal{X}$. Assume $\mathcal{X}$ is nonempty, closed, and convex, $f$ is convex and $L$-Lipschitz continuous, and $\mathbf{x}_{*}$ solves $\underset{\mathbf{x} \in \mathcal{X}}{\min} f(\mathbf{x})$. Set $\mathbf{x}_{k + 1} := \operatorname{proj}_{\mathcal{X}}(\mathbf{x}_{k} - \alpha_{k} \mathbf{g}_{k})$ with $\alpha_{k} > 0$ and $\mathbf{g}_{k} \in \partial f(\mathbf{x}_{k})$, $A_{T} := \sum_{k = 0}^{T - 1}\alpha_{k}$, and $\bar{\mathbf{x}}_{T} := \frac{1}{A_{T}}\sum_{k = 0}^{T - 1}\alpha_{k} \mathbf{x}_{k}$. For any integer $T \geq 1$, $f(\bar{\mathbf{x}}_{T}) - f(\mathbf{x}_{*}) \leq \frac{\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2} + L^{2}\sum_{k = 0}^{T - 1}\alpha_{k}^{2}}{2A_{T}}$.
 ::: ^subgradient-convergence
 
 *Proof.*
-[[Projection and Separation#^projection-onto-a-closed-convex-set|Theorem 4 (Projection onto a Closed Convex Set)]] with comparison point $x^*$ gives
+[[Projection and Separation#^projection-onto-a-closed-convex-set|Theorem 4 (Projection onto a Closed Convex Set)]] with comparison point $\mathbf{x}_{*}$ gives
 $$
 \begin{aligned}
-\|x_{k + 1} - x^*\|^2 &\leq \|x_k - \alpha_kg_k - x^*\|^2 \\
-&= \|x_k - x^*\|^2 - 2\alpha_kg_k^T(x_k - x^*) + \alpha_k^2\|g_k\|^2.
+\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{*}\rVert_{2}^{2} &\leq \lVert \mathbf{x}_{k} - \alpha_{k} \mathbf{g}_{k} - \mathbf{x}_{*}\rVert_{2}^{2} \\
+&= \lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2}^{2} - 2\alpha_{k} \mathbf{g}_{k}^{T}(\mathbf{x}_{k} - \mathbf{x}_{*}) + \alpha_{k}^{2}\lVert \mathbf{g}_{k}\rVert_{2}^{2}.
 \end{aligned}
 $$
 [[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] gives
 $$
-f(x^*) \geq f(x_k) + g_k^T(x^* - x_k).
+f(\mathbf{x}_{*}) \geq f(\mathbf{x}_{k}) + \mathbf{g}_{k}^{T}(\mathbf{x}_{*} - \mathbf{x}_{k}).
 $$
-Multiplying it by $\alpha_k$ and combining it with the inequality above and $\|g_k\| \leq L$ from Lipschitz continuity give
+Multiplying it by $\alpha_{k}$ and combining it with the inequality above and $\lVert \mathbf{g}_{k}\rVert_{2} \leq L$ from Lipschitz continuity give
 $$
 \begin{aligned}
-\alpha_k(f(x_k) - f(x^*)) &\leq \alpha_kg_k^T(x_k - x^*) \\
-&\leq \frac{1}{2}\left(\|x_k - x^*\|^2 - \|x_{k + 1} - x^*\|^2\right) + \frac{\alpha_k^2}{2}\|g_k\|^2 \\
-&\leq \frac{1}{2}\left(\|x_k - x^*\|^2 - \|x_{k + 1} - x^*\|^2\right) + \frac{L^2}{2}\alpha_k^2.
+\alpha_{k}(f(\mathbf{x}_{k}) - f(\mathbf{x}_{*})) &\leq \alpha_{k} \mathbf{g}_{k}^{T}(\mathbf{x}_{k} - \mathbf{x}_{*}) \\
+&\leq \frac{1}{2}(\lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2}^{2} - \lVert \mathbf{x}_{k + 1} - \mathbf{x}_{*}\rVert_{2}^{2}) + \frac{\alpha_{k}^{2}}{2}\lVert \mathbf{g}_{k}\rVert_{2}^{2} \\
+&\leq \frac{1}{2}(\lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2}^{2} - \lVert \mathbf{x}_{k + 1} - \mathbf{x}_{*}\rVert_{2}^{2}) + \frac{L^{2}}{2}\alpha_{k}^{2}.
 \end{aligned}
 $$
 By convexity, summing over $0, \ldots, T - 1$ gives
 $$
-A_T(f(\bar{x}_T) - f(x^*)) \leq \sum_{k = 0}^{T - 1}\alpha_k(f(x_k) - f(x^*)) \leq \frac{1}{2}\|x_0 - x^*\|^2 + \frac{L^2}{2}\sum_{k = 0}^{T - 1}\alpha_k^2.
+A_{T}(f(\bar{\mathbf{x}}_{T}) - f(\mathbf{x}_{*})) \leq \sum_{k = 0}^{T - 1}\alpha_{k}(f(\mathbf{x}_{k}) - f(\mathbf{x}_{*})) \leq \frac{1}{2}\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2} + \frac{L^{2}}{2}\sum_{k = 0}^{T - 1}\alpha_{k}^{2}.
 $$
 
-::: note
-Assume the hypotheses of [[#^subgradient-convergence|Proposition 2]] and $\|x_0 - x^*\| \leq R$. If $\alpha_k = \frac{R}{L\sqrt{T}}$ for $0 \leq k \leq T - 1$, then $f(\bar{x}_T) - f(x^*) \leq \frac{LR}{\sqrt{T}}$. In particular, for any $\varepsilon > 0$, $f(\bar{x}_T) - f(x^*) \leq \varepsilon$ if $T \geq \frac{L^2R^2}{\varepsilon^2}$.
+::: remark
+Assume the hypotheses of [[#^subgradient-convergence|Proposition 2]] and $\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2} \leq R$. If $\alpha_{k} = \frac{R}{LT^{\frac{1}{2}}}$ for $0 \leq k \leq T - 1$, then $f(\bar{\mathbf{x}}_{T}) - f(\mathbf{x}_{*}) \leq \frac{LR}{T^{\frac{1}{2}}}$. In particular, for any $\varepsilon > 0$, $f(\bar{\mathbf{x}}_{T}) - f(\mathbf{x}_{*}) \leq \varepsilon$ if $T \geq \frac{L^{2}R^{2}}{\varepsilon^{2}}$.
 :::
 
-::: note
-Assume the hypotheses of [[#^subgradient-convergence|Proposition 2]] and $\|x_0 - x^*\| \leq R$. If $\alpha_k = \frac{R}{L\sqrt{k + 1}}$ for $k \geq 0$, then $A_T \geq \frac{R\sqrt{T}}{L}$ and $\sum_{k = 0}^{T - 1}\alpha_k^2 \leq \frac{R^2}{L^2}(1 + \ln T)$ for any integer $T \geq 1$. Substituting them into [[#^subgradient-convergence|Proposition 2]] gives $f(\bar{x}_T) - f(x^*) \leq \frac{LR(2 + \ln T)}{2\sqrt{T}}$.
+::: remark
+Assume the hypotheses of [[#^subgradient-convergence|Proposition 2]] and $\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2} \leq R$. If $\alpha_{k} = \frac{R}{L(k + 1)^{\frac{1}{2}}}$ for $k \geq 0$, then $A_{T} \geq \frac{RT^{\frac{1}{2}}}{L}$ and $\sum_{k = 0}^{T - 1}\alpha_{k}^{2} \leq \frac{R^{2}}{L^{2}}(1 + \log T)$ for any integer $T \geq 1$. Substituting them into [[#^subgradient-convergence|Proposition 2]] gives $f(\bar{\mathbf{x}}_{T}) - f(\mathbf{x}_{*}) \leq \frac{LR(2 + \log T)}{2T^{\frac{1}{2}}}$.
 :::
 
 ::: proposition
-Let $\mathcal{X} \subseteq \mathbb{R}^n$, $f : \mathbb{R}^n \to \mathbb{R}$, and $x^*, x_0 \in \mathcal{X}$. Assume $\mathcal{X}$ is nonempty, closed, and convex, $f$ is convex and $L$-Lipschitz continuous, and $x^*$ solves $\underset{x \in \mathcal{X}}{\min} f(x)$. Set $x_{k + 1} = \operatorname{proj}_{\mathcal{X}}(x_k - \alpha_kg_k)$ with $\alpha_k > 0$ and $g_k \in \partial f(x_k)$, $A_T = \sum_{k = 0}^{T - 1}\alpha_k$, $\bar{x}_T = \frac{1}{A_T}\sum_{k = 0}^{T - 1}\alpha_kx_k$, $U_T = \frac{1}{A_T}\sum_{k = 0}^{T - 1}\alpha_kf(x_k)$, and $B_T = \frac{1}{A_T}\sum_{k = 0}^{T - 1}\alpha_k\left(f(x_k) + g_k^T(x^* - x_k)\right)$. $B_T \leq f(x^*) \leq f(\bar{x}_T) \leq U_T$ and $U_T - B_T \leq \frac{\|x_0 - x^*\|^2 + L^2\sum_{k = 0}^{T - 1}\alpha_k^2}{2A_T}$ for any integer $T \geq 1$.
+Let $\mathcal{X} \subseteq \mathbb{R}^{n}$, $f : \mathbb{R}^{n} \to \mathbb{R}$, and $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathcal{X}$. Assume $\mathcal{X}$ is nonempty, closed, and convex, $f$ is convex and $L$-Lipschitz continuous, and $\mathbf{x}_{*}$ solves $\underset{\mathbf{x} \in \mathcal{X}}{\min} f(\mathbf{x})$. Set $\mathbf{x}_{k + 1} := \operatorname{proj}_{\mathcal{X}}(\mathbf{x}_{k} - \alpha_{k} \mathbf{g}_{k})$ with $\alpha_{k} > 0$ and $\mathbf{g}_{k} \in \partial f(\mathbf{x}_{k})$, $A_{T} := \sum_{k = 0}^{T - 1}\alpha_{k}$, $\bar{\mathbf{x}}_{T} := \frac{1}{A_{T}}\sum_{k = 0}^{T - 1}\alpha_{k} \mathbf{x}_{k}$, $U_{T} := \frac{1}{A_{T}}\sum_{k = 0}^{T - 1}\alpha_{k}f(\mathbf{x}_{k})$, and $B_{T} := \frac{1}{A_{T}}\sum_{k = 0}^{T - 1}\alpha_{k}(f(\mathbf{x}_{k}) + \mathbf{g}_{k}^{T}(\mathbf{x}_{*} - \mathbf{x}_{k}))$. For any integer $T \geq 1$, $B_{T} \leq f(\mathbf{x}_{*}) \leq f(\bar{\mathbf{x}}_{T}) \leq U_{T}$ and $U_{T} - B_{T} \leq \frac{\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2} + L^{2}\sum_{k = 0}^{T - 1}\alpha_{k}^{2}}{2A_{T}}$.
 :::
 
 *Proof.*
-[[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] gives $B_T \leq f(x^*)$, $\bar{x}_T \in \mathcal{X}$ gives $f(x^*) \leq f(\bar{x}_T)$, and convexity gives $f(\bar{x}_T) \leq U_T$. Summing the bound on $\alpha_kg_k^T(x_k - x^*)$ in the proof of [[#^subgradient-convergence|Proposition 2]] bounds $A_T(U_T - B_T) = \sum_{k = 0}^{T - 1}\alpha_kg_k^T(x_k - x^*)$.
+[[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] gives $B_{T} \leq f(\mathbf{x}_{*})$, $\bar{\mathbf{x}}_{T} \in \mathcal{X}$ gives $f(\mathbf{x}_{*}) \leq f(\bar{\mathbf{x}}_{T})$, and convexity gives $f(\bar{\mathbf{x}}_{T}) \leq U_{T}$. Summing the bound on $\alpha_{k} \mathbf{g}_{k}^{T}(\mathbf{x}_{k} - \mathbf{x}_{*})$ in the proof of [[#^subgradient-convergence|Proposition 2]] bounds $A_{T}(U_{T} - B_{T}) = \sum_{k = 0}^{T - 1}\alpha_{k} \mathbf{g}_{k}^{T}(\mathbf{x}_{k} - \mathbf{x}_{*})$.

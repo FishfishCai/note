@@ -7,7 +7,6 @@ An Obsidian vault of mathematics notes on analysis, topology, linear algebra, an
 ## Repository structure
 
 ```
-infra/      shared training code: base model, config loader, metric interface, trainer
 library/    papers and saved web articles on AI and its theory, in one flat folder
 note/       mathematics notes, one file per topic
 setting/    configurations for Latex Suite, SSH, VPN, and VS Code
@@ -17,7 +16,7 @@ textbook/   textbooks the notes follow
 
 ## Requirements
 
-Obsidian ≥ 1.13.0. The code in `infra/` needs Python with `torch` and `accelerate`.
+Obsidian ≥ 1.13.0.
 
 ## Usage
 

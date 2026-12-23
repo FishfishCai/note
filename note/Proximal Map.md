@@ -1,96 +1,100 @@
 ::: definition:Moreau Envelope
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$, and $\alpha > 0$. The Moreau envelope of $f$ is $f_\alpha(x) := \underset{z \in \mathcal{E}}{\inf}\left\{f(z) + \frac{1}{2\alpha}\|z - x\|^2\right\}$.
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$, and $\alpha > 0$. The Moreau envelope of $f$ is $f_{\alpha}(\mathbf{x}) := \underset{\mathbf{z} \in \mathcal{E}}{\inf}\{f(\mathbf{z}) + \frac{1}{2\alpha}\lVert \mathbf{z} - \mathbf{x}\rVert^{2}\}$.
 :::
 
 ::: definition:Proximal Map
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$, and $\alpha > 0$. The proximal map of $f$ is $\operatorname{prox}_{\alpha f}(x) := \underset{z \in \mathcal{E}}{\operatorname{argmin}}\left\{f(z) + \frac{1}{2\alpha}\|z - x\|^2\right\}$.
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$, and $\alpha > 0$. The proximal map of $f$ is $\operatorname{prox}_{\alpha f}(\mathbf{x}) := \underset{\mathbf{z} \in \mathcal{E}}{\operatorname{argmin}}\{f(\mathbf{z}) + \frac{1}{2\alpha}\lVert \mathbf{z} - \mathbf{x}\rVert^{2}\}$.
 :::
 
 ::: theorem:Nonexpansiveness of the Proximal Map
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$, and $\alpha > 0$. Assume $f$ is proper, closed, and convex. $\|\operatorname{prox}_{\alpha f}(x) - \operatorname{prox}_{\alpha f}(y)\| \leq \|x - y\|$ for any $x, y \in \mathcal{E}$.
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$, and $\alpha > 0$. Assume $f$ is proper, closed, and convex. For any $\mathbf{x}, \mathbf{y} \in \mathcal{E}$, $\lVert \operatorname{prox}_{\alpha f}(\mathbf{x}) - \operatorname{prox}_{\alpha f}(\mathbf{y})\rVert \leq \lVert \mathbf{x} - \mathbf{y}\rVert$.
 ::: ^nonexpansiveness-of-the-proximal-map
 
 *Proof.*
-Set $p := \operatorname{prox}_{\alpha f}(x)$ and $q := \operatorname{prox}_{\alpha f}(y)$. Since $\frac{x - p}{\alpha} \in \partial f(p)$ and $\frac{y - q}{\alpha} \in \partial f(q)$,
+Set $\mathbf{p} := \operatorname{prox}_{\alpha f}(\mathbf{x})$ and $\mathbf{q} := \operatorname{prox}_{\alpha f}(\mathbf{y})$. Since $\frac{\mathbf{x} - \mathbf{p}}{\alpha} \in \partial f(\mathbf{p})$ and $\frac{\mathbf{y} - \mathbf{q}}{\alpha} \in \partial f(\mathbf{q})$,
 $$
-f(q) \geq f(p) + \left\langle\frac{x - p}{\alpha}, q - p\right\rangle,
-\qquad
-f(p) \geq f(q) + \left\langle\frac{y - q}{\alpha}, p - q\right\rangle.
+\begin{aligned}
+f(\mathbf{q}) &\geq f(\mathbf{p}) + \langle \frac{\mathbf{x} - \mathbf{p}}{\alpha}, \mathbf{q} - \mathbf{p}\rangle,\\
+f(\mathbf{p}) &\geq f(\mathbf{q}) + \langle \frac{\mathbf{y} - \mathbf{q}}{\alpha}, \mathbf{p} - \mathbf{q}\rangle.
+\end{aligned}
 $$
 Adding the two inequalities gives
 $$
-\|p - q\|^2 \leq \langle p - q, x - y\rangle \leq \|p - q\|\|x - y\|.
+\lVert \mathbf{p} - \mathbf{q}\rVert^{2} \leq \langle \mathbf{p} - \mathbf{q}, \mathbf{x} - \mathbf{y}\rangle \leq \lVert \mathbf{p} - \mathbf{q}\rVert\lVert \mathbf{x} - \mathbf{y}\rVert.
 $$
 
 ::: theorem:Moreau Decomposition
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$, and $\alpha > 0$. Assume $f$ is proper, closed, and convex. $\operatorname{prox}_f(x) + \operatorname{prox}_{f^*}(x) = x$ for any $x \in \mathcal{E}$. More generally, $\operatorname{prox}_{\alpha f}(x) + \alpha\operatorname{prox}_{\alpha^{-1}f^*}(\alpha^{-1}x) = x$ for any $x \in \mathcal{E}$.
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$, and $\alpha > 0$. Assume $f$ is proper, closed, and convex. For any $\mathbf{x} \in \mathcal{E}$, $\operatorname{prox}_{f}(\mathbf{x}) + \operatorname{prox}_{f^{*}}(\mathbf{x}) = \mathbf{x}$. More generally, for any $\mathbf{x} \in \mathcal{E}$, $\operatorname{prox}_{\alpha f}(\mathbf{x}) + \alpha\operatorname{prox}_{\alpha^{-1}f^{*}}(\alpha^{-1} \mathbf{x}) = \mathbf{x}$.
 ::: ^moreau-decomposition
 
 *Proof.*
-Set $p := \operatorname{prox}_{\alpha f}(x)$ and $q := \frac{x - p}{\alpha} \in \partial f(p)$, so $p \in \partial f^*(q)$, i.e.,
+Set $\mathbf{p} := \operatorname{prox}_{\alpha f}(\mathbf{x})$ and $\mathbf{q} := \frac{\mathbf{x} - \mathbf{p}}{\alpha} \in \partial f(\mathbf{p})$, so $\mathbf{p} \in \partial f^{*}(\mathbf{q})$, i.e.,
 $$
-0 \in \alpha^{-1}\partial f^*(q) + q - \alpha^{-1}x,
+0 \in \alpha^{-1}\partial f^{*}(\mathbf{q}) + \mathbf{q} - \alpha^{-1} \mathbf{x},
 $$
-which is exactly the optimality condition of $q = \operatorname{prox}_{\alpha^{-1}f^*}(\alpha^{-1}x)$.
+which is exactly the optimality condition of $\mathbf{q} = \operatorname{prox}_{\alpha^{-1}f^{*}}(\alpha^{-1} \mathbf{x})$.
 
 ::: theorem:Smoothness of the Moreau Envelope
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$, and $\alpha > 0$. Assume $f$ is proper, closed, and convex. $f_\alpha \in \mathcal{C}^1$, $\nabla f_\alpha$ is $\alpha^{-1}$-Lipschitz continuous on $\mathcal{E}$, and
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$, and $\alpha > 0$. Assume $f$ is proper, closed, and convex. $f_{\alpha} \in \mathcal{C}^{1}(\mathcal{E}, \mathbb{R})$, $\nabla f_{\alpha}$ is $\alpha^{-1}$-Lipschitz continuous on $\mathcal{E}$, and for any $\mathbf{x} \in \mathcal{E}$,
 $$
-\nabla f_\alpha(x) = \alpha^{-1}(x - \operatorname{prox}_{\alpha f}(x)) = \operatorname{prox}_{\alpha^{-1}f^*}(\alpha^{-1}x)
-\quad\text{for any }x \in \mathcal{E}.
+\nabla f_{\alpha}(\mathbf{x}) = \alpha^{-1}(\mathbf{x} - \operatorname{prox}_{\alpha f}(\mathbf{x})) = \operatorname{prox}_{\alpha^{-1}f^{*}}(\alpha^{-1} \mathbf{x}).
 $$
 ::: ^smoothness-of-the-moreau-envelope
 
 *Proof.*
-Fix $x \in \mathcal{E}$. Since $f_\alpha = f \square \frac{1}{2\alpha}\|\cdot\|^2$, $(f_\alpha)^* = f^* + \frac{\alpha}{2}\|\cdot\|^2$, and [[#^moreau-decomposition|Theorem 4 (Moreau Decomposition)]] gives
+Fix $\mathbf{x} \in \mathcal{E}$. Since $f_{\alpha} = f \square \frac{1}{2\alpha}\lVert \cdot\rVert^{2}$, $(f_{\alpha})^{*} = f^{*} + \frac{\alpha}{2}\lVert \cdot\rVert^{2}$, and [[#^moreau-decomposition|Theorem 4 (Moreau Decomposition)]] gives
 $$
 \begin{aligned}
-z \in \partial f_\alpha(x)
-&\iff x \in \partial f^*(z) + \alpha z\\
-&\iff 0 \in \partial\left(f^* + \frac{\alpha}{2}\|\cdot - \alpha^{-1}x\|^2\right)(z)\\
-&\iff z = \operatorname{prox}_{\alpha^{-1}f^*}(\alpha^{-1}x) = \alpha^{-1}(x - \operatorname{prox}_{\alpha f}(x)).
+\mathbf{z} \in \partial f_{\alpha}(\mathbf{x})
+&\iff \mathbf{x} \in \partial f^{*}(\mathbf{z}) + \alpha \mathbf{z}\\
+&\iff 0 \in \partial(f^{*} + \frac{\alpha}{2}\lVert \cdot - \alpha^{-1} \mathbf{x}\rVert^{2})(\mathbf{z})\\
+&\iff \mathbf{z} = \operatorname{prox}_{\alpha^{-1}f^{*}}(\alpha^{-1} \mathbf{x}) = \alpha^{-1}(\mathbf{x} - \operatorname{prox}_{\alpha f}(\mathbf{x})).
 \end{aligned}
 $$
-Thus $\partial f_\alpha(x)$ is a singleton, so $f_\alpha$ is differentiable with the stated gradient. Expanding $\|\nabla f_\alpha(x) - \nabla f_\alpha(y)\|^2$ gives the $\alpha^{-1}$-Lipschitz continuity.
+Thus $\partial f_{\alpha}(\mathbf{x})$ is a singleton, so $f_{\alpha}$ is differentiable with the stated gradient. Expanding $\lVert \nabla f_{\alpha}(\mathbf{x}) - \nabla f_{\alpha}(\mathbf{y})\rVert^{2}$ gives the $\alpha^{-1}$-Lipschitz continuity.
 
 ::: theorem:Baillon-Haddad Duality
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$. Assume $f$ is proper, closed, and convex. $f$ is strongly convex with modulus $\mu$ iff $f^*$ is $\mu^{-1}$-smooth.
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$. Assume $f$ is proper, closed, and convex. $f$ is strongly convex with modulus $m$ iff $f^{*}$ is $m^{-1}$-smooth.
 :::
 
 *Proof.*
-If $f$ is strongly convex with modulus $\mu$, set $g := f - \frac{\mu}{2}\|\cdot\|^2$, which is proper, closed, and convex, so
+If $f$ is strongly convex with modulus $m$, set $g := f - \frac{m}{2}\lVert \cdot\rVert^{2}$, which is proper, closed, and convex, so
 $$
-f^* = \left(g + \frac{\mu}{2}\|\cdot\|^2\right)^* = g^* \square \frac{1}{2\mu}\|\cdot\|^2 = (g^*)_\mu,
+f^{*} = (g + \frac{m}{2}\lVert \cdot\rVert^{2})^{*} = g^{*} \square \frac{1}{2m}\lVert \cdot\rVert^{2} = (g^{*})_{m},
 $$
-which is $\mu^{-1}$-smooth by [[#^smoothness-of-the-moreau-envelope|Theorem 5 (Smoothness of the Moreau Envelope)]].
-Conversely, assume $h := f^*$ is $\beta$-smooth with $\beta := \mu^{-1}$. Since $f = f^{**} = h^*$, it suffices to show that $h^* - \frac{1}{2\beta}\|\cdot\|^2$ is convex. Set $g := \frac{\beta}{2}\|\cdot\|^2 - h$, which is finite and convex since $\langle\nabla g(y) - \nabla g(x), y - x\rangle \geq \beta\|y - x\|^2 - \|\nabla h(y) - \nabla h(x)\|\|y - x\| \geq 0$. With $g = g^{**}$,
+which is $m^{-1}$-smooth by [[#^smoothness-of-the-moreau-envelope|Theorem 5 (Smoothness of the Moreau Envelope)]].
+Conversely, assume $h := f^{*}$ is $L$-smooth with $L := m^{-1}$. Since $f = f^{**} = h^{*}$, it suffices to show that $h^{*} - \frac{1}{2L}\lVert \cdot\rVert^{2}$ is convex. Set $g := \frac{L}{2}\lVert \cdot\rVert^{2} - h$, which is finite and convex since
 $$
-h(y) = \frac{\beta}{2}\|y\|^2 - g^{**}(y) = \underset{u \in \mathcal{E}}{\inf}\left\{\frac{\beta}{2}\|y\|^2 - \langle y, u\rangle + g^*(u)\right\}.
+\langle \nabla g(\mathbf{y}) - \nabla g(\mathbf{x}), \mathbf{y} - \mathbf{x}\rangle \geq L\lVert \mathbf{y} - \mathbf{x}\rVert^{2} - \lVert \nabla h(\mathbf{y}) - \nabla h(\mathbf{x})\rVert\lVert \mathbf{y} - \mathbf{x}\rVert \geq 0.
+$$
+With $g = g^{**}$,
+$$
+h(\mathbf{y}) = \frac{L}{2}\lVert \mathbf{y}\rVert^{2} - g^{**}(\mathbf{y}) = \underset{\mathbf{u} \in \mathcal{E}}{\inf}\{\frac{L}{2}\lVert \mathbf{y}\rVert^{2} - \langle \mathbf{y}, \mathbf{u}\rangle + g^{*}(\mathbf{u})\}.
 $$
 Hence
 $$
-h^*(z) = \underset{u \in \mathcal{E}}{\sup}\ \underset{y \in \mathcal{E}}{\sup}\left\{\langle z + u, y\rangle - \frac{\beta}{2}\|y\|^2 - g^*(u)\right\} = \underset{u \in \mathcal{E}}{\sup}\left\{\frac{1}{2\beta}\|z + u\|^2 - g^*(u)\right\},
+h^{*}(\mathbf{z}) = \underset{\mathbf{u} \in \mathcal{E}}{\sup}\ \underset{\mathbf{y} \in \mathcal{E}}{\sup}\{\langle \mathbf{z} + \mathbf{u}, \mathbf{y}\rangle - \frac{L}{2}\lVert \mathbf{y}\rVert^{2} - g^{*}(\mathbf{u})\} = \underset{\mathbf{u} \in \mathcal{E}}{\sup}\{\frac{1}{2L}\lVert \mathbf{z} + \mathbf{u}\rVert^{2} - g^{*}(\mathbf{u})\},
 $$
 so
 $$
-h^*(z) - \frac{1}{2\beta}\|z\|^2 = \underset{u \in \mathcal{E}}{\sup}\left\{\frac{1}{\beta}\langle z, u\rangle + \frac{1}{2\beta}\|u\|^2 - g^*(u)\right\}
+h^{*}(\mathbf{z}) - \frac{1}{2L}\lVert \mathbf{z}\rVert^{2} = \underset{\mathbf{u} \in \mathcal{E}}{\sup}\{\frac{1}{L}\langle \mathbf{z}, \mathbf{u}\rangle + \frac{1}{2L}\lVert \mathbf{u}\rVert^{2} - g^{*}(\mathbf{u})\}
 $$
-is convex as a supremum of affine functions of $z$.
+is convex as a supremum of affine functions of $\mathbf{z}$.
 
 ::: theorem:Smooth Convex Functions are Moreau Envelopes
-Let $h : \mathcal{E} \to \mathbb{R}$. Assume $h$ is convex and $\beta$-smooth. There exists $f : \mathcal{E} \to \overline{\mathbb{R}}$ s.t. $f$ is proper, closed, and convex, and $h = f_{\beta^{-1}}$.
+Let $h : \mathcal{E} \to \mathbb{R}$. Assume $h$ is convex and $L$-smooth. There exists $f : \mathcal{E} \to \bar{\mathbb{R}}$ s.t. $f$ is proper, closed, and convex, and $h = f_{L^{-1}}$.
 :::
 
 ::: theorem:Subgradient Domination
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$. Assume $f$ is proper, closed, and strongly convex with modulus $\alpha$. $f(x) - \underset{y \in \mathcal{E}}{\min} f(y) \leq \frac{1}{2\alpha}\|v\|^2$ for any $x \in \mathcal{E}$ and $v \in \partial f(x)$.
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$. Assume $f$ is proper, closed, and strongly convex with modulus $m$. For any $\mathbf{x} \in \mathcal{E}$ and $\mathbf{v} \in \partial f(\mathbf{x})$, $f(\mathbf{x}) - \underset{\mathbf{y} \in \mathcal{E}}{\min} f(\mathbf{y}) \leq \frac{1}{2m}\lVert \mathbf{v}\rVert^{2}$.
 :::
 
 *Proof.*
-Set $x^* := \nabla f^*(0)$, the minimizer of $f$. Strong convexity gives
+Set $\mathbf{x}_{*} := \nabla f^{*}(0)$, the minimizer of $f$. Strong convexity gives
 $$
 \begin{aligned}
-f(x) - f(x^*) &\leq \langle v, x - x^*\rangle - \frac{\alpha}{2}\|x - x^*\|^2\\
-&= \frac{1}{2\alpha}\|v\|^2 - \frac{1}{2\alpha}\|\alpha(x - x^*) - v\|^2\\
-&\leq \frac{1}{2\alpha}\|v\|^2.
+f(\mathbf{x}) - f(\mathbf{x}_{*}) &\leq \langle \mathbf{v}, \mathbf{x} - \mathbf{x}_{*}\rangle - \frac{m}{2}\lVert \mathbf{x} - \mathbf{x}_{*}\rVert^{2}\\
+&= \frac{1}{2m}\lVert \mathbf{v}\rVert^{2} - \frac{1}{2m}\lVert m(\mathbf{x} - \mathbf{x}_{*}) - \mathbf{v}\rVert^{2}\\
+&\leq \frac{1}{2m}\lVert \mathbf{v}\rVert^{2}.
 \end{aligned}
 $$

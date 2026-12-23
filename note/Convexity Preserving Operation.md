@@ -1,114 +1,114 @@
 ::: definition:Affine Map
-Let $T : \mathcal{E} \to \mathcal{Y}$. $T$ is affine if $T(\alpha x + \beta y) = \alpha T(x) + \beta T(y)$ for any $x, y \in \mathcal{E}$ and $\alpha, \beta \geq 0$ s.t. $\alpha + \beta = 1$.
+Let $T : \mathcal{E} \to \mathcal{Y}$. $T$ is affine if for any $\mathbf{x}, \mathbf{y} \in \mathcal{E}$ and $t \in [0, 1]$, $T(t \mathbf{x} + (1 - t) \mathbf{y}) = t T(\mathbf{x}) + (1 - t)T(\mathbf{y})$.
 :::
 
 ::: proposition
-Let $f : \mathcal{Y} \to \overline{\mathbb{R}}$ and $T : \mathcal{E} \to \mathcal{Y}$. Assume $f$ is convex and $T$ is affine. $f \circ T$ is convex.
+Let $f : \mathcal{Y} \to \bar{\mathbb{R}}$ and $T : \mathcal{E} \to \mathcal{Y}$. Assume $f$ is convex and $T$ is affine. $f \circ T$ is convex.
 :::
 
 ::: proposition
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$ and $\lambda \in \mathbb{R}$. Assume $f$ is convex and $\lambda > 0$. Set $h(x) := \lambda f\left(\frac{x}{\lambda}\right)$. $h$ is convex and $\operatorname{epi} h = \lambda \operatorname{epi} f$.
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$ and $\lambda \in \mathbb{R}$. Assume $f$ is convex and $\lambda > 0$. Set $h(\mathbf{x}) := \lambda f(\frac{\mathbf{x}}{\lambda})$. $h$ is convex and $\operatorname{epi} h = \lambda \operatorname{epi} f$.
 :::
 
 ::: proposition
-Let $I$ be an index set and $f_i : \mathcal{E} \to \overline{\mathbb{R}}$ for $i \in I$. Assume each $f_i$ is convex. Set $h(x) := \underset{i \in I}{\sup} f_i(x)$. $h$ is convex and $\operatorname{epi} h = \bigcap_{i \in I}\operatorname{epi} f_i$.
+Let $I$ be an index set and $f_{i} : \mathcal{E} \to \bar{\mathbb{R}}$ for $i \in I$. Assume each $f_{i}$ is convex. Set $h(\mathbf{x}) := \underset{i \in I}{\sup} f_{i}(\mathbf{x})$. $h$ is convex and $\operatorname{epi} h = \bigcap_{i \in I}\operatorname{epi} f_{i}$.
 :::
 
 ::: proposition
-Let $A : \mathcal{E} \to \mathcal{Y}$ and $f : \mathcal{Y} \to \overline{\mathbb{R}}$. Assume $A$ is linear and $f$ is convex. Set $h(x) := f(Ax)$. $h$ is convex and $\operatorname{epi} h = (A \times I)^{-1}(\operatorname{epi} f)$.
+Let $A : \mathcal{E} \to \mathcal{Y}$ and $f : \mathcal{Y} \to \bar{\mathbb{R}}$. Assume $A$ is linear and $f$ is convex. Set $h(\mathbf{x}) := f(A \mathbf{x})$. $h$ is convex and $\operatorname{epi} h = (A \times I)^{-1}(\operatorname{epi} f)$.
 :::
 
 ::: definition:Lower Envelope
-Let $Q \subseteq \mathcal{E} \times \mathbb{R}$. The lower envelope of $Q$ is $E_Q(x) := \underset{r : (x,r) \in Q}{\inf} r$.
+Let $Q \subseteq \mathcal{E} \times \mathbb{R}$. The lower envelope of $Q$ is $E_{Q}(\mathbf{x}) := \underset{r : (\mathbf{x}, r) \in Q}{\inf} r$.
 :::
 
 ::: proposition
-Let $Q \subseteq \mathcal{E} \times \mathbb{R}$. If the infimum defining $E_Q(x)$ is attained whenever $E_Q(x) \in \mathbb{R}$, then $\operatorname{epi} E_Q = Q + (\{0\} \times \mathbb{R}_+)$.
+Let $Q \subseteq \mathcal{E} \times \mathbb{R}$. If the infimum defining $E_{Q}(\mathbf{x})$ is attained whenever $E_{Q}(\mathbf{x}) \in \mathbb{R}$, then $\operatorname{epi} E_{Q} = Q + (\{0\} \times \mathbb{R}_{+})$.
 ::: ^lower-envelope-epigraph
 
 ::: proposition
-Let $Q \subseteq \mathcal{E} \times \mathbb{R}$. If $Q$ is convex, then $E_Q$ is convex.
+Let $Q \subseteq \mathcal{E} \times \mathbb{R}$. If $Q$ is convex, then $E_{Q}$ is convex.
 ::: ^lower-envelope-convexity
 
 ::: definition:Infimum Projection
-Let $g : \mathcal{E} \times \mathcal{Y} \to \overline{\mathbb{R}}$. The infimum projection of $g$ is $h(x) := \underset{y \in \mathcal{Y}}{\inf} g(x,y)$.
+Let $g : \mathcal{E} \times \mathcal{Y} \to \bar{\mathbb{R}}$. The infimum projection of $g$ is $h(\mathbf{x}) := \underset{\mathbf{y} \in \mathcal{Y}}{\inf} g(\mathbf{x}, \mathbf{y})$.
 :::
 
 ::: proposition
-Let $g : \mathcal{E} \times \mathcal{Y} \to \overline{\mathbb{R}}$. Assume $g$ is convex. Set $h(x) := \underset{y \in \mathcal{Y}}{\inf} g(x,y)$ and $Q := \pi_{x,r}(\operatorname{epi} g)$. $h$ is convex. If the infimum is attained whenever $h(x) \in \mathbb{R}$, then $\operatorname{epi} h = Q$.
+Let $g : \mathcal{E} \times \mathcal{Y} \to \bar{\mathbb{R}}$. Assume $g$ is convex. Set $h(\mathbf{x}) := \underset{\mathbf{y} \in \mathcal{Y}}{\inf} g(\mathbf{x}, \mathbf{y})$ and $Q := \pi_{\mathbf{x}, r}(\operatorname{epi} g)$. $h$ is convex. If the infimum is attained whenever $h(\mathbf{x}) \in \mathbb{R}$, then $\operatorname{epi} h = Q$.
 ::: ^infimum-projection-convexity
 
 *Proof.*
 By [[Convex Set#^convex-set-operations|convexity-preserving set operations]],
 $$
-Q = \pi_{x,r}(\operatorname{epi} g) = \{(x,r) \in \mathcal{E} \times \mathbb{R} : \exists y \in \mathcal{Y},\ g(x,y) \leq r\}
+Q = \pi_{\mathbf{x}, r}(\operatorname{epi} g) = \{(\mathbf{x}, r) \in \mathcal{E} \times \mathbb{R} : \text{there exists } \mathbf{y} \in \mathcal{Y} \text{ s.t. } g(\mathbf{x}, \mathbf{y}) \leq r\}
 $$
 is convex. Since
 $$
-E_Q(x) = \underset{y \in \mathcal{Y}}{\inf} g(x,y) = h(x),
+E_{Q}(\mathbf{x}) = \underset{\mathbf{y} \in \mathcal{Y}}{\inf} g(\mathbf{x}, \mathbf{y}) = h(\mathbf{x}),
 $$
-$h$ is convex by [[#^lower-envelope-convexity|convexity of lower envelopes]]. Under attainment, $\operatorname{epi} h = Q + (\{0\} \times \mathbb{R}_+) = Q$ by [[#^lower-envelope-epigraph|the lower-envelope epigraph identity]].
+$h$ is convex by [[#^lower-envelope-convexity|convexity of lower envelopes]]. Under attainment, $\operatorname{epi} h = Q + (\{0\} \times \mathbb{R}_{+}) = Q$ by [[#^lower-envelope-epigraph|the lower-envelope epigraph identity]].
 
 ::: definition:Value Function under a Linear Constraint
-Let $A : \mathcal{E} \to \mathcal{Y}$ and $f : \mathcal{E} \to \mathbb{R} \cup \{+\infty\}$. Assume $A$ is linear. The value function is $v(b) := \underset{y : Ay = b}{\inf} f(y)$.
+Let $A : \mathcal{E} \to \mathcal{Y}$ and $f : \mathcal{E} \to \mathbb{R} \cup \{\infty\}$. Assume $A$ is linear. The value function is $v(\mathbf{b}) := \underset{\mathbf{y} : A \mathbf{y} = \mathbf{b}}{\inf} f(\mathbf{y})$.
 :::
 
 ::: proposition
-Let $A : \mathcal{E} \to \mathcal{Y}$ and $f : \mathcal{E} \to \mathbb{R} \cup \{+\infty\}$. Assume $A$ is linear and $f$ is convex. Set $v(b) := \underset{y : Ay = b}{\inf} f(y)$. $v$ is convex. If the infimum is attained whenever $v(b) \in \mathbb{R}$, then $\operatorname{epi} v = (A \times I)(\operatorname{epi} f)$.
+Let $A : \mathcal{E} \to \mathcal{Y}$ and $f : \mathcal{E} \to \mathbb{R} \cup \{\infty\}$. Assume $A$ is linear and $f$ is convex. Set $v(\mathbf{b}) := \underset{\mathbf{y} : A \mathbf{y} = \mathbf{b}}{\inf} f(\mathbf{y})$. $v$ is convex. If the infimum is attained whenever $v(\mathbf{b}) \in \mathbb{R}$, then $\operatorname{epi} v = (A \times I)(\operatorname{epi} f)$.
 ::: ^value-function-convexity
 
 *Proof.*
 Write
 $$
-v(b) = \underset{y \in \mathcal{E}}{\inf}\{f(y) + \delta_{\{0\}}(b - Ay)\}.
+v(\mathbf{b}) = \underset{\mathbf{y} \in \mathcal{E}}{\inf}\{f(\mathbf{y}) + \delta_{\{0\}}(\mathbf{b} - A \mathbf{y})\}.
 $$
-The objective is convex in $(b,y)$, so $v$ is convex by [[#^infimum-projection-convexity|partial minimization]]. Set
+The objective is convex in $(\mathbf{b}, \mathbf{y})$, so $v$ is convex by [[#^infimum-projection-convexity|partial minimization]]. Set
 $$
-Q := \{(b,r) \in \mathcal{Y} \times \mathbb{R} : \exists y \in \mathcal{E},\ b = Ay,\ f(y) \leq r\} = (A \times I)(\operatorname{epi} f).
+Q := \{(\mathbf{b}, r) \in \mathcal{Y} \times \mathbb{R} : \text{there exists } \mathbf{y} \in \mathcal{E} \text{ s.t. } \mathbf{b} = A \mathbf{y}, f(\mathbf{y}) \leq r\} = (A \times I)(\operatorname{epi} f).
 $$
-Since $E_Q = v$, under attainment $\operatorname{epi} v = Q + (\{0\} \times \mathbb{R}_+) = Q$ by [[#^lower-envelope-epigraph|the lower-envelope epigraph identity]].
+Since $E_{Q} = v$, under attainment $\operatorname{epi} v = Q + (\{0\} \times \mathbb{R}_{+}) = Q$ by [[#^lower-envelope-epigraph|the lower-envelope epigraph identity]].
 
 ::: definition:Infimal Convolution
-Let $f, g : \mathcal{E} \to \overline{\mathbb{R}}$. Assume $f$ and $g$ are proper. Their infimal convolution is
+Let $f, g : \mathcal{E} \to \bar{\mathbb{R}}$. Assume $f$ and $g$ are proper. Their infimal convolution is
 $$
-(f \square g)(x) := \underset{y \in \mathcal{E}}{\inf}\{f(y) + g(x - y)\}.
+(f \square g)(\mathbf{x}) := \underset{\mathbf{y} \in \mathcal{E}}{\inf}\{f(\mathbf{y}) + g(\mathbf{x} - \mathbf{y})\}.
 $$
 :::
 
 ::: proposition
-Let $f, g : \mathcal{E} \to \overline{\mathbb{R}}$. Assume $f$ and $g$ are proper and convex. Set $h := f \square g$. $h$ is convex. If the infimum defining $h(x)$ is attained whenever $h(x) \in \mathbb{R}$, then $\operatorname{epi} h = \operatorname{epi} f + \operatorname{epi} g$.
+Let $f, g : \mathcal{E} \to \bar{\mathbb{R}}$. Assume $f$ and $g$ are proper and convex. Set $h := f \square g$. $h$ is convex. If the infimum defining $h(\mathbf{x})$ is attained whenever $h(\mathbf{x}) \in \mathbb{R}$, then $\operatorname{epi} h = \operatorname{epi} f + \operatorname{epi} g$.
 ::: ^infimal-convolution-convexity
 
 *Proof.*
 Write
 $$
-h(x) = \underset{y \in \mathcal{E}}{\inf}\{f(y) + g(x - y)\}.
+h(\mathbf{x}) = \underset{\mathbf{y} \in \mathcal{E}}{\inf}\{f(\mathbf{y}) + g(\mathbf{x} - \mathbf{y})\}.
 $$
-The objective is convex in $(x,y)$, so $h$ is convex by [[#^infimum-projection-convexity|partial minimization]]. Set
+The objective is convex in $(\mathbf{x}, \mathbf{y})$, so $h$ is convex by [[#^infimum-projection-convexity|partial minimization]]. Set
 $$
-Q := \{(x,r) \in \mathcal{E} \times \mathbb{R} : \exists y \in \mathcal{E},\ f(y) + g(x - y) \leq r\} = \operatorname{epi} f + \operatorname{epi} g.
+Q := \{(\mathbf{x}, r) \in \mathcal{E} \times \mathbb{R} : \text{there exists } \mathbf{y} \in \mathcal{E} \text{ s.t. } f(\mathbf{y}) + g(\mathbf{x} - \mathbf{y}) \leq r\} = \operatorname{epi} f + \operatorname{epi} g.
 $$
-Since $E_Q = h$, under attainment $\operatorname{epi} h = Q + (\{0\} \times \mathbb{R}_+) = Q$ by [[#^lower-envelope-epigraph|the lower-envelope epigraph identity]].
+Since $E_{Q} = h$, under attainment $\operatorname{epi} h = Q + (\{0\} \times \mathbb{R}_{+}) = Q$ by [[#^lower-envelope-epigraph|the lower-envelope epigraph identity]].
 
-::: note
+::: remark
 [[#^infimum-projection-convexity|Proposition 10]], [[#^value-function-convexity|Proposition 12]], and [[#^infimal-convolution-convexity|Proposition 14]] correspond to the projection, linear image, and Minkowski sum of convex sets, respectively. Convexity is always preserved, but each epigraph identity requires attainment.
 :::
 
 ::: definition:Perspective
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$. The perspective of $f$ is
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$. The perspective of $f$ is
 $$
-f_\pi(\lambda,x) :=
+f_{\pi}(\lambda, \mathbf{x}) :=
 \begin{cases}
-\lambda f\left(\frac{x}{\lambda}\right), & \lambda > 0, \\
-+\infty, & \lambda \leq 0.
+\lambda f(\frac{\mathbf{x}}{\lambda}), & \lambda > 0, \\
+\infty, & \lambda \leq 0.
 \end{cases}
 $$
 :::
 
 ::: proposition
-Let $f : \mathcal{E} \to \overline{\mathbb{R}}$.
+Let $f : \mathcal{E} \to \bar{\mathbb{R}}$.
 $$
-\operatorname{epi} f_\pi = \{\alpha(1,x,r) : \alpha > 0,\ (x,r) \in \operatorname{epi} f\}.
+\operatorname{epi} f_{\pi} = \{\alpha(1, \mathbf{x}, r) : \alpha > 0, (\mathbf{x}, r) \in \operatorname{epi} f\}.
 $$
-If $f$ is convex, then $f_\pi$ is convex.
+If $f$ is convex, then $f_{\pi}$ is convex.
 :::

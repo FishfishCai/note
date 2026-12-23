@@ -23,7 +23,7 @@
 	{trigger: "prop", replacement: "::: proposition:$0\n$1\n:::", options: "t"},
 	{trigger: "corollary", replacement: "::: corollary:$0\n$1\n:::", options: "t"},
 	{trigger: "example", replacement: "::: example:$0\n$1\n:::", options: "t"},
-	{trigger: "note", replacement: "::: note:$0\n$1\n:::", options: "t"},
+	{trigger: "remark", replacement: "::: remark:$0\n$1\n:::", options: "t"},
 
     // text
 	{trigger: "text", replacement: "\\text{$0}$1", options: "mA"},

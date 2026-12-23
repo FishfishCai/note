@@ -1,334 +1,365 @@
 ## Eigenvalue and Eigenspace
 ::: definition:Eigenspace
-Let $A \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $A$. The eigenspace corresponding to $\lambda$ is $E_{\lambda} = \{x \in \mathbb{C}^{n} : Ax = \lambda x\}$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $\mathbf{A}$. The eigenspace corresponding to $\lambda$ is $E_{\lambda} := \{\mathbf{x} \in \mathbb{C}^{n} : \mathbf{A} \mathbf{x} = \lambda \mathbf{x}\}$.
 :::
 
 ::: definition:Characteristic Polynomial
-Let $A \in \mathbb{C}^{n, n}$. The characteristic polynomial of $A$ is $p_A(z) = \det(zI - A)$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. The characteristic polynomial of $\mathbf{A}$ is $p_{\mathbf{A}}(z) := \det(z \mathbf{I} - \mathbf{A})$.
 :::
 
 ::: proposition
-Let $A \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. $\lambda$ is an eigenvalue of $A$ iff $p_A(\lambda) = 0$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. $\lambda$ is an eigenvalue of $\mathbf{A}$ iff $p_{\mathbf{A}}(\lambda) = 0$.
 :::
 
 ::: definition:Algebraic Multiplicity
-Let $A \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $A$. The algebraic multiplicity of $\lambda$ is its multiplicity as a root of $p_A(z) = \det(zI - A)$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $\mathbf{A}$. The algebraic multiplicity of $\lambda$ is its multiplicity as a root of $p_{\mathbf{A}}(z) = \det(z \mathbf{I} - \mathbf{A})$.
 :::
 
 ::: definition:Geometric Multiplicity
-Let $A \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $A$. The geometric multiplicity of $\lambda$ is $\dim E_\lambda = \dim\operatorname{null}(A - \lambda I)$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $\mathbf{A}$. The geometric multiplicity of $\lambda$ is $\dim E_{\lambda} = \dim\operatorname{null}(\mathbf{A} - \lambda \mathbf{I})$.
 :::
 
 ::: proposition
-Let $A \in \mathbb{C}^{n, n}$. $A$ has $n$ eigenvalues, counted with algebraic multiplicity. In particular, if the roots of $p_A$ are simple, then $A$ has $n$ distinct eigenvalues.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. $\mathbf{A}$ has $n$ eigenvalues, counted with algebraic multiplicity. In particular, if the roots of $p_{\mathbf{A}}$ are simple, then $\mathbf{A}$ has $n$ distinct eigenvalues.
 :::
 
 ::: definition:Simple Eigenvalue
-Let $A \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $A$. $\lambda$ is a simple eigenvalue if its algebraic multiplicity is $1$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $\mathbf{A}$. $\lambda$ is a simple eigenvalue if its algebraic multiplicity is $1$.
 :::
 
 ::: definition:Defective Eigenvalue
-Let $A \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $A$. $\lambda$ is a defective eigenvalue if its algebraic multiplicity exceeds its geometric multiplicity.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $\mathbf{A}$. $\lambda$ is a defective eigenvalue if its algebraic multiplicity exceeds its geometric multiplicity.
 :::
 
 ::: definition:Defective Matrix
-Let $A \in \mathbb{C}^{n, n}$. $A$ is a defective matrix if it has at least one defective eigenvalues.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. $\mathbf{A}$ is a defective matrix if it has at least one defective eigenvalues.
 :::
 
 ::: proposition
-Let $A \in \mathbb{C}^{n, n}$ and $\lambda_1, \ldots, \lambda_n$ be the eigenvalues of $A$, counted with algebraic multiplicity. $\det(A) = \prod_{j = 1}^{n} \lambda_j$ and $\operatorname{tr}(A) = \sum_{j = 1}^{n} \lambda_j$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$ and $\lambda_{1}, \ldots, \lambda_{n}$ be the eigenvalues of $\mathbf{A}$, counted with algebraic multiplicity. $\det(\mathbf{A}) = \prod_{j = 1}^{n} \lambda_{j}$ and $\operatorname{tr}(\mathbf{A}) = \sum_{j = 1}^{n} \lambda_{j}$.
 :::
 
 *Proof.*
-From the characteristic polynomial $p_A(z) = \det(zI - A)$ and its factorization $p_A(z) = \prod_{j = 1}^{n}(z - \lambda_j)$, setting $z = 0$ gives $\det(-A) = (-1)^n\det(A) = (-1)^n\prod_{j = 1}^{n}\lambda_j$, so $\det(A) = \prod_{j = 1}^{n}\lambda_j$. For the trace, the coefficient of $z^{n - 1}$ in $p_A(z) = \det(zI - A)$ is $-\sum_{j = 1}^{n}a_{jj} = -\operatorname{tr}(A)$. From the factored form, the coefficient of $z^{n - 1}$ is $-\sum_{j = 1}^{n}\lambda_j$. Thus $\operatorname{tr}(A) = \sum_{j = 1}^{n}\lambda_j$.
+From the characteristic polynomial $p_{\mathbf{A}}(z) = \det(z \mathbf{I} - \mathbf{A})$ and its factorization $p_{\mathbf{A}}(z) = \prod_{j = 1}^{n}(z - \lambda_{j})$, setting $z = 0$ gives $\det(-\mathbf{A}) = (-1)^{n}\det(\mathbf{A}) = (-1)^{n}\prod_{j = 1}^{n}\lambda_{j}$, so $\det(\mathbf{A}) = \prod_{j = 1}^{n}\lambda_{j}$. For the trace, the coefficient of $z^{n - 1}$ in $p_{\mathbf{A}}(z) = \det(z \mathbf{I} - \mathbf{A})$ is $-\sum_{j = 1}^{n}A_{jj} = -\operatorname{tr}(\mathbf{A})$. From the factored form, the coefficient of $z^{n - 1}$ is $-\sum_{j = 1}^{n}\lambda_{j}$. Thus $\operatorname{tr}(\mathbf{A}) = \sum_{j = 1}^{n}\lambda_{j}$.
 
 ::: definition:Orthogonal Matrix
-Let $Q \in \mathbb{R}^{n, n}$. $Q$ is an orthogonal matrix if the columns of $Q$ are orthonormal.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$. $\mathbf{Q}$ is an orthogonal matrix if the columns of $\mathbf{Q}$ are orthonormal.
 :::
 
 ::: proposition
-Let $Q \in \mathbb{R}^{n, n}$. $Q$ is an orthogonal matrix iff $Q^T Q = I$.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$. $\mathbf{Q}$ is an orthogonal matrix iff $\mathbf{Q}^{T} \mathbf{Q} = \mathbf{I}$.
 ::: ^orthogonal-qtq-characterization
 
 ::: proposition
-Let $Q \in \mathbb{R}^{n, n}$. $Q$ is an orthogonal matrix iff $\|Qx\|_2 = \|x\|_2$ for any $x \in \mathbb{R}^n$.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$. $\mathbf{Q}$ is an orthogonal matrix iff for any $\mathbf{x} \in \mathbb{R}^{n}$, $\lVert \mathbf{Q} \mathbf{x}\rVert_{2} = \lVert \mathbf{x}\rVert_{2}$.
 ::: ^orthogonal-norm-preservation
 
 ::: proposition
-Let $Q \in \mathbb{R}^{n, n}$. If $Q$ is an orthogonal matrix, then $\|Qx - Qy\|_2 = \|x - y\|_2$ for any $x, y \in \mathbb{R}^n$.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$. If $\mathbf{Q}$ is an orthogonal matrix, then $\lVert \mathbf{Q} \mathbf{x} - \mathbf{Q} \mathbf{y}\rVert_{2} = \lVert \mathbf{x} - \mathbf{y}\rVert_{2}$ for any $\mathbf{x}, \mathbf{y} \in \mathbb{R}^{n}$.
 ::: ^orthogonal-distance-preservation
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}^n$. Assume $f(0) = 0$ and $\|f(x) - f(y)\|_2 = \|x - y\|_2$ for any $x, y \in \mathbb{R}^n$. There exists an orthogonal matrix $Q$ s.t. $f(x) = Qx$ for any $x \in \mathbb{R}^n$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}^{n}$. Assume $f(0) = 0$ and $\lVert f(\mathbf{x}) - f(\mathbf{y})\rVert_{2} = \lVert \mathbf{x} - \mathbf{y}\rVert_{2}$ for any $\mathbf{x}, \mathbf{y} \in \mathbb{R}^{n}$. There exists an orthogonal matrix $\mathbf{Q}$ s.t. for any $\mathbf{x} \in \mathbb{R}^{n}$, $f(\mathbf{x}) = \mathbf{Q} \mathbf{x}$.
 ::: ^proposition-cba0f1
 
 *Proof.*
-Let $e_{1}, e_{2}, \cdots , e_{n}$ be the standard basis of $\mathbb{R}^{n}$.
+Let $\mathbf{e}_{1}, \mathbf{e}_{2}, \ldots, \mathbf{e}_{n}$ be the standard basis of $\mathbb{R}^{n}$.
 $$
-\begin{align}
-\|f(e_{i}) - f(e_{j})\| = \|e_{i} - e_{j}\|& \implies (f(e_{i}) - f(e_{j}))^T(f(e_{i}) - f(e_{j})) = (e_{i} - e_{j})^T(e_{i} - e_{j})\\
-& \implies f(e_{i})^Tf(e_{i}) + f(e_{j})^Tf(e_{j}) - 2f(e_{i})^Tf(e_{j}) = e_{i}^Te_{i} + e_{j}^Te_{j} - 2e_{i}^Te_{j}\\
-& \implies f(e_{i})^Tf(e_{j}) = e_{i}^Te_{j}\\
-\end{align}.
+\begin{aligned}
+\lVert f(\mathbf{e}_{i}) - f(\mathbf{e}_{j})\rVert_{2} = \lVert \mathbf{e}_{i} - \mathbf{e}_{j}\rVert_{2}& \implies (f(\mathbf{e}_{i}) - f(\mathbf{e}_{j}))^{T}(f(\mathbf{e}_{i}) - f(\mathbf{e}_{j})) = (\mathbf{e}_{i} - \mathbf{e}_{j})^{T}(\mathbf{e}_{i} - \mathbf{e}_{j})\\
+& \implies f(\mathbf{e}_{i})^{T}f(\mathbf{e}_{i}) + f(\mathbf{e}_{j})^{T}f(\mathbf{e}_{j}) - 2f(\mathbf{e}_{i})^{T}f(\mathbf{e}_{j}) = \mathbf{e}_{i}^{T} \mathbf{e}_{i} + \mathbf{e}_{j}^{T} \mathbf{e}_{j} - 2 \mathbf{e}_{i}^{T} \mathbf{e}_{j}\\
+& \implies f(\mathbf{e}_{i})^{T}f(\mathbf{e}_{j}) = \mathbf{e}_{i}^{T} \mathbf{e}_{j}\\
+\end{aligned}.
 $$
-This implies that $f(e_{1}), f(e_{2}), \cdots , f(e_{n})$ form an orthonormal basis. And it is obvious that $Q = [f(e_{1}) \, f(e_{2}) \, \cdots \, f(e_{n})]$.
+This implies that $f(\mathbf{e}_{1}), f(\mathbf{e}_{2}), \ldots, f(\mathbf{e}_{n})$ form an orthonormal basis. And it is obvious that $\mathbf{Q} = \begin{pmatrix} f(\mathbf{e}_{1}) & f(\mathbf{e}_{2}) & \cdots & f(\mathbf{e}_{n}) \end{pmatrix}$.
 
-::: note
+::: remark
 [[#^proposition-cba0f1|Proposition 15]] is a stronger converse to [[#^orthogonal-distance-preservation|Proposition 14]].
 :::
 
 ::: proposition
-Let $Q \in \mathbb{R}^{n, n}$. If $Q$ is an orthogonal matrix, then $\det(Q) = \pm 1$.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$. If $\mathbf{Q}$ is an orthogonal matrix, then $\det(\mathbf{Q}) = \pm 1$.
 ::: ^orthogonal-determinant
 
-::: note
-For [[#^orthogonal-determinant|Proposition 16]], if $\det(Q) = 1$, the columns of $Q$ have positive orientation; if $\det(Q) = -1$, the columns of $Q$ have negative orientation.
+::: remark
+For [[#^orthogonal-determinant|Proposition 16]], if $\det(\mathbf{Q}) = 1$, the columns of $\mathbf{Q}$ have positive orientation; if $\det(\mathbf{Q}) = -1$, the columns of $\mathbf{Q}$ have negative orientation.
 :::
 
 ::: proposition
-Let $Q \in \mathbb{R}^{n, n}$ and $\lambda \in \mathbb{C}$. If $Q$ is an orthogonal matrix and $\lambda$ is an eigenvalue of $Q$, then $|\lambda| = 1$.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$ and $\lambda \in \mathbb{C}$. If $\mathbf{Q}$ is an orthogonal matrix and $\lambda$ is an eigenvalue of $\mathbf{Q}$, then $\lvert \lambda\rvert = 1$.
 ::: ^orthogonal-eigenvalue-modulus
 
 ::: proposition
-Let $Q \in \mathbb{R}^{n, n}$ and $\lambda \in \mathbb{C}$. If $Q$ is an orthogonal matrix and $\lambda$ is an eigenvalue of $Q$, then $\frac{1}{\lambda}$ is an eigenvalue of $Q^T$.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$ and $\lambda \in \mathbb{C}$. If $\mathbf{Q}$ is an orthogonal matrix and $\lambda$ is an eigenvalue of $\mathbf{Q}$, then $\frac{1}{\lambda}$ is an eigenvalue of $\mathbf{Q}^{T}$.
 ::: ^orthogonal-transpose-reciprocal-eigenvalue
 
 ::: proposition
-Let $Q \in \mathbb{R}^{n, n}$, $\lambda_{i}, \lambda_{j} \in \mathbb{C}$, and $v, w \in \mathbb{C}^{n}$. If $Q$ is an orthogonal matrix, $\lambda_{i}$ and $\lambda_{j}$ are distinct eigenvalues of $Q$, and $v, w$ are eigenvectors corresponding to $\lambda_{i}$ and $\lambda_{j}$, then $v^H w = w^H v = 0$.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$, $\lambda_{i}, \lambda_{j} \in \mathbb{C}$, and $\mathbf{v}, \mathbf{w} \in \mathbb{C}^{n}$. If $\mathbf{Q}$ is an orthogonal matrix, $\lambda_{i}$ and $\lambda_{j}$ are distinct eigenvalues of $\mathbf{Q}$, and $\mathbf{v}, \mathbf{w}$ are eigenvectors corresponding to $\lambda_{i}$ and $\lambda_{j}$, then $\mathbf{v}^{H} \mathbf{w} = \mathbf{w}^{H} \mathbf{v} = 0$.
 ::: ^orthogonal-distinct-eigenvectors
 
 *Proof.*
-$\lambda_{i}w^Hv = w^H\lambda_{i}v = w^HQv = (Q^Tw)^Hv = (\lambda_{j}^{-1}w)^Hv = \lambda_{j}w^Hv$, implying that $v^Hw = w^Hv = 0$.
+$$
+\lambda_{i} \mathbf{w}^{H} \mathbf{v} = \mathbf{w}^{H} \lambda_{i} \mathbf{v} = \mathbf{w}^{H} \mathbf{Q} \mathbf{v} = (\mathbf{Q}^{T} \mathbf{w})^{H} \mathbf{v} = (\lambda_{j}^{-1} \mathbf{w})^{H} \mathbf{v} = \lambda_{j} \mathbf{w}^{H} \mathbf{v},
+$$
+implying that $\mathbf{v}^{H} \mathbf{w} = \mathbf{w}^{H} \mathbf{v} = 0$.
 
 ::: definition:Unitary Matrix
-Let $Q \in \mathbb{C}^{n, n}$. $Q$ is a unitary matrix if the columns of $Q$ are orthonormal.
+Let $\mathbf{Q} \in \mathbb{C}^{n, n}$. $\mathbf{Q}$ is a unitary matrix if the columns of $\mathbf{Q}$ are orthonormal.
 :::
 
-::: note
-[[#^orthogonal-qtq-characterization|Proposition 12]], [[#^orthogonal-norm-preservation|Proposition 13]], [[#^orthogonal-distance-preservation|Proposition 14]], [[#^orthogonal-eigenvalue-modulus|Proposition 17]], [[#^orthogonal-transpose-reciprocal-eigenvalue|Proposition 18]], and [[#^orthogonal-distinct-eigenvectors|Proposition 19]] follow if $^T$ is changed to $^H$.
+::: remark
+[[#^orthogonal-qtq-characterization|Proposition 12]], [[#^orthogonal-norm-preservation|Proposition 13]], [[#^orthogonal-distance-preservation|Proposition 14]], [[#^orthogonal-eigenvalue-modulus|Proposition 17]], [[#^orthogonal-transpose-reciprocal-eigenvalue|Proposition 18]], and [[#^orthogonal-distinct-eigenvectors|Proposition 19]] follow if $^{T}$ is changed to $^{H}$.
 :::
 
 ::: definition:Similarity Transformation
-Let $A, X \in \mathbb{C}^{n, n}$. Assume $X$ is nonsingular. The similarity transformation of $A$ by $X$ is the map $A \mapsto X^{-1} A X$.
+Let $\mathbf{A}, \mathbf{X} \in \mathbb{C}^{n, n}$. Assume $\mathbf{X}$ is nonsingular. The similarity transformation of $\mathbf{A}$ by $\mathbf{X}$ is the map $f(\mathbf{A}) := \mathbf{X}^{-1} \mathbf{A} \mathbf{X}$.
 :::
 
 ::: proposition
-Let $A, X \in \mathbb{C}^{n, n}$. Assume $X$ is nonsingular. The matrices $A$ and $X^{-1} A X$ have the same characteristic polynomial, eigenvalues, algebraic multiplicities and geometric multiplicities.
+Let $\mathbf{A}, \mathbf{X} \in \mathbb{C}^{n, n}$. Assume $\mathbf{X}$ is nonsingular. The matrices $\mathbf{A}$ and $\mathbf{X}^{-1} \mathbf{A} \mathbf{X}$ have the same characteristic polynomial, eigenvalues, algebraic multiplicities and geometric multiplicities.
 :::
 
 ::: proposition
-Let $A \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $A$. The algebraic multiplicity of $\lambda$ is at least as great as its geometric multiplicity.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$ and $\lambda \in \mathbb{C}$. Assume $\lambda$ is an eigenvalue of $\mathbf{A}$. The algebraic multiplicity of $\lambda$ is at least as great as its geometric multiplicity.
 :::
 
 *Proof.*
-Let $m$ be the geometric multiplicity of $\lambda$ for $A$. Form a matrix $\hat{V} \in \mathbb{C}^{n, m}$ whose $m$ columns constitute an orthonormal basis of the eigenspace $\{x : Ax = \lambda x\}$. Extend $\hat{V}$ to a square unitary matrix $V \in \mathbb{C}^{n, n}$. Then $B = V^H A V = \begin{bmatrix} \lambda I_m & C \\ 0 & D \end{bmatrix}$, where $C \in \mathbb{C}^{m, n - m}$ and $D \in \mathbb{C}^{n - m, n - m}$. $\det(zI_n - B) = \det(zI_m - \lambda I_m)\det(zI_{n - m} - D) = (z - \lambda)^m \det(zI_{n - m} - D)$. Therefore the algebraic multiplicity of $\lambda$ as an eigenvalue of $B$ is at least $m$. Since similarity transformations preserve multiplicities, the same is true for $A$.
+Let $m$ be the geometric multiplicity of $\lambda$ for $\mathbf{A}$. Form a matrix $\hat{\mathbf{V}} \in \mathbb{C}^{n, m}$ whose $m$ columns constitute an orthonormal basis of the eigenspace $\{\mathbf{x} : \mathbf{A} \mathbf{x} = \lambda \mathbf{x}\}$. Extend $\hat{\mathbf{V}}$ to a square unitary matrix $\mathbf{V} \in \mathbb{C}^{n, n}$. Then $\mathbf{B} := \mathbf{V}^{H} \mathbf{A} \mathbf{V} = \begin{pmatrix} \lambda \mathbf{I}_{m} & \mathbf{C} \\ 0 & \mathbf{D} \end{pmatrix}$, where $\mathbf{C} \in \mathbb{C}^{m, n - m}$ and $\mathbf{D} \in \mathbb{C}^{n - m, n - m}$. $\det(z \mathbf{I}_{n} - \mathbf{B}) = \det(z \mathbf{I}_{m} - \lambda \mathbf{I}_{m})\det(z \mathbf{I}_{n - m} - \mathbf{D}) = (z - \lambda)^{m} \det(z \mathbf{I}_{n - m} - \mathbf{D})$. Therefore the algebraic multiplicity of $\lambda$ as an eigenvalue of $\mathbf{B}$ is at least $m$. Since similarity transformations preserve multiplicities, the same is true for $\mathbf{A}$.
 
 ::: proposition
-Let $A \in \mathbb{C}^{n, n}$. $A$ is nondefective iff there exist a nonsingular matrix $X \in \mathbb{C}^{n, n}$ and a diagonal matrix $\Lambda \in \mathbb{C}^{n, n}$ s.t. $A = X \Lambda X^{-1}$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. $\mathbf{A}$ is nondefective iff there exist a nonsingular matrix $\mathbf{X} \in \mathbb{C}^{n, n}$ and a diagonal matrix $\boldsymbol{\Lambda} \in \mathbb{C}^{n, n}$ s.t. $\mathbf{A} = \mathbf{X} \boldsymbol{\Lambda} \mathbf{X}^{-1}$.
 :::
 
 *Proof.*
-$\Longleftarrow$: Given $A = X\Lambda X^{-1}$, $\Lambda$ is diagonal and therefore nondefective. Since similarity transformations preserve eigenvalues and multiplicities, $A$ is nondefective. $\Longrightarrow$: A nondefective matrix has $n$ linearly independent eigenvectors, since each eigenvalue contributes as many independent eigenvectors as its algebraic multiplicity. Form $X$ from these $n$ eigenvectors. Then $X$ is nonsingular and $A = X\Lambda X^{-1}$.
+Sufficiency: Given $\mathbf{A} = \mathbf{X} \boldsymbol{\Lambda} \mathbf{X}^{-1}$, $\boldsymbol{\Lambda}$ is diagonal and therefore nondefective. Since similarity transformations preserve eigenvalues and multiplicities, $\mathbf{A}$ is nondefective. Necessity: A nondefective matrix has $n$ linearly independent eigenvectors, since each eigenvalue contributes as many independent eigenvectors as its algebraic multiplicity. Form $\mathbf{X}$ from these $n$ eigenvectors. Then $\mathbf{X}$ is nonsingular and $\mathbf{A} = \mathbf{X} \boldsymbol{\Lambda} \mathbf{X}^{-1}$.
 
 ::: theorem:Schur Factorization
-Let $A \in \mathbb{C}^{n, n}$. There exist a unitary matrix $Q$ and an upper-triangular matrix $T$ s.t. $A = Q T Q^H$, and the eigenvalues of $A$ appear on the diagonal of $T$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. There exist a unitary matrix $\mathbf{Q}$ and an upper-triangular matrix $\mathbf{T}$ s.t. $\mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{H}$, and the eigenvalues of $\mathbf{A}$ appear on the diagonal of $\mathbf{T}$.
 :::
 
 *Proof.*
-By induction on $n$. The case $n = 1$ is trivial. Suppose $n \ge 2$. Let $x$ be an eigenvector of $A$ with eigenvalue $\lambda$. Normalize $x$ and let it be the first column of a unitary matrix $U$. Then $U^HAU = \begin{pmatrix} \lambda & B \\ 0 & C \end{pmatrix}$. By the inductive hypothesis, $C$ has a Schur factorization $C = VTV^H$. Set $Q = U\begin{pmatrix} 1 & 0 \\ 0 & V \end{pmatrix}$. Then $Q^HAQ = \begin{pmatrix} \lambda & BV \\ 0 & T \end{pmatrix}$, which is upper-triangular.
+By induction on $n$. The case $n = 1$ is trivial. Suppose $n \geq 2$. Let $\mathbf{x}$ be an eigenvector of $\mathbf{A}$ with eigenvalue $\lambda$. Normalize $\mathbf{x}$ and let it be the first column of a unitary matrix $\mathbf{U}$. Then $\mathbf{U}^{H} \mathbf{A} \mathbf{U} = \begin{pmatrix} \lambda & \mathbf{B} \\ 0 & \mathbf{C} \end{pmatrix}$. By the inductive hypothesis, $\mathbf{C}$ has a Schur factorization $\mathbf{C} = \mathbf{V} \mathbf{T} \mathbf{V}^{H}$. Set $\mathbf{Q} := \mathbf{U} \begin{pmatrix} 1 & 0 \\ 0 & \mathbf{V} \end{pmatrix}$. Then $\mathbf{Q}^{H} \mathbf{A} \mathbf{Q} = \begin{pmatrix} \lambda & \mathbf{B} \mathbf{V} \\ 0 & \mathbf{T} \end{pmatrix}$, which is upper-triangular.
 
 ::: definition:Hermitian Matrix
-Let $A \in \mathbb{C}^{n, n}$. $A$ is Hermitian if $A = A^H$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. $\mathbf{A}$ is Hermitian if $\mathbf{A} = \mathbf{A}^{H}$.
 :::
 
 ::: definition:Symmetric Matrix
-Let $A \in \mathbb{R}^{n, n}$. $A$ is symmetric if $A = A^T$.
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. $\mathbf{A}$ is symmetric if $\mathbf{A} = \mathbf{A}^{T}$.
 :::
 
 ::: definition:Normal Matrix
-Let $A \in \mathbb{C}^{n, n}$. $A$ is a normal matrix if $A^H A = A A^H$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. $\mathbf{A}$ is a normal matrix if $\mathbf{A}^{H} \mathbf{A} = \mathbf{A} \mathbf{A}^{H}$.
 :::
 
-::: note
-For real matrices, symmetry and Hermitian symmetry coincide. Every Hermitian matrix is normal since $A^H A = A^2 = AA^H$.
+::: remark
+For real matrices, symmetry and Hermitian symmetry coincide. Every Hermitian matrix is normal since $\mathbf{A}^{H} \mathbf{A} = \mathbf{A}^{2} = \mathbf{A} \mathbf{A}^{H}$.
 :::
 
 ::: theorem:Spectral Theorem
-Let $A \in \mathbb{C}^{n, n}$. $A$ is normal iff there exist a unitary matrix $Q \in \mathbb{C}^{n, n}$ and a diagonal matrix $\Lambda \in \mathbb{C}^{n, n}$ s.t. $A = Q\Lambda Q^H$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. $\mathbf{A}$ is normal iff there exist a unitary matrix $\mathbf{Q} \in \mathbb{C}^{n, n}$ and a diagonal matrix $\boldsymbol{\Lambda} \in \mathbb{C}^{n, n}$ s.t. $\mathbf{A} = \mathbf{Q} \boldsymbol{\Lambda} \mathbf{Q}^{H}$.
 :::
 
 *Proof.*
-If $A = Q\Lambda Q^H$, then $A^H A = Q\Lambda^H\Lambda Q^H = Q\Lambda\Lambda^H Q^H = AA^H$.
-Conversely, assume $A$ is normal. By Schur factorization, $A = QTQ^H$ with $Q$ unitary and $T$ upper-triangular. Since $T^H T = Q^H A^H A Q = Q^H AA^H Q = TT^H$, comparison of the $(1,1)$ entries gives $|t_{11}|^2 = \sum_{j = 1}^n |t_{1j}|^2$. Hence $t_{1j} = 0$ for $j > 1$, so $T = \operatorname{diag}(t_{11},T_1)$ with $T_1$ upper-triangular and normal. Induction on $n$ shows that $T$ is diagonal, giving the required factorization.
+If $\mathbf{A} = \mathbf{Q} \boldsymbol{\Lambda} \mathbf{Q}^{H}$, then
+$$
+\mathbf{A}^{H} \mathbf{A} = \mathbf{Q} \boldsymbol{\Lambda}^{H} \boldsymbol{\Lambda} \mathbf{Q}^{H} = \mathbf{Q} \boldsymbol{\Lambda} \boldsymbol{\Lambda}^{H} \mathbf{Q}^{H} = \mathbf{A} \mathbf{A}^{H}.
+$$
+Conversely, assume $\mathbf{A}$ is normal. By Schur factorization, $\mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{H}$ with $\mathbf{Q}$ unitary and $\mathbf{T}$ upper-triangular. Since $\mathbf{T}^{H} \mathbf{T} = \mathbf{Q}^{H} \mathbf{A}^{H} \mathbf{A} \mathbf{Q} = \mathbf{Q}^{H} \mathbf{A} \mathbf{A}^{H} \mathbf{Q} = \mathbf{T} \mathbf{T}^{H}$, comparison of the $(1, 1)$ entries gives $\lvert T_{11}\rvert^{2} = \sum_{j = 1}^{n} \lvert T_{1j}\rvert^{2}$. Hence $T_{1j} = 0$ for $j > 1$, so $\mathbf{T} = \operatorname{diag}(T_{11}, \mathbf{T}_{1})$ with $\mathbf{T}_{1}$ upper-triangular and normal. Induction on $n$ shows that $\mathbf{T}$ is diagonal, giving the required factorization.
 
 ::: lemma
-Let $A \in \mathbb{C}^{n, n}$. If $A$ is Hermitian, then all eigenvalues of $A$ are real.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. If $\mathbf{A}$ is Hermitian, then all eigenvalues of $\mathbf{A}$ are real.
 ::: ^symmetric-real-eigenvalues
 
 *Proof.*
-If $Av = \lambda v$ and $v \neq 0$, then $\lambda = \frac{v^H A v}{v^H v}$. Since $\overline{v^H A v} = v^H A^H v = v^H A v$, the numerator is real, so $\lambda \in \mathbb{R}$.
+If $\mathbf{A} \mathbf{v} = \lambda \mathbf{v}$ and $\mathbf{v} \neq 0$, then $\lambda = \frac{\mathbf{v}^{H} \mathbf{A} \mathbf{v}}{\mathbf{v}^{H} \mathbf{v}}$. Since $\overline{\mathbf{v}^{H} \mathbf{A} \mathbf{v}} = \mathbf{v}^{H} \mathbf{A}^{H} \mathbf{v} = \mathbf{v}^{H} \mathbf{A} \mathbf{v}$, the numerator is real, so $\lambda \in \mathbb{R}$.
 
 ::: lemma
-Let $A \in \mathbb{C}^{n, n}$, $\lambda,\mu \in \mathbb{R}$, and $u,v \in \mathbb{C}^n$. Assume $A$ is Hermitian, $\lambda \neq \mu$, and $u,v$ are eigenvectors corresponding to $\lambda,\mu$, respectively. $u^H v = v^H u = 0$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$, $\lambda, \mu \in \mathbb{R}$, and $\mathbf{u}, \mathbf{v} \in \mathbb{C}^{n}$. Assume $\mathbf{A}$ is Hermitian, $\lambda \neq \mu$, and $\mathbf{u}, \mathbf{v}$ are eigenvectors corresponding to $\lambda, \mu$, respectively. $\mathbf{u}^{H} \mathbf{v} = \mathbf{v}^{H} \mathbf{u} = 0$.
 ::: ^symmetric-distinct-eigenvectors
 
 *Proof.*
-$\lambda u^H v = (Au)^H v = u^H Av = \mu u^H v$. Since $\lambda \neq \mu$, $u^H v = v^H u = 0$.
+$\lambda \mathbf{u}^{H} \mathbf{v} = (\mathbf{A} \mathbf{u})^{H} \mathbf{v} = \mathbf{u}^{H} \mathbf{A} \mathbf{v} = \mu \mathbf{u}^{H} \mathbf{v}$. Since $\lambda \neq \mu$, $\mathbf{u}^{H} \mathbf{v} = \mathbf{v}^{H} \mathbf{u} = 0$.
 
 ::: corollary
-Let $A \in \mathbb{R}^{n, n}$. Assume $A = A^T$. There exist a real orthogonal matrix $Q \in \mathbb{R}^{n, n}$ and a real diagonal matrix $\Lambda \in \mathbb{R}^{n, n}$ s.t. $A = Q\Lambda Q^T$.
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. Assume $\mathbf{A} = \mathbf{A}^{T}$. There exist a real orthogonal matrix $\mathbf{Q} \in \mathbb{R}^{n, n}$ and a real diagonal matrix $\boldsymbol{\Lambda} \in \mathbb{R}^{n, n}$ s.t. $\mathbf{A} = \mathbf{Q} \boldsymbol{\Lambda} \mathbf{Q}^{T}$.
 :::
 
 *Proof.*
-Regard $A$ as a complex Hermitian matrix. The spectral theorem, together with [[#^symmetric-real-eigenvalues|Lemma 30]] and [[#^symmetric-distinct-eigenvectors|Lemma 31]], gives the required real orthogonal factorization.
+Regard $\mathbf{A}$ as a complex Hermitian matrix. The spectral theorem, together with [[#^symmetric-real-eigenvalues|Lemma 30]] and [[#^symmetric-distinct-eigenvectors|Lemma 31]], gives the required real orthogonal factorization.
 
 ::: theorem:Rayleigh–Ritz Theorem
-Let $A \in \mathbb{R}^{n, n}$. Assume $A = A^T$ and its eigenvalues satisfy $\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_n$. $\lambda_n \leq \frac{x^T A x}{x^T x} \leq \lambda_1$ for any $x \in \mathbb{R}^n \setminus \{0\}$. Moreover, $\lambda_1 = \underset{\|x\| = 1}{\max}x^T A x$ and $\lambda_n = \underset{\|x\| = 1}{\min}x^T A x$.
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. Assume $\mathbf{A} = \mathbf{A}^{T}$ and its eigenvalues satisfy $\lambda_{1} \geq \lambda_{2} \geq \cdots \geq \lambda_{n}$. For any $\mathbf{x} \in \mathbb{R}^{n} \setminus \{0\}$, $\lambda_{n} \leq \frac{\mathbf{x}^{T} \mathbf{A} \mathbf{x}}{\mathbf{x}^{T} \mathbf{x}} \leq \lambda_{1}$. Moreover, $\lambda_{1} = \underset{\lVert \mathbf{x}\rVert_{2} = 1}{\max} \mathbf{x}^{T} \mathbf{A} \mathbf{x}$ and $\lambda_{n} = \underset{\lVert \mathbf{x}\rVert_{2} = 1}{\min} \mathbf{x}^{T} \mathbf{A} \mathbf{x}$.
 :::
 
 *Proof.*
-Set $r(x) = \frac{x^T A x}{x^T x}$ for $x \neq 0$, the Rayleigh quotient. By the spectral theorem, choose an orthonormal eigenbasis $q_1,\ldots,q_n$ and write $x = \sum_{j = 1}^n c_jq_j$. Then
+Set $r(\mathbf{x}) := \frac{\mathbf{x}^{T} \mathbf{A} \mathbf{x}}{\mathbf{x}^{T} \mathbf{x}}$ for $\mathbf{x} \neq 0$, the Rayleigh quotient. By the spectral theorem, choose an orthonormal eigenbasis $\mathbf{q}_{1}, \ldots, \mathbf{q}_{n}$ and write $\mathbf{x} = \sum_{j = 1}^{n} c_{j} \mathbf{q}_{j}$. Then
 $$
-r(x) = \frac{\sum_{j = 1}^n \lambda_j c_j^2}{\sum_{j = 1}^n c_j^2}.
+r(\mathbf{x}) = \frac{\sum_{j = 1}^{n} \lambda_{j} c_{j}^{2}}{\sum_{j = 1}^{n} c_{j}^{2}}.
 $$
-This is a weighted average of the eigenvalues, so $\lambda_n \leq r(x) \leq \lambda_1$. Taking $x = q_1$ and $x = q_n$ attains the upper and lower bounds, respectively. On the unit sphere, $r(x) = x^T A x$, proving both extremal formulas.
-In particular, $r(q) = \lambda$ whenever $Aq = \lambda q$ and $q \neq 0$. Differentiation gives $\nabla r(x) = \frac{2}{x^T x}(Ax - r(x)x)$, so $\nabla r(q) = 0$ at every eigenvector. Since $r$ is smooth near any nonzero eigenvector $q$, Taylor expansion gives $r(x) - r(q) = O(\|x - q\|_2^2)$ as $x \to q$.
+This is a weighted average of the eigenvalues, so $\lambda_{n} \leq r(\mathbf{x}) \leq \lambda_{1}$. Taking $\mathbf{x} = \mathbf{q}_{1}$ and $\mathbf{x} = \mathbf{q}_{n}$ attains the upper and lower bounds, respectively. On the unit sphere, $r(\mathbf{x}) = \mathbf{x}^{T} \mathbf{A} \mathbf{x}$, proving both extremal formulas.
+In particular, $r(\mathbf{q}) = \lambda$ whenever $\mathbf{A} \mathbf{q} = \lambda \mathbf{q}$ and $\mathbf{q} \neq 0$. Differentiation gives $\nabla r(\mathbf{x}) = \frac{2}{\mathbf{x}^{T} \mathbf{x}}(\mathbf{A} \mathbf{x} - r(\mathbf{x}) \mathbf{x})$, so $\nabla r(\mathbf{q}) = 0$ at every eigenvector. Since $r$ is smooth near any nonzero eigenvector $\mathbf{q}$, Taylor expansion gives $r(\mathbf{x}) - r(\mathbf{q}) = O(\lVert \mathbf{x} - \mathbf{q}\rVert_{2}^{2})$ as $\mathbf{x} \to \mathbf{q}$.
 
 ::: definition:Definiteness of Symmetric Matrices
-Let $A \in \mathbb{R}^{n, n}$. Assume $A = A^T$. $A$ is positive definite if $x^T A x > 0$ for any $x \in \mathbb{R}^n \setminus \{0\}$, and positive semidefinite if $x^T A x \geq 0$ for any $x \in \mathbb{R}^n$. $A$ is negative definite or negative semidefinite if $-A$ is positive definite or positive semidefinite, respectively. $A$ is indefinite if there exist $x, y \in \mathbb{R}^n$ s.t. $x^T A x > 0$ and $y^T A y < 0$.
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. Assume $\mathbf{A} = \mathbf{A}^{T}$. $\mathbf{A}$ is positive definite if for any $\mathbf{x} \in \mathbb{R}^{n} \setminus \{0\}$, $\mathbf{x}^{T} \mathbf{A} \mathbf{x} > 0$, and positive semidefinite if for any $\mathbf{x} \in \mathbb{R}^{n}$, $\mathbf{x}^{T} \mathbf{A} \mathbf{x} \geq 0$. $\mathbf{A}$ is negative definite or negative semidefinite if $-\mathbf{A}$ is positive definite or positive semidefinite, respectively. $\mathbf{A}$ is indefinite if there exist $\mathbf{x}, \mathbf{y} \in \mathbb{R}^{n}$ s.t. $\mathbf{x}^{T} \mathbf{A} \mathbf{x} > 0$ and $\mathbf{y}^{T} \mathbf{A} \mathbf{y} < 0$.
 :::
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, n}$. Assume $A = A^T$. $A$ is positive semidefinite iff all eigenvalues of $A$ are nonnegative.
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. Assume $\mathbf{A} = \mathbf{A}^{T}$. $\mathbf{A}$ is positive semidefinite iff all eigenvalues of $\mathbf{A}$ are nonnegative.
 :::
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, n}$. $A$ is symmetric positive semidefinite iff there exists $B \in \mathbb{R}^{n, n}$ s.t. $A = B^T B$. In this case, $A$ has a unique symmetric positive semidefinite square root $A^{\frac{1}{2}}$.
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. $\mathbf{A}$ is symmetric positive semidefinite iff there exists $\mathbf{B} \in \mathbb{R}^{n, n}$ s.t. $\mathbf{A} = \mathbf{B}^{T} \mathbf{B}$. In this case, $\mathbf{A}$ has a unique symmetric positive semidefinite square root $\mathbf{A}^{\frac{1}{2}}$.
 :::
 
 *Proof.*
-If $A = B^T B$, then $A = A^T$ and $x^T A x = \|Bx\|_2^2 \geq 0$ for any $x \in \mathbb{R}^n$. Conversely, if $A$ is symmetric positive semidefinite, its spectral decomposition is $A = U\Lambda U^T$ with $\Lambda = \operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ and $\lambda_j \geq 0$. Set $C = U\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})U^T.$ Then $C$ is symmetric positive semidefinite and $C^2 = A$. Taking $B = C$ gives $A = B^T B$.
-For uniqueness, let $D$ be any symmetric positive semidefinite matrix with $D^2 = A$. Since $DA = D^3 = AD$, each eigenspace $E_\lambda$ of $A$ is invariant under $D$. The restriction of $D$ to $E_\lambda$ is symmetric positive semidefinite, and its eigenvalues $\mu$ satisfy $\mu^2 = \lambda$. Hence it equals $\sqrt{\lambda}I$ on $E_\lambda$. This determines $D$ uniquely and gives $D = C = A^{\frac{1}{2}}$.
+If $\mathbf{A} = \mathbf{B}^{T} \mathbf{B}$, then $\mathbf{A} = \mathbf{A}^{T}$ and $\mathbf{x}^{T} \mathbf{A} \mathbf{x} = \lVert \mathbf{B} \mathbf{x}\rVert_{2}^{2} \geq 0$ for any $\mathbf{x} \in \mathbb{R}^{n}$. Conversely, if $\mathbf{A}$ is symmetric positive semidefinite, its spectral decomposition is $\mathbf{A} = \mathbf{U} \boldsymbol{\Lambda} \mathbf{U}^{T}$ with $\boldsymbol{\Lambda} = \operatorname{diag}(\lambda_{1}, \ldots, \lambda_{n})$ and $\lambda_{j} \geq 0$. Set $\mathbf{C} := \mathbf{U} \operatorname{diag}(\lambda_{1}^{\frac{1}{2}}, \ldots, \lambda_{n}^{\frac{1}{2}}) \mathbf{U}^{T}$. Then $\mathbf{C}$ is symmetric positive semidefinite and $\mathbf{C}^{2} = \mathbf{A}$. Taking $\mathbf{B} = \mathbf{C}$ gives $\mathbf{A} = \mathbf{B}^{T} \mathbf{B}$.
+For uniqueness, let $\mathbf{D}$ be any symmetric positive semidefinite matrix with $\mathbf{D}^{2} = \mathbf{A}$. Since $\mathbf{D} \mathbf{A} = \mathbf{D}^{3} = \mathbf{A} \mathbf{D}$, each eigenspace $E_{\lambda}$ of $\mathbf{A}$ is invariant under $\mathbf{D}$. The restriction of $\mathbf{D}$ to $E_{\lambda}$ is symmetric positive semidefinite, and its eigenvalues $\mu$ satisfy $\mu^{2} = \lambda$. Hence it equals $\lambda^{\frac{1}{2}} \mathbf{I}$ on $E_{\lambda}$. This determines $\mathbf{D}$ uniquely and gives $\mathbf{D} = \mathbf{C} = \mathbf{A}^{\frac{1}{2}}$.
 
 ::: definition:Definiteness of Hermitian Matrices
-Let $A \in \mathbb{C}^{n, n}$. Assume $A = A^H$. $A$ is positive definite if $x^H A x > 0$ for any $x \in \mathbb{C}^n \setminus \{0\}$, and positive semidefinite if $x^H A x \geq 0$ for any $x \in \mathbb{C}^n$. $A$ is negative definite or negative semidefinite if $-A$ is positive definite or positive semidefinite, respectively. $A$ is indefinite if there exist $x, y \in \mathbb{C}^n$ s.t. $x^H A x > 0$ and $y^H A y < 0$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. Assume $\mathbf{A} = \mathbf{A}^{H}$. $\mathbf{A}$ is positive definite if for any $\mathbf{x} \in \mathbb{C}^{n} \setminus \{0\}$, $\mathbf{x}^{H} \mathbf{A} \mathbf{x} > 0$, and positive semidefinite if for any $\mathbf{x} \in \mathbb{C}^{n}$, $\mathbf{x}^{H} \mathbf{A} \mathbf{x} \geq 0$. $\mathbf{A}$ is negative definite or negative semidefinite if $-\mathbf{A}$ is positive definite or positive semidefinite, respectively. $\mathbf{A}$ is indefinite if there exist $\mathbf{x}, \mathbf{y} \in \mathbb{C}^{n}$ s.t. $\mathbf{x}^{H} \mathbf{A} \mathbf{x} > 0$ and $\mathbf{y}^{H} \mathbf{A} \mathbf{y} < 0$.
 :::
 
 ::: proposition
-Let $A \in \mathbb{C}^{n, n}$. If $A$ is Hermitian positive definite, then the eigenvalues of $A$ are positive real numbers.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. If $\mathbf{A}$ is Hermitian positive definite, then the eigenvalues of $\mathbf{A}$ are positive real numbers.
 :::
 
 ::: theorem:Cholesky Factorization
-Let $A \in \mathbb{C}^{n, n}$. If $A$ is Hermitian positive definite, then $A$ has a unique Cholesky factorization $A = R^HR$, where $R \in \mathbb{C}^{n, n}$ is upper-triangular with positive diagonal entries $r_{jj} > 0$.
+Let $\mathbf{A} \in \mathbb{C}^{n, n}$. If $\mathbf{A}$ is Hermitian positive definite, then $\mathbf{A}$ has a unique Cholesky factorization $\mathbf{A} = \mathbf{R}^{H} \mathbf{R}$, where $\mathbf{R} \in \mathbb{C}^{n, n}$ is upper-triangular with positive diagonal entries $R_{jj} > 0$.
 ::: ^cholesky-factorization
 
 *Proof.*
-Existence: Write $A = \begin{pmatrix} a_{11} & w^H \\ w & K \end{pmatrix}$ with $a_{11} > 0$. Set $\alpha = \sqrt{a_{11}}$. Then $A = R_1^HA_1R_1$ where $R_1 = \begin{pmatrix} \alpha & \frac{w^H}{\alpha} \\ 0 & I \end{pmatrix}$ and $A_1 = \begin{pmatrix} 1 & 0 \\ 0 & K - \frac{ww^H}{a_{11}} \end{pmatrix}$. The submatrix $K - \frac{ww^H}{a_{11}}$ is positive definite since it is an $(n - 1) \times (n - 1)$ principal submatrix of $R_1^{-H}AR_1^{-1}$. By induction, all submatrices $A_j$ that appear are positive definite, so the process cannot break down, giving $A = R^HR$.
-Uniqueness: At each step, $\alpha = \sqrt{a_{11}}$ is uniquely determined, which determines the first row of $R_1$. By induction, the factorization of each $A_j$ is unique, so $R$ is unique.
+Existence: Write $\mathbf{A} = \begin{pmatrix} A_{11} & \mathbf{w}^{H} \\ \mathbf{w} & \mathbf{K} \end{pmatrix}$ with $A_{11} > 0$. Set $\alpha := A_{11}^{\frac{1}{2}}$. Then $\mathbf{A} = \mathbf{R}_{1}^{H} \mathbf{A}_{1} \mathbf{R}_{1}$ where $\mathbf{R}_{1} := \begin{pmatrix} \alpha & \frac{\mathbf{w}^{H}}{\alpha} \\ 0 & \mathbf{I} \end{pmatrix}$ and $\mathbf{A}_{1} := \begin{pmatrix} 1 & 0 \\ 0 & \mathbf{K} - \frac{\mathbf{w} \mathbf{w}^{H}}{A_{11}} \end{pmatrix}$. The submatrix $\mathbf{K} - \frac{\mathbf{w} \mathbf{w}^{H}}{A_{11}}$ is positive definite since it is an $(n - 1) \times (n - 1)$ principal submatrix of $\mathbf{R}_{1}^{-H} \mathbf{A} \mathbf{R}_{1}^{-1}$. By induction, all submatrices $\mathbf{A}_{j}$ that appear are positive definite, so the process cannot break down, giving $\mathbf{A} = \mathbf{R}^{H} \mathbf{R}$.
+Uniqueness: At each step, $\alpha = A_{11}^{\frac{1}{2}}$ is uniquely determined, which determines the first row of $\mathbf{R}_{1}$. By induction, the factorization of each $\mathbf{A}_{j}$ is unique, so $\mathbf{R}$ is unique.
 
 ## Singular Value Decomposition
 ::: theorem:Singular Value Decomposition
-Let $A \in \mathbb{R}^{n, k}$. There exist orthogonal matrices $U \in \mathbb{R}^{n, n}$, orthogonal matrix $V \in \mathbb{R}^{k, k}$ and diagonal matrix $\Sigma = \begin{pmatrix}\sigma_1&0&\cdots&0\\0&\sigma_2&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&\sigma_p\\0&0&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&0\end{pmatrix} \in \mathbb{R}^{n, k}$ s.t. $A = U\Sigma V^T$, where $\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_p \ge 0$ and $p = \min(n, k)$. The singular values $\sigma_j$ are uniquely determined. For $p < j \le k$, set $\sigma_j = 0$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$. There exist orthogonal matrices $\mathbf{U} \in \mathbb{R}^{n, n}$, orthogonal matrix $\mathbf{V} \in \mathbb{R}^{k, k}$ and diagonal matrix
+$$
+\boldsymbol{\Sigma} = \begin{pmatrix}\sigma_{1}&0&\cdots&0\\0&\sigma_{2}&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&\sigma_{p}\\0&0&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&0\end{pmatrix} \in \mathbb{R}^{n, k}
+$$
+s.t. $\mathbf{A} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{T}$, where $\sigma_{1} \geq \sigma_{2} \geq \cdots \geq \sigma_{p} \geq 0$ and $p := \min\{n, k\}$. The singular values $\sigma_{j}$ are uniquely determined. For $p < j \leq k$, set $\sigma_{j} := 0$.
 ::: ^singular-value-decomposition
 
 *Proof.*
-Let $\sigma_1 = \|A\|$. Consider $f(v) = \|Av\|$ on $\{v \in \mathbb{R}^k:\|v\| = 1\}$. Since $f$ is continuous and $\{v \in \mathbb{R}^k:\|v\| = 1\}$ is compact, there exists $v_1 \in \mathbb{R}^k$ with $\|v_1\| = 1$ s.t. $\|Av_1\| = \sigma_1$. If $\sigma_1 = 0$, then $A = 0$ and the result follows by taking $U = I_n$, $V = I_k$, and $\Sigma = 0$. Assume $\sigma_1 > 0$. Define $u_1 = \frac{Av_1}{\sigma_{1}}$. Then $\|u_1\| = 1$ and $Av_1 = \sigma_1u_1$. Extend $u_1$ to an orthonormal basis $(u_1, u_2, \dots, u_n)$ of $\mathbb{R}^n$ and extend $v_1$ to an orthonormal basis $(v_1, v_2, \dots, v_k)$ of $\mathbb{R}^k$, and set $U_1 = [u_1\, u_2\, \cdots\, u_n] \in \mathbb{R}^{n, n}$ and $V_1 = [v_1\, v_2\, \cdots\, v_k] \in \mathbb{R}^{k, k}$. Define $S_{1} = U_1^T A V_1 = \begin{pmatrix}\sigma_1&w^T\\0&B_{1}\end{pmatrix}$ for some $w \in \mathbb{R}^{k - 1}$ and $B_1 \in \mathbb{R}^{n - 1, k - 1}$. We now claim that $w = 0$. Suppose $w \neq 0$. Then there exists $j \in \{2, \dots, k\}$ with $\alpha = u_1^T Av_j \neq 0$. For any $t \in \mathbb{R}$, define $x_t = v_1 + t v_j$. We have $\|x_t\| = \sqrt{1 + t^2}$ and $u_1^T A x_t = u_1^T A v_1 + t\, u_1^T A v_j = \sigma_1 + t\alpha$. Since $\|A x_t\| \ge |u_1^T A x_t|$, it suffices to show that for some $t$ we have $|\sigma_1 + t\alpha| > \sigma_1\sqrt{1 + t^2}$. Choose $t$ with the same sign as $\alpha$ and sufficiently small. Then $\sigma_1 + t\alpha > 0$ and $(\sigma_1 + t\alpha)^2 - \sigma_1^2(1 + t^2) = 2\sigma_1\alpha t + (\alpha^2 - \sigma_1^2)t^2 > 0$, so $\|A x_t\| \ge \sigma_1 + t\alpha > \sigma_1\|x_t\|$. This implies $\|A\| > \sigma_1$, a contradiction. Therefore $u_1^T Av_j = 0$ for all $j \ge 2$, hence $w = 0$ and $S_{1} = \begin{pmatrix}\sigma_1&0\\0&B_{1}\end{pmatrix}$. Now for the $i$-th iteration, let $\sigma_i = \|B_{i - 1}\|$. If $\sigma_i = 0$, then $B_{i - 1} = 0$; set $U_\ell$ and $V_\ell$ to identity matrices and $\sigma_\ell = 0$ for all $\ell \ge i$, and terminate the iteration. Otherwise, we do the same steps on $B_{i - 1}$ and get $\hat S_{i} = \hat{U}_{i}^TB_{i - 1}\hat{V}_{i} = \begin{pmatrix}\sigma_i&0\\0&B_{i}\end{pmatrix}$. Let $U_{i} = \begin{pmatrix}I & 0 \\ 0 & \hat{U}_{i}\end{pmatrix}$ and $V_{i} = \begin{pmatrix}I & 0 \\ 0 & \hat{V}_{i}\end{pmatrix}$. Then, $S_{i} = U_{i}^TS_{i - 1}V_{i}$. Therefore, $S_i = U_i^T\cdots U_1^T A V_1\cdots V_i$. Finally, $S_p$ has the same form as $\Sigma$ and we get $A = U\Sigma V^T$, where $U = U_1\cdots U_p$ and $V = V_1\cdots V_p$.
+Let $\sigma_{1} := \lVert \mathbf{A}\rVert_{2}$. Consider $f(\mathbf{v}) := \lVert \mathbf{A} \mathbf{v}\rVert_{2}$ on $\{\mathbf{v} \in \mathbb{R}^{k} : \lVert \mathbf{v}\rVert_{2} = 1\}$. Since $f$ is continuous and $\{\mathbf{v} \in \mathbb{R}^{k} : \lVert \mathbf{v}\rVert_{2} = 1\}$ is compact, there exists $\mathbf{v}_{1} \in \mathbb{R}^{k}$ with $\lVert \mathbf{v}_{1}\rVert_{2} = 1$ s.t. $\lVert \mathbf{A} \mathbf{v}_{1}\rVert_{2} = \sigma_{1}$. If $\sigma_{1} = 0$, then $\mathbf{A} = 0$ and the result follows by taking $\mathbf{U} = \mathbf{I}_{n}$, $\mathbf{V} = \mathbf{I}_{k}$, and $\boldsymbol{\Sigma} = 0$. Assume $\sigma_{1} > 0$. Define $\mathbf{u}_{1} := \frac{\mathbf{A} \mathbf{v}_{1}}{\sigma_{1}}$. Then $\lVert \mathbf{u}_{1}\rVert_{2} = 1$ and $\mathbf{A} \mathbf{v}_{1} = \sigma_{1} \mathbf{u}_{1}$. Extend $\mathbf{u}_{1}$ to an orthonormal basis $(\mathbf{u}_{1}, \mathbf{u}_{2}, \ldots, \mathbf{u}_{n})$ of $\mathbb{R}^{n}$ and extend $\mathbf{v}_{1}$ to an orthonormal basis $(\mathbf{v}_{1}, \mathbf{v}_{2}, \ldots, \mathbf{v}_{k})$ of $\mathbb{R}^{k}$, and set $\mathbf{U}_{1} := \begin{pmatrix} \mathbf{u}_{1} & \mathbf{u}_{2} & \cdots & \mathbf{u}_{n} \end{pmatrix} \in \mathbb{R}^{n, n}$ and $\mathbf{V}_{1} := \begin{pmatrix} \mathbf{v}_{1} & \mathbf{v}_{2} & \cdots & \mathbf{v}_{k} \end{pmatrix} \in \mathbb{R}^{k, k}$. Define $\mathbf{S}_{1} := \mathbf{U}_{1}^{T} \mathbf{A} \mathbf{V}_{1} = \begin{pmatrix}\sigma_{1}&\mathbf{w}^{T}\\0&\mathbf{B}_{1} \end{pmatrix}$ for some $\mathbf{w} \in \mathbb{R}^{k - 1}$ and $\mathbf{B}_{1} \in \mathbb{R}^{n - 1, k - 1}$. We now claim that $\mathbf{w} = 0$. Suppose $\mathbf{w} \neq 0$. Then there exists $j \in \{2, \ldots, k\}$ with $\alpha := \mathbf{u}_{1}^{T} \mathbf{A} \mathbf{v}_{j} \neq 0$. For any $t \in \mathbb{R}$, define $\mathbf{x}_{t} := \mathbf{v}_{1} + t \mathbf{v}_{j}$. We have $\lVert \mathbf{x}_{t}\rVert_{2} = (1 + t^{2})^{\frac{1}{2}}$ and $\mathbf{u}_{1}^{T} \mathbf{A} \mathbf{x}_{t} = \mathbf{u}_{1}^{T} \mathbf{A} \mathbf{v}_{1} + t\, \mathbf{u}_{1}^{T} \mathbf{A} \mathbf{v}_{j} = \sigma_{1} + t\alpha$. Since $\lVert \mathbf{A} \mathbf{x}_{t}\rVert_{2} \geq \lvert \mathbf{u}_{1}^{T} \mathbf{A} \mathbf{x}_{t}\rvert$, it suffices to show that for some $t$ we have $\lvert \sigma_{1} + t\alpha\rvert > \sigma_{1}(1 + t^{2})^{\frac{1}{2}}$. Choose $t$ with the same sign as $\alpha$ and sufficiently small. Then $\sigma_{1} + t\alpha > 0$ and $(\sigma_{1} + t\alpha)^{2} - \sigma_{1}^{2}(1 + t^{2}) = 2\sigma_{1}\alpha t + (\alpha^{2} - \sigma_{1}^{2})t^{2} > 0$, so $\lVert \mathbf{A} \mathbf{x}_{t}\rVert_{2} \geq \sigma_{1} + t\alpha > \sigma_{1}\lVert \mathbf{x}_{t}\rVert_{2}$. This implies $\lVert \mathbf{A}\rVert_{2} > \sigma_{1}$, a contradiction. Therefore $\mathbf{u}_{1}^{T} \mathbf{A} \mathbf{v}_{j} = 0$ for all $j \geq 2$, hence $\mathbf{w} = 0$ and $\mathbf{S}_{1} = \begin{pmatrix}\sigma_{1}&0\\0&\mathbf{B}_{1} \end{pmatrix}$. Now for the $i$-th iteration, let $\sigma_{i} := \lVert \mathbf{B}_{i - 1}\rVert_{2}$. If $\sigma_{i} = 0$, then $\mathbf{B}_{i - 1} = 0$; set $\mathbf{U}_{\ell}$ and $\mathbf{V}_{\ell}$ to identity matrices and $\sigma_{\ell} := 0$ for all $\ell \geq i$, and terminate the iteration. Otherwise, we do the same steps on $\mathbf{B}_{i - 1}$ and get $\hat{\mathbf{S}}_{i} = \hat{\mathbf{U}}_{i}^{T} \mathbf{B}_{i - 1} \hat{\mathbf{V}}_{i} = \begin{pmatrix}\sigma_{i}&0\\0&\mathbf{B}_{i} \end{pmatrix}$. Let $\mathbf{U}_{i} := \begin{pmatrix}\mathbf{I} & 0 \\ 0 & \hat{\mathbf{U}}_{i} \end{pmatrix}$ and $\mathbf{V}_{i} := \begin{pmatrix}\mathbf{I} & 0 \\ 0 & \hat{\mathbf{V}}_{i} \end{pmatrix}$. Then, $\mathbf{S}_{i} = \mathbf{U}_{i}^{T} \mathbf{S}_{i - 1} \mathbf{V}_{i}$. Therefore, $\mathbf{S}_{i} = \mathbf{U}_{i}^{T} \cdots \mathbf{U}_{1}^{T} \mathbf{A} \mathbf{V}_{1} \cdots \mathbf{V}_{i}$. Finally, $\mathbf{S}_{p}$ has the same form as $\boldsymbol{\Sigma}$ and we get $\mathbf{A} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{T}$, where $\mathbf{U} := \mathbf{U}_{1} \cdots \mathbf{U}_{p}$ and $\mathbf{V} := \mathbf{V}_{1} \cdots \mathbf{V}_{p}$.
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, k}$. Assume $A = U\Sigma V^T$ is a singular value decomposition. Set $p = \min(n, k)$ and denote the $i$-th columns of $U$ and $V$ by $u_i$ and $v_i$, respectively. $Av_i = \sigma_i u_i$ and $A^T u_i = \sigma_i v_i$ for any $i \in \{1, \ldots, p\}$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$. Assume $\mathbf{A} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{T}$ is a singular value decomposition. Set $p := \min\{n, k\}$ and denote the $i$-th columns of $\mathbf{U}$ and $\mathbf{V}$ by $\mathbf{u}_{i}$ and $\mathbf{v}_{i}$, respectively. For any $i \in \{1, \ldots, p\}$, $\mathbf{A} \mathbf{v}_{i} = \sigma_{i} \mathbf{u}_{i}$ and $\mathbf{A}^{T} \mathbf{u}_{i} = \sigma_{i} \mathbf{v}_{i}$.
 :::
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, k}$. Assume $A = U\Sigma V^T$ is a singular value decomposition. Set $r = \mathrm{rank}(A)$, denote the columns of $U, V$ by $u_i, v_i$, and denote the singular values by $\sigma_i$. $\|A\|_2 = \sigma_1$, $\|A\|_F = \sqrt{\sigma_1^2 + \sigma_2^2 + \cdots + \sigma_r^2}$, and $\|A\|_2 \leq \|A\|_F \leq \sqrt{r}\|A\|_2$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$. Assume $\mathbf{A} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{T}$ is a singular value decomposition. Set $r := \operatorname{rank}(\mathbf{A})$, denote the columns of $\mathbf{U}, \mathbf{V}$ by $\mathbf{u}_{i}, \mathbf{v}_{i}$, and denote the singular values by $\sigma_{i}$. $\lVert \mathbf{A}\rVert_{2} = \sigma_{1}$, $\lVert \mathbf{A}\rVert_{F} = (\sigma_{1}^{2} + \sigma_{2}^{2} + \cdots + \sigma_{r}^{2})^{\frac{1}{2}}$, and $\lVert \mathbf{A}\rVert_{2} \leq \lVert \mathbf{A}\rVert_{F} \leq r^{\frac{1}{2}}\lVert \mathbf{A}\rVert_{2}$.
 :::
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, k}$. The nonzero eigenvalues of $A^T A$ and $AA^T$ are the squares of the nonzero singular values of $A$, with the same multiplicities.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$. The nonzero eigenvalues of $\mathbf{A}^{T} \mathbf{A}$ and $\mathbf{A} \mathbf{A}^{T}$ are the squares of the nonzero singular values of $\mathbf{A}$, with the same multiplicities.
 :::
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, n}$. If $A = A^T$, then the singular values of $A$ are the absolute values of the eigenvalues of $A$.
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. If $\mathbf{A} = \mathbf{A}^{T}$, then the singular values of $\mathbf{A}$ are the absolute values of the eigenvalues of $\mathbf{A}$.
 :::
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, n}$. $|\det(A)| = \prod_{i = 1}^{n}\sigma_i$.
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. $\lvert \det(\mathbf{A})\rvert = \prod_{i = 1}^{n}\sigma_{i}$.
 :::
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, k}$ and $j \in \{1, 2, \dots, k\}$. The $j$-th singular value satisfies $\sigma_j(A) = \underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|}$, where $V_j$ varies over all subspaces of $\mathbb{R}^k$ with dimension $j$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$ and $j \in \{1, 2, \ldots, k\}$. The $j$-th singular value satisfies $\sigma_{j}(\mathbf{A}) = \underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}}$, where $V_{j}$ varies over all subspaces of $\mathbb{R}^{k}$ with dimension $j$.
 ::: ^singular-value-max-min
 
 *Proof.*
-Let $A \in \mathbb{R}^{n, k}$, and let $v_1, \dots, v_k$ be right singular vectors of $A$ corresponding to singular values $\sigma_1(A) \ge \cdots \ge \sigma_k(A) \ge 0$. We prove $\sigma_j(A) = \underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|}$.
-First, we show that $\underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} \ge \sigma_j(A)$. Take $\widehat V_j = \operatorname{span}\{v_1, \dots, v_j\}$. For any $x \in \widehat V_j$, $x = \sum_{i = 1}^j \alpha_i v_i$. Then $\|x\|^2 = \sum_{i = 1}^j |\alpha_i|^2$ and $\|Ax\|^2 = \sum_{i = 1}^j \sigma_i(A)^2 |\alpha_i|^2$. Since $\sigma_i(A) \ge \sigma_j(A)$ for all $1 \le i \le j$, we have $\|Ax\|^2 \ge \sigma_j(A)^2\sum_{i = 1}^j |\alpha_i|^2 = \sigma_j(A)^2\|x\|^2$. Hence for every nonzero $x \in \widehat V_j$, $\frac{\|Ax\|}{\|x\|} \ge \sigma_j(A)$. Therefore $\underset{x \in \widehat V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} \ge \sigma_j(A)$, so $\underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} \ge \sigma_j(A)$. On the other hand, taking $x = v_j$, we get $\frac{\|Av_j\|}{\|v_j\|} = \sigma_j(A)$, so $\underset{x \in \widehat V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} = \sigma_j(A)$.
-Next, we show that $\underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} \le \sigma_j(A)$. Let $V_j \subset \mathbb{R}^k$ be any $j$-dimensional subspace, and set $W = \operatorname{span}\{v_j, \dots, v_k\}$. Then $\dim W = k - j + 1$. By the dimension formula, $\dim(V_j\cap W) \ge \dim V_j + \dim W - k = j + (k - j + 1) - k = 1$. Hence there exists a nonzero vector $x \in V_j\cap W$. Since $x \in W$, write $x = \sum_{i = j}^k \alpha_i v_i$. Then $\|x\|^2 = \sum_{i = j}^k |\alpha_i|^2$ and $\|Ax\|^2 = \sum_{i = j}^k \sigma_i(A)^2 |\alpha_i|^2$. Since $\sigma_i(A) \le \sigma_j(A)$ for all $i \ge j$, we obtain $\|Ax\|^2 \le \sigma_j(A)^2\sum_{i = j}^k |\alpha_i|^2 = \sigma_j(A)^2\|x\|^2$. Thus $\frac{\|Ax\|}{\|x\|} \le \sigma_j(A)$. Because $x \in V_j$, it follows that $\underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} \le \sigma_j(A)$. Since $V_j$ was arbitrary, $\underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} \le \sigma_j(A)$.
-Combining the two inequalities gives $\sigma_j(A) = \underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|}$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$, and let $\mathbf{v}_{1}, \ldots, \mathbf{v}_{k}$ be right singular vectors of $\mathbf{A}$ corresponding to singular values $\sigma_{1}(\mathbf{A}) \geq \cdots \geq \sigma_{k}(\mathbf{A}) \geq 0$. We prove $\sigma_{j}(\mathbf{A}) = \underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}}$.
+First, we show that $\underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \geq \sigma_{j}(\mathbf{A})$. Take $\hat{V}_{j} := \operatorname{span}(\{\mathbf{v}_{1}, \ldots, \mathbf{v}_{j}\})$. For any $\mathbf{x} \in \hat{V}_{j}$, $\mathbf{x} = \sum_{i = 1}^{j} \alpha_{i} \mathbf{v}_{i}$. Then $\lVert \mathbf{x}\rVert_{2}^{2} = \sum_{i = 1}^{j} \lvert \alpha_{i}\rvert^{2}$ and $\lVert \mathbf{A} \mathbf{x}\rVert_{2}^{2} = \sum_{i = 1}^{j} \sigma_{i}(\mathbf{A})^{2} \lvert \alpha_{i}\rvert^{2}$. Since $\sigma_{i}(\mathbf{A}) \geq \sigma_{j}(\mathbf{A})$ for all $1 \leq i \leq j$, we have $\lVert \mathbf{A} \mathbf{x}\rVert_{2}^{2} \geq \sigma_{j}(\mathbf{A})^{2}\sum_{i = 1}^{j} \lvert \alpha_{i}\rvert^{2} = \sigma_{j}(\mathbf{A})^{2}\lVert \mathbf{x}\rVert_{2}^{2}$. Hence for every nonzero $\mathbf{x} \in \hat{V}_{j}$, $\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \geq \sigma_{j}(\mathbf{A})$. Therefore $\underset{\mathbf{x} \in \hat{V}_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \geq \sigma_{j}(\mathbf{A})$, so $\underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \geq \sigma_{j}(\mathbf{A})$. On the other hand, taking $\mathbf{x} = \mathbf{v}_{j}$, we get $\frac{\lVert \mathbf{A} \mathbf{v}_{j}\rVert_{2}}{\lVert \mathbf{v}_{j}\rVert_{2}} = \sigma_{j}(\mathbf{A})$, so $\underset{\mathbf{x} \in \hat{V}_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} = \sigma_{j}(\mathbf{A})$.
+Next, we show that $\underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \leq \sigma_{j}(\mathbf{A})$. Let $V_{j} \subseteq \mathbb{R}^{k}$ be any $j$-dimensional subspace, and set $W := \operatorname{span}(\{\mathbf{v}_{j}, \ldots, \mathbf{v}_{k}\})$. Then $\dim W = k - j + 1$. By the dimension formula, $\dim(V_{j} \cap W) \geq \dim V_{j} + \dim W - k = j + (k - j + 1) - k = 1$. Hence there exists a nonzero vector $\mathbf{x} \in V_{j} \cap W$. Since $\mathbf{x} \in W$, write $\mathbf{x} = \sum_{i = j}^{k} \alpha_{i} \mathbf{v}_{i}$. Then $\lVert \mathbf{x}\rVert_{2}^{2} = \sum_{i = j}^{k} \lvert \alpha_{i}\rvert^{2}$ and $\lVert \mathbf{A} \mathbf{x}\rVert_{2}^{2} = \sum_{i = j}^{k} \sigma_{i}(\mathbf{A})^{2} \lvert \alpha_{i}\rvert^{2}$. Since $\sigma_{i}(\mathbf{A}) \leq \sigma_{j}(\mathbf{A})$ for all $i \geq j$, we obtain $\lVert \mathbf{A} \mathbf{x}\rVert_{2}^{2} \leq \sigma_{j}(\mathbf{A})^{2}\sum_{i = j}^{k} \lvert \alpha_{i}\rvert^{2} = \sigma_{j}(\mathbf{A})^{2}\lVert \mathbf{x}\rVert_{2}^{2}$. Thus $\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \leq \sigma_{j}(\mathbf{A})$. Because $\mathbf{x} \in V_{j}$, it follows that $\underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \leq \sigma_{j}(\mathbf{A})$. Since $V_{j}$ was arbitrary, $\underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \leq \sigma_{j}(\mathbf{A})$.
+Combining the two inequalities gives $\sigma_{j}(\mathbf{A}) = \underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}}$.
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, k}$ and $j \in \{1, 2, \dots, k\}$. The $j$-th singular value satisfies $\sigma_j(A) = \underset{V_{k - j + 1}}{\min}\ \underset{x \in V_{k - j + 1}, \ x \ne 0}{\max}\frac{\|Ax\|}{\|x\|}$, where $V_{k - j + 1}$ varies over all subspaces of $\mathbb{R}^k$ with dimension $k - j + 1$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$ and $j \in \{1, 2, \ldots, k\}$. The $j$-th singular value satisfies $\sigma_{j}(\mathbf{A}) = \underset{V_{k - j + 1}}{\min}\ \underset{\mathbf{x} \in V_{k - j + 1}, \mathbf{x} \neq 0}{\max}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}}$, where $V_{k - j + 1}$ varies over all subspaces of $\mathbb{R}^{k}$ with dimension $k - j + 1$.
 ::: ^singular-value-min-max
 
 ::: proposition
-Let $A \in \mathbb{R}^{n, k}$ and $1 \leq k' \leq k$. Set $\hat A \in \mathbb{R}^{n, k'}$ to be obtained by removing $k - k'$ columns of $A$, and denote the singular values of $A, \hat A$ by $\sigma_j, \hat\sigma_j$, with zeros appended through indices $k, k'$, respectively. The singular values of $A$ and $\hat A$ satisfy the inequalities $\sigma_{j} \ge \hat\sigma_{j} \ge \sigma_{j + k - k'}$ for $j = 1, \cdots , k'$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$ and $1 \leq k' \leq k$. Set $\hat{\mathbf{A}} \in \mathbb{R}^{n, k'}$ to be obtained by removing $k - k'$ columns of $\mathbf{A}$, and denote the singular values of $\mathbf{A}, \hat{\mathbf{A}}$ by $\sigma_{j}, \hat{\sigma}_{j}$, with zeros appended through indices $k, k'$, respectively. For $j = 1, \ldots, k'$, the singular values of $\mathbf{A}$ and $\hat{\mathbf{A}}$ satisfy the inequalities $\sigma_{j} \geq \hat{\sigma}_{j} \geq \sigma_{j + k - k'}$.
 :::
 
 *Proof.*
-Let $H \subset \mathbb{R}^k$ be the coordinate subspace corresponding to the remaining $k'$ columns, so that $\dim H = k'$, and $\hat A$ is exactly the restriction of $A$ to $H$. Hence, for every subspace $V \subset \mathbb{R}^{k'}$, identifying $V$ with a subspace of $H$, the quotient $\frac{\|\hat A x\|}{\|x\|}$ agrees with $\frac{\|A x\|}{\|x\|}$. By [[#^singular-value-max-min|Proposition 46]], $\hat\sigma_j = \underset{V_j \subset H}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} \leq \underset{V_j \subset \mathbb{R}^k}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|}{\|x\|} = \sigma_j$. By [[#^singular-value-min-max|Proposition 47]], $\hat\sigma_j = \underset{W_{k'-j + 1} \subset H}{\min}\ \underset{x \in W_{k'-j + 1}, \ x \ne 0}{\max}\frac{\|Ax\|}{\|x\|} \geq \underset{W_{k'-j + 1} \subset \mathbb{R}^k}{\min}\ \underset{x \in W_{k'-j + 1}, \ x \ne 0}{\max}\frac{\|Ax\|}{\|x\|} = \sigma_{j + k - k'}$.
+Let $H \subseteq \mathbb{R}^{k}$ be the coordinate subspace corresponding to the remaining $k'$ columns, so that $\dim H = k'$, and $\hat{\mathbf{A}}$ is exactly the restriction of $\mathbf{A}$ to $H$. Hence, for every subspace $V \subseteq \mathbb{R}^{k'}$, identifying $V$ with a subspace of $H$, the quotient $\frac{\lVert \hat{\mathbf{A}} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}}$ agrees with $\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}}$. By [[#^singular-value-max-min|Proposition 46]],
+$$
+\hat{\sigma}_{j} = \underset{V_{j} \subseteq H}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \leq \underset{V_{j} \subseteq \mathbb{R}^{k}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} = \sigma_{j}.
+$$
+By [[#^singular-value-min-max|Proposition 47]],
+$$
+\hat{\sigma}_{j} = \underset{W_{k' - j + 1} \subseteq H}{\min}\ \underset{\mathbf{x} \in W_{k' - j + 1}, \mathbf{x} \neq 0}{\max}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \geq \underset{W_{k' - j + 1} \subseteq \mathbb{R}^{k}}{\min}\ \underset{\mathbf{x} \in W_{k' - j + 1}, \mathbf{x} \neq 0}{\max}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} = \sigma_{j + k - k'}.
+$$
 
 ::: proposition
-Let $A, E \in \mathbb{R}^{n, k}$ and $j \in \{1, 2, \dots, k\}$. The singular values satisfy $\sigma_j(A) - \|E\|_2 \le \sigma_j(A + E) \le \sigma_j(A) + \|E\|_2$.
+Let $\mathbf{A}, \mathbf{E} \in \mathbb{R}^{n, k}$ and $j \in \{1, 2, \ldots, k\}$. The singular values satisfy $\sigma_{j}(\mathbf{A}) - \lVert \mathbf{E}\rVert_{2} \leq \sigma_{j}(\mathbf{A} + \mathbf{E}) \leq \sigma_{j}(\mathbf{A}) + \lVert \mathbf{E}\rVert_{2}$.
 :::
 
 *Proof.*
-By [[#^singular-value-min-max|Proposition 47]], $\sigma_j(A + E) = \underset{V_{k - j + 1}}{\min}\ \underset{x \in V_{k - j + 1}, \ x \ne 0}{\max}\frac{\|(A + E)x\|_2}{\|x\|_2} \le \underset{V_{k - j + 1}}{\min}\ \underset{x \in V_{k - j + 1}, \ x \ne 0}{\max}\frac{\|Ax\|_2}{\|x\|_2} + \|E\|_2 = \sigma_j(A) + \|E\|_2$. And by [[#^singular-value-max-min|Proposition 46]], $\sigma_j(A + E) = \underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|(A + E)x\|_2}{\|x\|_2} \ge \underset{V_j}{\max}\ \underset{x \in V_j, \ x \ne 0}{\min}\frac{\|Ax\|_2}{\|x\|_2} - \|E\|_2 = \sigma_j(A) - \|E\|_2$.
+By [[#^singular-value-min-max|Proposition 47]],
+$$
+\sigma_{j}(\mathbf{A} + \mathbf{E}) = \underset{V_{k - j + 1}}{\min}\ \underset{\mathbf{x} \in V_{k - j + 1}, \mathbf{x} \neq 0}{\max}\frac{\lVert (\mathbf{A} + \mathbf{E}) \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \leq \underset{V_{k - j + 1}}{\min}\ \underset{\mathbf{x} \in V_{k - j + 1}, \mathbf{x} \neq 0}{\max}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} + \lVert \mathbf{E}\rVert_{2} = \sigma_{j}(\mathbf{A}) + \lVert \mathbf{E}\rVert_{2}.
+$$
+And by [[#^singular-value-max-min|Proposition 46]],
+$$
+\sigma_{j}(\mathbf{A} + \mathbf{E}) = \underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert (\mathbf{A} + \mathbf{E}) \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} \geq \underset{V_{j}}{\max}\ \underset{\mathbf{x} \in V_{j}, \mathbf{x} \neq 0}{\min}\frac{\lVert \mathbf{A} \mathbf{x}\rVert_{2}}{\lVert \mathbf{x}\rVert_{2}} - \lVert \mathbf{E}\rVert_{2} = \sigma_{j}(\mathbf{A}) - \lVert \mathbf{E}\rVert_{2}.
+$$
 
 ::: theorem:Eckart–Young Theorem
-Let $A \in \mathbb{R}^{n, k}$. Assume $A = \sum_{j = 1}^{r}\sigma_j u_j v_j^T$ is a singular value decomposition with $r = \operatorname{rank}(A)$ and $\sigma_1 \geq \cdots \geq \sigma_r > 0$. Set $A_\nu = \sum_{j = 1}^{\nu}\sigma_j u_j v_j^T$ for $\nu \in \{0, 1, \dots, r\}$ and $\sigma_{r + 1} = 0$. The matrix $A_\nu$ satisfies $\|A - A_\nu\| = \underset{\operatorname{rank}(B) \le \nu}{\inf}\|A - B\| = \sigma_{\nu + 1}$. It also satisfies $\|A - A_\nu\|_F = \underset{\operatorname{rank}(B) \le \nu}{\inf}\|A - B\|_F = \sqrt{\sigma_{\nu + 1}^2 + \cdots + \sigma_r^2}$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$. Assume $\mathbf{A} = \sum_{j = 1}^{r}\sigma_{j} \mathbf{u}_{j} \mathbf{v}_{j}^{T}$ is a singular value decomposition with $r = \operatorname{rank}(\mathbf{A})$ and $\sigma_{1} \geq \cdots \geq \sigma_{r} > 0$. Set $\mathbf{A}_{\nu} := \sum_{j = 1}^{\nu}\sigma_{j} \mathbf{u}_{j} \mathbf{v}_{j}^{T}$ for $\nu \in \{0, 1, \ldots, r\}$ and $\sigma_{r + 1} := 0$. The matrix $\mathbf{A}_{\nu}$ satisfies $\lVert \mathbf{A} - \mathbf{A}_{\nu}\rVert_{2} = \underset{\operatorname{rank}(\mathbf{B}) \leq \nu}{\inf}\lVert \mathbf{A} - \mathbf{B}\rVert_{2} = \sigma_{\nu + 1}$. It also satisfies
+$$
+\lVert \mathbf{A} - \mathbf{A}_{\nu}\rVert_{F} = \underset{\operatorname{rank}(\mathbf{B}) \leq \nu}{\inf}\lVert \mathbf{A} - \mathbf{B}\rVert_{F} = (\sigma_{\nu + 1}^{2} + \cdots + \sigma_{r}^{2})^{\frac{1}{2}}.
+$$
 :::
 
 ## Projection
 ::: definition:Projection Matrix of Vector
-Let $v \in \mathbb{R}^n$. Assume $\|v\|_2 = 1$. The projection matrix of vector $v$ is $vv^T$, whose rank is $1$. For any $x \in \mathbb{R}^n$, the component of $x$ along $v$ is $vv^T x$.
+Let $\mathbf{v} \in \mathbb{R}^{n}$. Assume $\lVert \mathbf{v}\rVert_{2} = 1$. The projection matrix of vector $\mathbf{v}$ is $\mathbf{v} \mathbf{v}^{T}$, whose rank is $1$. For any $\mathbf{x} \in \mathbb{R}^{n}$, the component of $\mathbf{x}$ along $\mathbf{v}$ is $\mathbf{v} \mathbf{v}^{T} \mathbf{x}$.
 :::
 
 ::: definition:Orthogonal Projection Matrix of Vector
-Let $v \in \mathbb{R}^n$. Assume $\|v\|_2 = 1$. The orthogonal projection matrix onto the subspace orthogonal to $v$ is $I - vv^T$, whose rank is $n - 1$.
+Let $\mathbf{v} \in \mathbb{R}^{n}$. Assume $\lVert \mathbf{v}\rVert_{2} = 1$. The orthogonal projection matrix onto the subspace orthogonal to $\mathbf{v}$ is $\mathbf{I} - \mathbf{v} \mathbf{v}^{T}$, whose rank is $n - 1$.
 :::
 
 ::: proposition
-Let $v_1, v_2, \dots, v_k \in \mathbb{R}^n$. If $\{v_1, v_2, \dots, v_k\}$ is an orthonormal set, then the matrix $P = v_1 v_1^T + \cdots + v_k v_k^T$ is the projection matrix onto the subspace $\text{span}(v_1, v_2, \dots, v_k)$.
+Let $\mathbf{v}_{1}, \mathbf{v}_{2}, \ldots, \mathbf{v}_{k} \in \mathbb{R}^{n}$. If $\{\mathbf{v}_{1}, \mathbf{v}_{2}, \ldots, \mathbf{v}_{k}\}$ is an orthonormal set, then the matrix $\mathbf{P} := \mathbf{v}_{1} \mathbf{v}_{1}^{T} + \cdots + \mathbf{v}_{k} \mathbf{v}_{k}^{T}$ is the projection matrix onto the subspace $\operatorname{span}(\mathbf{v}_{1}, \mathbf{v}_{2}, \ldots, \mathbf{v}_{k})$.
 ::: ^orthonormal-subspace-projection
 
-::: note
-Let $V = [v_1\ v_2\ \cdots\ v_k] \in \mathbb{R}^{n, k}$. The projection matrix $P$ in [[#^orthonormal-subspace-projection|Proposition 53]] admits the factorization $P = VV^T$, whose rank is $k$. For any $x \in \mathbb{R}^n$, the vector $V^T x$ gives the coefficients of the projection of $x$ onto the subspace $\text{span}(v_1, v_2, \dots, v_k)$. The complementary projection matrix is $I - VV^T$, whose rank is $n - k$.
+::: remark
+Let $\mathbf{V} := \begin{pmatrix} \mathbf{v}_{1} & \mathbf{v}_{2} & \cdots & \mathbf{v}_{k} \end{pmatrix} \in \mathbb{R}^{n, k}$. The projection matrix $\mathbf{P}$ in [[#^orthonormal-subspace-projection|Proposition 53]] admits the factorization $\mathbf{P} = \mathbf{V} \mathbf{V}^{T}$, whose rank is $k$. For any $\mathbf{x} \in \mathbb{R}^{n}$, the vector $\mathbf{V}^{T} \mathbf{x}$ gives the coefficients of the projection of $\mathbf{x}$ onto the subspace $\operatorname{span}(\mathbf{v}_{1}, \mathbf{v}_{2}, \ldots, \mathbf{v}_{k})$. The complementary projection matrix is $\mathbf{I} - \mathbf{V} \mathbf{V}^{T}$, whose rank is $n - k$.
 :::
 
 ::: theorem:QR Factorization
-Let $A \in \mathbb{R}^{n, k}$. Assume $n \geq k$ and $A$ has full column rank. There exist a matrix $Q \in \mathbb{R}^{n, k}$ with $Q^TQ = I_k$ and an upper-triangular matrix $R \in \mathbb{R}^{k, k}$ with positive diagonal entries s.t. $A = QR$. The factorization is unique under this sign convention.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$. Assume $n \geq k$ and $\mathbf{A}$ has full column rank. There exist a matrix $\mathbf{Q} \in \mathbb{R}^{n, k}$ with $\mathbf{Q}^{T} \mathbf{Q} = \mathbf{I}_{k}$ and an upper-triangular matrix $\mathbf{R} \in \mathbb{R}^{k, k}$ with positive diagonal entries s.t. $\mathbf{A} = \mathbf{Q} \mathbf{R}$. The factorization is unique under this sign convention.
 ::: ^qr-factorization
 
 ::: definition:Projection Matrix of Matrix
-Let $A \in \mathbb{R}^{n, k}$. Assume $A$ has full column rank. The projection matrix of matrix $A$ is $P = A(A^T A)^{-1} A^T$. For any $x \in \mathbb{R}^n$, the component of $x$ in $\text{range}(A)$ is $Px$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$. Assume $\mathbf{A}$ has full column rank. The projection matrix of matrix $\mathbf{A}$ is $\mathbf{P} := \mathbf{A}(\mathbf{A}^{T} \mathbf{A})^{-1} \mathbf{A}^{T}$. For any $\mathbf{x} \in \mathbb{R}^{n}$, the component of $\mathbf{x}$ in $\operatorname{range}(\mathbf{A})$ is $\mathbf{P} \mathbf{x}$.
 :::
 
-::: note
-Let $A \in \mathbb{R}^{n, n}$. $\det(A)$ can be interpreted as the signed volume of the parallelepiped formed by the columns of $A$.
+::: remark
+Let $\mathbf{A} \in \mathbb{R}^{n, n}$. $\det(\mathbf{A})$ can be interpreted as the signed volume of the parallelepiped formed by the columns of $\mathbf{A}$.
 :::
 
 *Proof.*
-Following [[#^qr-factorization|Theorem 54 (QR Factorization)]], $\det(A) = \det(Q)\det(R) = \pm \prod r_{ii}$. The sign depends on the orientation of $Q$.
+Following [[#^qr-factorization|Theorem 54 (QR Factorization)]], $\det(\mathbf{A}) = \det(\mathbf{Q})\det(\mathbf{R}) = \pm \prod R_{ii}$. The sign depends on the orientation of $\mathbf{Q}$.
 
 ::: definition:Pseudoinverse
-Let $A \in \mathbb{R}^{n,k}$. Set $A = U\Sigma V^T$ to be a singular value decomposition, and construct $\Sigma^+ \in \mathbb{R}^{k,n}$ by transposing $\Sigma$ and replacing each nonzero diagonal entry by its reciprocal. The pseudoinverse of $A$ is $A^+ := V\Sigma^+U^T$. If $A$ has full column rank, then $A^+ = (A^T A)^{-1}A^T$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$. Set $\mathbf{A} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{T}$ to be a singular value decomposition, and construct $\boldsymbol{\Sigma}^{+} \in \mathbb{R}^{k, n}$ by transposing $\boldsymbol{\Sigma}$ and replacing each nonzero diagonal entry by its reciprocal. The pseudoinverse of $\mathbf{A}$ is $\mathbf{A}^{+} := \mathbf{V} \boldsymbol{\Sigma}^{+} \mathbf{U}^{T}$. If $\mathbf{A}$ has full column rank, then $\mathbf{A}^{+} = (\mathbf{A}^{T} \mathbf{A})^{-1} \mathbf{A}^{T}$.
 ::: ^pseudoinverse
 
 ::: theorem:Least Square
-Let $A \in \mathbb{R}^{n, k}$, $b \in \mathbb{R}^n$ and $x \in \mathbb{R}^k$. $x$ minimizes $\|b - Ax\|_2$ iff $A^T A x = A^T b$.
+Let $\mathbf{A} \in \mathbb{R}^{n, k}$, $\mathbf{b} \in \mathbb{R}^{n}$ and $\mathbf{x} \in \mathbb{R}^{k}$. $\mathbf{x}$ minimizes $\lVert \mathbf{b} - \mathbf{A} \mathbf{x}\rVert_{2}$ iff $\mathbf{A}^{T} \mathbf{A} \mathbf{x} = \mathbf{A}^{T} \mathbf{b}$.
 ::: ^least-square
 
 *Proof.*
-Let $P$ be the projection matrix onto $\mathrm{range}(A)$. $\|b - b'\|^2 = \|b - Pb\|^2 + \|Pb - b'\|^2 \geq \|b - Pb\|^2$, implying $b'$ minimizes $\|b - b'\|$ iff $b' = Pb$. Since $Ax \in \mathrm{range}(A)$, $x$ minimizes $\|b - Ax\|$ iff $Ax = b'$. $Ax = b'$ is equivalent to $A^T(b - Ax) = 0$.
+Let $\mathbf{P}$ be the projection matrix onto $\operatorname{range}(\mathbf{A})$.
+$$
+\lVert \mathbf{b} - \mathbf{b}'\rVert_{2}^{2} = \lVert \mathbf{b} - \mathbf{P} \mathbf{b}\rVert_{2}^{2} + \lVert \mathbf{P} \mathbf{b} - \mathbf{b}'\rVert_{2}^{2} \geq \lVert \mathbf{b} - \mathbf{P} \mathbf{b}\rVert_{2}^{2},
+$$
+implying $\mathbf{b}'$ minimizes $\lVert \mathbf{b} - \mathbf{b}'\rVert_{2}$ iff $\mathbf{b}' = \mathbf{P} \mathbf{b}$. Since $\mathbf{A} \mathbf{x} \in \operatorname{range}(\mathbf{A})$, $\mathbf{x}$ minimizes $\lVert \mathbf{b} - \mathbf{A} \mathbf{x}\rVert_{2}$ iff $\mathbf{A} \mathbf{x} = \mathbf{b}'$. $\mathbf{A} \mathbf{x} = \mathbf{b}'$ is equivalent to $\mathbf{A}^{T}(\mathbf{b} - \mathbf{A} \mathbf{x}) = 0$.
 
-::: note
-For [[#^least-square|Theorem 57 (Least Square)]], if $A$ is full column rank, $x = A^{+} b$.
+::: remark
+For [[#^least-square|Theorem 57 (Least Square)]], if $\mathbf{A}$ is full column rank, $\mathbf{x} = \mathbf{A}^{+} \mathbf{b}$.
 :::

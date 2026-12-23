@@ -1,104 +1,112 @@
 ::: definition:Proximal Gradient Method
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $g : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$, $x_0 \in \operatorname{dom} g$, and $\alpha_k > 0$ for $k \geq 0$. Assume $f \in \mathcal{C}^1$ and $g$ is proper, closed, and convex. The proximal gradient method generates the iterates $x_{k + 1} = \underset{z \in \mathbb{R}^n}{\operatorname{argmin}}\left\{\nabla f(x_k)^T(z - x_k) + \frac{1}{2\alpha_k}\|z - x_k\|^2 + g(z)\right\}$, equivalently $x_{k + 1} = \operatorname{prox}_{\alpha_kg}(x_k - \alpha_k\nabla f(x_k))$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $g : \mathbb{R}^{n} \to \mathbb{R} \cup \{\infty\}$, $\mathbf{x}_{0} \in \operatorname{dom} g$, and $\alpha_{k} > 0$ for $k \geq 0$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$ and $g$ is proper, closed, and convex. The proximal gradient method generates the iterates
+$$
+\mathbf{x}_{k + 1} = \underset{\mathbf{z} \in \mathbb{R}^{n}}{\operatorname{argmin}}\{\nabla f(\mathbf{x}_{k})^{T}(\mathbf{z} - \mathbf{x}_{k}) + \frac{1}{2\alpha_{k}}\lVert \mathbf{z} - \mathbf{x}_{k}\rVert_{2}^{2} + g(\mathbf{z})\},
+$$
+equivalently $\mathbf{x}_{k + 1} = \operatorname{prox}_{\alpha_{k}g}(\mathbf{x}_{k} - \alpha_{k}\nabla f(\mathbf{x}_{k}))$.
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $g : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$, $x_0 \in \operatorname{dom} g$, and $\alpha > 0$. Assume $f$ is $L$-smooth, $g$ is proper, closed, and convex, and $\alpha \leq \frac{1}{L}$. Set $h = f + g$, $x_{k + 1} = \operatorname{prox}_{\alpha g}(x_k - \alpha\nabla f(x_k))$, and $p_{k + 1} \in \partial g(x_{k + 1})$ s.t. $x_{k + 1} - x_k = -\alpha(\nabla f(x_k) + p_{k + 1})$. $h(x_{k + 1}) \leq h(x_k) - \frac{\alpha}{2}\|\nabla f(x_k) + p_{k + 1}\|^2$. 
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $g : \mathbb{R}^{n} \to \mathbb{R} \cup \{\infty\}$, $\mathbf{x}_{0} \in \operatorname{dom} g$, and $\alpha > 0$. Assume $f$ is $L$-smooth, $g$ is proper, closed, and convex, and $\alpha \leq \frac{1}{L}$. Set $h := f + g$, $\mathbf{x}_{k + 1} := \operatorname{prox}_{\alpha g}(\mathbf{x}_{k} - \alpha\nabla f(\mathbf{x}_{k}))$, and $\mathbf{p}_{k + 1} \in \partial g(\mathbf{x}_{k + 1})$ s.t. $\mathbf{x}_{k + 1} - \mathbf{x}_{k} = -\alpha(\nabla f(\mathbf{x}_{k}) + \mathbf{p}_{k + 1})$. $h(\mathbf{x}_{k + 1}) \leq h(\mathbf{x}_{k}) - \frac{\alpha}{2}\lVert \nabla f(\mathbf{x}_{k}) + \mathbf{p}_{k + 1}\rVert_{2}^{2}$. 
 ::: ^proximal-gradient-decrease
 
 *Proof.*
-Optimality of $x_{k + 1}$ gives such $p_{k + 1}$. [[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] with comparison point $x_k$ gives $g(x_k) \geq g(x_{k + 1}) + p_{k + 1}^T(x_k - x_{k + 1})$. Smoothness and this bound give
+Optimality of $\mathbf{x}_{k + 1}$ gives such $\mathbf{p}_{k + 1}$. [[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] with comparison point $\mathbf{x}_{k}$ gives $g(\mathbf{x}_{k}) \geq g(\mathbf{x}_{k + 1}) + \mathbf{p}_{k + 1}^{T}(\mathbf{x}_{k} - \mathbf{x}_{k + 1})$. Smoothness and this bound give
 $$
 \begin{aligned}
-h(x_{k + 1}) &\leq h(x_k) + (\nabla f(x_k) + p_{k + 1})^T(x_{k + 1} - x_k) + \frac{L}{2}\|x_{k + 1} - x_k\|^2 \\
-&= h(x_k) - \alpha\left(1 - \frac{L\alpha}{2}\right)\|\nabla f(x_k) + p_{k + 1}\|^2 \\
-&\leq h(x_k) - \frac{\alpha}{2}\|\nabla f(x_k) + p_{k + 1}\|^2.
+h(\mathbf{x}_{k + 1}) &\leq h(\mathbf{x}_{k}) + (\nabla f(\mathbf{x}_{k}) + \mathbf{p}_{k + 1})^{T}(\mathbf{x}_{k + 1} - \mathbf{x}_{k}) + \frac{L}{2}\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{k}\rVert_{2}^{2} \\
+&= h(\mathbf{x}_{k}) - \alpha(1 - \frac{L\alpha}{2})\lVert \nabla f(\mathbf{x}_{k}) + \mathbf{p}_{k + 1}\rVert_{2}^{2} \\
+&\leq h(\mathbf{x}_{k}) - \frac{\alpha}{2}\lVert \nabla f(\mathbf{x}_{k}) + \mathbf{p}_{k + 1}\rVert_{2}^{2}.
 \end{aligned}
 $$
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $g : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$, $x^* \in \mathbb{R}^n$, $x_0 \in \operatorname{dom} g$, and $\alpha > 0$. Assume $f$ is convex and $L$-smooth, $g$ is proper, closed, and convex, $x^*$ is a global minimizer of $f + g$, and $\alpha \leq \frac{1}{L}$. Set $h = f + g$ and $x_{k + 1} = \operatorname{prox}_{\alpha g}(x_k - \alpha\nabla f(x_k))$. $h(x_k) - h(x^*) \leq \frac{\|x_0 - x^*\|^2}{2\alpha k}$ for any integer $k \geq 1$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $g : \mathbb{R}^{n} \to \mathbb{R} \cup \{\infty\}$, $\mathbf{x}_{*} \in \mathbb{R}^{n}$, $\mathbf{x}_{0} \in \operatorname{dom} g$, and $\alpha > 0$. Assume $f$ is convex and $L$-smooth, $g$ is proper, closed, and convex, $\mathbf{x}_{*}$ is a global minimizer of $f + g$, and $\alpha \leq \frac{1}{L}$. Set $h := f + g$ and $\mathbf{x}_{k + 1} := \operatorname{prox}_{\alpha g}(\mathbf{x}_{k} - \alpha\nabla f(\mathbf{x}_{k}))$. For any integer $k \geq 1$, $h(\mathbf{x}_{k}) - h(\mathbf{x}_{*}) \leq \frac{\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2}}{2\alpha k}$.
 ::: ^proximal-gradient-convex-rate
 
 *Proof.*
-By optimality of $x_{k + 1}$, set $p_{k + 1} \in \partial g(x_{k + 1})$ s.t. $x_{k + 1} - x_k = -\alpha(\nabla f(x_k) + p_{k + 1})$. Smoothness and convexity give
+By optimality of $\mathbf{x}_{k + 1}$, set $\mathbf{p}_{k + 1} \in \partial g(\mathbf{x}_{k + 1})$ s.t. $\mathbf{x}_{k + 1} - \mathbf{x}_{k} = -\alpha(\nabla f(\mathbf{x}_{k}) + \mathbf{p}_{k + 1})$. Smoothness and convexity give
 $$
 \begin{aligned}
-f(x_{k + 1}) &\leq f(x_k) + \nabla f(x_k)^T(x_{k + 1} - x_k) + \frac{L}{2}\|x_{k + 1} - x_k\|^2, \\
-f(x^*) &\geq f(x_k) + \nabla f(x_k)^T(x^* - x_k).
+f(\mathbf{x}_{k + 1}) &\leq f(\mathbf{x}_{k}) + \nabla f(\mathbf{x}_{k})^{T}(\mathbf{x}_{k + 1} - \mathbf{x}_{k}) + \frac{L}{2}\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{k}\rVert_{2}^{2}, \\
+f(\mathbf{x}_{*}) &\geq f(\mathbf{x}_{k}) + \nabla f(\mathbf{x}_{k})^{T}(\mathbf{x}_{*} - \mathbf{x}_{k}).
 \end{aligned}
 $$
 Combining them gives
 $$
-f(x_{k + 1}) - f(x^*) \leq \nabla f(x_k)^T(x_{k + 1} - x^*) + \frac{L}{2}\|x_{k + 1} - x_k\|^2.
+f(\mathbf{x}_{k + 1}) - f(\mathbf{x}_{*}) \leq \nabla f(\mathbf{x}_{k})^{T}(\mathbf{x}_{k + 1} - \mathbf{x}_{*}) + \frac{L}{2}\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{k}\rVert_{2}^{2}.
 $$
-[[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] gives $g(x^*) \geq g(x_{k + 1}) + p_{k + 1}^T(x^* - x_{k + 1})$. Combining it with the bound on $f$ and using $\alpha \leq \frac{1}{L}$ give
+[[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] gives $g(\mathbf{x}_{*}) \geq g(\mathbf{x}_{k + 1}) + \mathbf{p}_{k + 1}^{T}(\mathbf{x}_{*} - \mathbf{x}_{k + 1})$. Combining it with the bound on $f$ and using $\alpha \leq \frac{1}{L}$ give
 $$
 \begin{aligned}
-h(x_{k + 1}) - h(x^*) &\leq (\nabla f(x_k) + p_{k + 1})^T(x_{k + 1} - x^*) + \frac{L}{2}\|x_{k + 1} - x_k\|^2 \\
-&\leq \frac{1}{\alpha}(x_k - x_{k + 1})^T(x_{k + 1} - x^*) + \frac{1}{2\alpha}\|x_{k + 1} - x_k\|^2 \\
-&= \frac{1}{2\alpha}\left(\|x_k - x^*\|^2 - \|x_{k + 1} - x^*\|^2\right).
+h(\mathbf{x}_{k + 1}) - h(\mathbf{x}_{*}) &\leq (\nabla f(\mathbf{x}_{k}) + \mathbf{p}_{k + 1})^{T}(\mathbf{x}_{k + 1} - \mathbf{x}_{*}) + \frac{L}{2}\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{k}\rVert_{2}^{2} \\
+&\leq \frac{1}{\alpha}(\mathbf{x}_{k} - \mathbf{x}_{k + 1})^{T}(\mathbf{x}_{k + 1} - \mathbf{x}_{*}) + \frac{1}{2\alpha}\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{k}\rVert_{2}^{2} \\
+&= \frac{1}{2\alpha}(\lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2}^{2} - \lVert \mathbf{x}_{k + 1} - \mathbf{x}_{*}\rVert_{2}^{2}).
 \end{aligned}
 $$
-By [[#^proximal-gradient-decrease|Proposition 2]], $h(x_k)$ is nonincreasing, so summing over $0, \ldots, k - 1$ gives
+By [[#^proximal-gradient-decrease|Proposition 2]], $h(\mathbf{x}_{k})$ is nonincreasing, so summing over $0, \ldots, k - 1$ gives
 $$
-k(h(x_k) - h(x^*)) \leq \sum_{j = 0}^{k - 1}(h(x_{j + 1}) - h(x^*)) \leq \frac{1}{2\alpha}\|x_0 - x^*\|^2.
+k(h(\mathbf{x}_{k}) - h(\mathbf{x}_{*})) \leq \sum_{j = 0}^{k - 1}(h(\mathbf{x}_{j + 1}) - h(\mathbf{x}_{*})) \leq \frac{1}{2\alpha}\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2}.
 $$
 
-::: note
-With $\alpha = \frac{1}{L}$, [[#^proximal-gradient-convex-rate|Proposition 3]] gives $h(x_k) - h(x^*) \leq \frac{L}{2k}\|x_0 - x^*\|^2$.
+::: remark
+With $\alpha = \frac{1}{L}$, [[#^proximal-gradient-convex-rate|Proposition 3]] gives $h(\mathbf{x}_{k}) - h(\mathbf{x}_{*}) \leq \frac{L}{2k}\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2}$.
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $g : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$, $x^*, x_0 \in \mathbb{R}^n$, and $\alpha > 0$. Assume $f$ is $L$-smooth and strongly convex with modulus $m$, $g$ is proper, closed, and convex, $x^*$ is a global minimizer of $f + g$, and $\alpha \leq \frac{2}{m + L}$. Set $x_{k + 1} = \operatorname{prox}_{\alpha g}(x_k - \alpha\nabla f(x_k))$. $\|x_k - x^*\|^2 \leq \left(1 - \frac{2\alpha mL}{m + L}\right)^k\|x_0 - x^*\|^2$ for any integer $k \geq 0$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $g : \mathbb{R}^{n} \to \mathbb{R} \cup \{\infty\}$, $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathbb{R}^{n}$, and $\alpha > 0$. Assume $f$ is $L$-smooth and strongly convex with modulus $m$, $g$ is proper, closed, and convex, $\mathbf{x}_{*}$ is a global minimizer of $f + g$, and $\alpha \leq \frac{2}{m + L}$. Set $\mathbf{x}_{k + 1} := \operatorname{prox}_{\alpha g}(\mathbf{x}_{k} - \alpha\nabla f(\mathbf{x}_{k}))$. For any integer $k \geq 0$, $\lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2}^{2} \leq (1 - \frac{2\alpha mL}{m + L})^{k}\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2}$.
 ::: ^proximal-gradient-strongly-convex-rate
 
 *Proof.*
-Set $\bar{x}_k = x_k - x^*$ and $\overline{\nabla f(x_k)} = \nabla f(x_k) - \nabla f(x^*)$. Smoothness and strong convexity give
+Set $\bar{\mathbf{x}}_{k} := \mathbf{x}_{k} - \mathbf{x}_{*}$ and $\overline{\nabla f(\mathbf{x}_{k})} := \nabla f(\mathbf{x}_{k}) - \nabla f(\mathbf{x}_{*})$. Smoothness and strong convexity give
 $$
-\overline{\nabla f(x_k)}^T\bar{x}_k \geq \frac{mL}{m + L}\|\bar{x}_k\|^2 + \frac{1}{m + L}\|\overline{\nabla f(x_k)}\|^2.
+\overline{\nabla f(\mathbf{x}_{k})}^{T} \bar{\mathbf{x}}_{k} \geq \frac{mL}{m + L}\lVert \bar{\mathbf{x}}_{k}\rVert_{2}^{2} + \frac{1}{m + L}\lVert \overline{\nabla f(\mathbf{x}_{k})}\rVert_{2}^{2}.
 $$
-Optimality of $x^*$ gives $x^* = \operatorname{prox}_{\alpha g}(x^* - \alpha\nabla f(x^*))$, so [[Proximal Map#^nonexpansiveness-of-the-proximal-map|Theorem 3 (Nonexpansiveness of the Proximal Map)]] gives
+Optimality of $\mathbf{x}_{*}$ gives $\mathbf{x}_{*} = \operatorname{prox}_{\alpha g}(\mathbf{x}_{*} - \alpha\nabla f(\mathbf{x}_{*}))$, so [[Proximal Map#^nonexpansiveness-of-the-proximal-map|Theorem 3 (Nonexpansiveness of the Proximal Map)]] gives
 $$
 \begin{aligned}
-\|x_{k + 1} - x^*\|^2 &\leq \|\bar{x}_k - \alpha\overline{\nabla f(x_k)}\|^2 \\
-&= \|\bar{x}_k\|^2 - 2\alpha\overline{\nabla f(x_k)}^T\bar{x}_k + \alpha^2\|\overline{\nabla f(x_k)}\|^2 \\
-&\leq \left(1 - \frac{2\alpha mL}{m + L}\right)\|\bar{x}_k\|^2 + \alpha\left(\alpha - \frac{2}{m + L}\right)\|\overline{\nabla f(x_k)}\|^2 \\
-&\leq \left(1 - \frac{2\alpha mL}{m + L}\right)\|\bar{x}_k\|^2.
+\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{*}\rVert_{2}^{2} &\leq \lVert \bar{\mathbf{x}}_{k} - \alpha \overline{\nabla f(\mathbf{x}_{k})}\rVert_{2}^{2} \\
+&= \lVert \bar{\mathbf{x}}_{k}\rVert_{2}^{2} - 2\alpha \overline{\nabla f(\mathbf{x}_{k})}^{T} \bar{\mathbf{x}}_{k} + \alpha^{2}\lVert \overline{\nabla f(\mathbf{x}_{k})}\rVert_{2}^{2} \\
+&\leq (1 - \frac{2\alpha mL}{m + L})\lVert \bar{\mathbf{x}}_{k}\rVert_{2}^{2} + \alpha(\alpha - \frac{2}{m + L})\lVert \overline{\nabla f(\mathbf{x}_{k})}\rVert_{2}^{2} \\
+&\leq (1 - \frac{2\alpha mL}{m + L})\lVert \bar{\mathbf{x}}_{k}\rVert_{2}^{2}.
 \end{aligned}
 $$
 
-::: note
-With $\alpha = \frac{2}{m + L}$, the $\|\overline{\nabla f(x_k)}\|^2$ term vanishes and [[#^proximal-gradient-strongly-convex-rate|Proposition 5]] gives $\|x_k - x^*\| \leq \left(\frac{L - m}{L + m}\right)^k\|x_0 - x^*\|$.
+::: remark
+With $\alpha = \frac{2}{m + L}$, the $\lVert \overline{\nabla f(\mathbf{x}_{k})}\rVert_{2}^{2}$ term vanishes and [[#^proximal-gradient-strongly-convex-rate|Proposition 5]] gives $\lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2} \leq (\frac{L - m}{L + m})^{k}\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}$.
 :::
  
 ::: definition:Proximal Point Method
-Let $g : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$, $x_0 \in \mathbb{R}^n$, and $\alpha_k > 0$ for $k \geq 0$. Assume $g$ is proper, closed, and convex. The proximal point method generates the iterates $x_{k + 1} = \operatorname{prox}_{\alpha_kg}(x_k)$.
+Let $g : \mathbb{R}^{n} \to \mathbb{R} \cup \{\infty\}$, $\mathbf{x}_{0} \in \mathbb{R}^{n}$, and $\alpha_{k} > 0$ for $k \geq 0$. Assume $g$ is proper, closed, and convex. The proximal point method generates the iterates $\mathbf{x}_{k + 1} = \operatorname{prox}_{\alpha_{k}g}(\mathbf{x}_{k})$.
 :::
 
-::: note
-The proximal point method is the proximal gradient method with $f = 0$, so every $\alpha_k > 0$ is allowed.
+::: remark
+The proximal point method is the proximal gradient method with $f = 0$, so every $\alpha_{k} > 0$ is allowed.
 :::
 
 ::: proposition
-Let $g : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$, $x^*, x_0 \in \mathbb{R}^n$, and $\alpha_k > 0$ for $k \geq 0$. Assume $g$ is proper, closed, and convex, and $x^*$ is a global minimizer of $g$. Set $x_{k + 1} = \operatorname{prox}_{\alpha_kg}(x_k)$ and $A_k = \sum_{j = 0}^{k - 1}\alpha_j$. $g(x_k) - g(x^*) \leq \frac{\|x_0 - x^*\|^2}{2A_k}$ for any integer $k \geq 1$.
+Let $g : \mathbb{R}^{n} \to \mathbb{R} \cup \{\infty\}$, $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathbb{R}^{n}$, and $\alpha_{k} > 0$ for $k \geq 0$. Assume $g$ is proper, closed, and convex, and $\mathbf{x}_{*}$ is a global minimizer of $g$. Set $\mathbf{x}_{k + 1} := \operatorname{prox}_{\alpha_{k}g}(\mathbf{x}_{k})$ and $A_{k} := \sum_{j = 0}^{k - 1}\alpha_{j}$. For any integer $k \geq 1$, $g(\mathbf{x}_{k}) - g(\mathbf{x}_{*}) \leq \frac{\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2}}{2A_{k}}$.
 ::: ^proximal-point-convergence
 
 *Proof.*
-Set $p_{k + 1} \in \partial g(x_{k + 1})$ s.t. $x_{k + 1} - x_k = -\alpha_kp_{k + 1}$. [[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] gives $g(x^*) \geq g(x_{k + 1}) + p_{k + 1}^T(x^* - x_{k + 1})$. Substituting $p_{k + 1} = \frac{1}{\alpha_k}(x_k - x_{k + 1})$ gives
+Set $\mathbf{p}_{k + 1} \in \partial g(\mathbf{x}_{k + 1})$ s.t. $\mathbf{x}_{k + 1} - \mathbf{x}_{k} = -\alpha_{k} \mathbf{p}_{k + 1}$. [[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] gives $g(\mathbf{x}_{*}) \geq g(\mathbf{x}_{k + 1}) + \mathbf{p}_{k + 1}^{T}(\mathbf{x}_{*} - \mathbf{x}_{k + 1})$. Substituting $\mathbf{p}_{k + 1} = \frac{1}{\alpha_{k}}(\mathbf{x}_{k} - \mathbf{x}_{k + 1})$ gives
 $$
 \begin{aligned}
-g(x_{k + 1}) - g(x^*) &\leq p_{k + 1}^T(x_{k + 1} - x^*) \\
-&= \frac{1}{\alpha_k}(x_k - x_{k + 1})^T(x_{k + 1} - x^*) \\
-&\leq \frac{1}{\alpha_k}(x_k - x_{k + 1})^T(x_{k + 1} - x^*) + \frac{1}{2\alpha_k}\|x_{k + 1} - x_k\|^2 \\
-&= \frac{1}{2\alpha_k}\left(\|x_k - x^*\|^2 - \|x_{k + 1} - x^*\|^2\right).
+g(\mathbf{x}_{k + 1}) - g(\mathbf{x}_{*}) &\leq \mathbf{p}_{k + 1}^{T}(\mathbf{x}_{k + 1} - \mathbf{x}_{*}) \\
+&= \frac{1}{\alpha_{k}}(\mathbf{x}_{k} - \mathbf{x}_{k + 1})^{T}(\mathbf{x}_{k + 1} - \mathbf{x}_{*}) \\
+&\leq \frac{1}{\alpha_{k}}(\mathbf{x}_{k} - \mathbf{x}_{k + 1})^{T}(\mathbf{x}_{k + 1} - \mathbf{x}_{*}) + \frac{1}{2\alpha_{k}}\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{k}\rVert_{2}^{2} \\
+&= \frac{1}{2\alpha_{k}}(\lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2}^{2} - \lVert \mathbf{x}_{k + 1} - \mathbf{x}_{*}\rVert_{2}^{2}).
 \end{aligned}
 $$
-[[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] with comparison point $x_k$ gives $g(x_k) \geq g(x_{k + 1}) + p_{k + 1}^T(x_k - x_{k + 1}) = g(x_{k + 1}) + \frac{1}{\alpha_k}\|x_{k + 1} - x_k\|^2$, so $g(x_k)$ is nonincreasing. Multiplying the bound above by $\alpha_k$ and summing over $0, \ldots, k - 1$ give
+[[Subgradient#^global-subgradient-inequality|Lemma 3 (Global Subgradient Inequality)]] with comparison point $\mathbf{x}_{k}$ gives
 $$
-A_k(g(x_k) - g(x^*)) \leq \sum_{j = 0}^{k - 1}\alpha_j(g(x_{j + 1}) - g(x^*)) \leq \frac{1}{2}\|x_0 - x^*\|^2.
+g(\mathbf{x}_{k}) \geq g(\mathbf{x}_{k + 1}) + \mathbf{p}_{k + 1}^{T}(\mathbf{x}_{k} - \mathbf{x}_{k + 1}) = g(\mathbf{x}_{k + 1}) + \frac{1}{\alpha_{k}}\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{k}\rVert_{2}^{2},
+$$
+so $g(\mathbf{x}_{k})$ is nonincreasing. Multiplying the bound above by $\alpha_{k}$ and summing over $0, \ldots, k - 1$ give
+$$
+A_{k}(g(\mathbf{x}_{k}) - g(\mathbf{x}_{*})) \leq \sum_{j = 0}^{k - 1}\alpha_{j}(g(\mathbf{x}_{j + 1}) - g(\mathbf{x}_{*})) \leq \frac{1}{2}\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2}.
 $$
 
-::: note
-With $\alpha_k = \alpha$, [[#^proximal-point-convergence|Proposition 9]] gives $g(x_k) - g(x^*) \leq \frac{\|x_0 - x^*\|^2}{2\alpha k}$.
+::: remark
+With $\alpha_{k} = \alpha$, [[#^proximal-point-convergence|Proposition 9]] gives $g(\mathbf{x}_{k}) - g(\mathbf{x}_{*}) \leq \frac{\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2}^{2}}{2\alpha k}$.
 :::

@@ -1,90 +1,93 @@
 ::: definition:Quadratic Model
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k \in \mathbb{R}^n$, and $A_k \in \mathbb{R}^{n, n}$. Assume $f \in \mathcal{C}^1$ and $A_k$ is symmetric. The quadratic model of $f$ at $x_k$ is $m_k(p) = f(x_k) + \nabla f(x_k)^Tp + \frac{1}{2}p^TA_kp$ for $p \in \mathbb{R}^n$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k} \in \mathbb{R}^{n}$, and $\mathbf{A}_{k} \in \mathbb{R}^{n, n}$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$ and $\mathbf{A}_{k}$ is symmetric. For any $\mathbf{p} \in \mathbb{R}^{n}$, the quadratic model of $f$ at $\mathbf{x}_{k}$ is $m_{k}(\mathbf{p}) := f(\mathbf{x}_{k}) + \nabla f(\mathbf{x}_{k})^{T} \mathbf{p} + \frac{1}{2} \mathbf{p}^{T} \mathbf{A}_{k} \mathbf{p}$.
 ::: ^quadratic-model
 
 ::: definition:Trust-Region Method
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, $\widehat{\Delta} > 0$, $\Delta_0 \in (0, \widehat{\Delta})$, and $\eta \in \left(0, \frac{1}{4}\right)$. Assume $f \in \mathcal{C}^1$. Set $m_k$ as the [[#^quadratic-model|Definition 1 (Quadratic Model)]] of $f$ at $x_k$ with a symmetric $A_k$, $p_k$ as an approximate solution of the trust-region subproblem $\underset{\|p\| \leq \Delta_k}{\min}m_k(p)$ with $\|p_k\| \leq \Delta_k$ and $m_k(0) - m_k(p_k) > 0$, and $\rho_k = \frac{f(x_k) - f(x_k + p_k)}{m_k(0) - m_k(p_k)}$. The trust-region method takes
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{0} \in \mathbb{R}^{n}$, $\hat{\Delta} > 0$, $\Delta_{0} \in (0, \hat{\Delta})$, and $\eta \in (0, \frac{1}{4})$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$. Set $m_{k}$ as the [[#^quadratic-model|Definition 1 (Quadratic Model)]] of $f$ at $\mathbf{x}_{k}$ with a symmetric $\mathbf{A}_{k}$, $\mathbf{p}_{k}$ as an approximate solution of the trust-region subproblem $\underset{\lVert \mathbf{p}\rVert_{2} \leq \Delta_{k}}{\min}m_{k}(\mathbf{p})$ with $\lVert \mathbf{p}_{k}\rVert_{2} \leq \Delta_{k}$ and $m_{k}(0) - m_{k}(\mathbf{p}_{k}) > 0$, and $\rho_{k} := \frac{f(\mathbf{x}_{k}) - f(\mathbf{x}_{k} + \mathbf{p}_{k})}{m_{k}(0) - m_{k}(\mathbf{p}_{k})}$. The trust-region method takes
 $$
-\Delta_{k + 1} = \begin{cases} \frac{1}{4}\Delta_k, & \rho_k < \frac{1}{4}, \\ \min\{2\Delta_k, \widehat{\Delta}\}, & \rho_k > \frac{3}{4} \text{ and } \|p_k\| \geq \frac{4}{5}\Delta_k, \\ \Delta_k, & \text{otherwise}, \end{cases} \qquad x_{k + 1} = \begin{cases} x_k + p_k, & \rho_k > \eta, \\ x_k, & \rho_k \leq \eta \end{cases}
+\begin{aligned}
+\Delta_{k + 1} &= \begin{cases} \frac{1}{4}\Delta_{k}, & \rho_{k} < \frac{1}{4}, \\ \min\{2\Delta_{k}, \hat{\Delta}\}, & \rho_{k} > \frac{3}{4} \text{ and } \lVert \mathbf{p}_{k}\rVert_{2} \geq \frac{4}{5}\Delta_{k}, \\ \Delta_{k}, & \text{otherwise}, \end{cases}\\
+\mathbf{x}_{k + 1} &= \begin{cases} \mathbf{x}_{k} + \mathbf{p}_{k}, & \rho_{k} > \eta, \\ \mathbf{x}_{k}, & \rho_{k} \leq \eta \end{cases}
+\end{aligned}
 $$
-if $\nabla f(x_k) \neq 0$. Otherwise, it stops at $x_k$.
+if $\nabla f(\mathbf{x}_{k}) \neq 0$. Otherwise, it stops at $\mathbf{x}_{k}$.
 ::: ^trust-region-method
 
 ::: definition:Cauchy Point
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k \in \mathbb{R}^n$, $A_k \in \mathbb{R}^{n, n}$, and $\Delta_k > 0$. Assume $f \in \mathcal{C}^1$, $A_k$ is symmetric, and $\nabla f(x_k) \neq 0$. Set $m_k$ as the [[#^quadratic-model|Definition 1 (Quadratic Model)]]. The Cauchy point is $\bar{p}_k = -\alpha_k\frac{\nabla f(x_k)}{\|\nabla f(x_k)\|}$, where $\alpha_k \in \underset{0 \leq \alpha \leq \Delta_k}{\arg\min}\,m_k\left(-\alpha\frac{\nabla f(x_k)}{\|\nabla f(x_k)\|}\right)$ is
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k} \in \mathbb{R}^{n}$, $\mathbf{A}_{k} \in \mathbb{R}^{n, n}$, and $\Delta_{k} > 0$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$, $\mathbf{A}_{k}$ is symmetric, and $\nabla f(\mathbf{x}_{k}) \neq 0$. Set $m_{k}$ as the [[#^quadratic-model|Definition 1 (Quadratic Model)]]. The Cauchy point is $\bar{\mathbf{p}}_{k} := -\alpha_{k}\frac{\nabla f(\mathbf{x}_{k})}{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}}$, where $\alpha_{k} \in \underset{0 \leq \alpha \leq \Delta_{k}}{\operatorname{argmin}} m_{k}(-\alpha\frac{\nabla f(\mathbf{x}_{k})}{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}})$ is
 $$
-\alpha_k = \begin{cases} \Delta_k, & \nabla f(x_k)^TA_k\nabla f(x_k) \leq 0, \\ \min\left\{\Delta_k, \frac{\|\nabla f(x_k)\|^3}{\nabla f(x_k)^TA_k\nabla f(x_k)}\right\}, & \nabla f(x_k)^TA_k\nabla f(x_k) > 0. \end{cases}
+\alpha_{k} = \begin{cases} \Delta_{k}, & \nabla f(\mathbf{x}_{k})^{T} \mathbf{A}_{k} \nabla f(\mathbf{x}_{k}) \leq 0, \\ \min\{\Delta_{k}, \frac{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{3}}{\nabla f(\mathbf{x}_{k})^{T} \mathbf{A}_{k} \nabla f(\mathbf{x}_{k})}\}, & \nabla f(\mathbf{x}_{k})^{T} \mathbf{A}_{k} \nabla f(\mathbf{x}_{k}) > 0. \end{cases}
 $$
 ::: ^cauchy-point
 
 ::: lemma
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, p_k \in \mathbb{R}^n$, $A_k \in \mathbb{R}^{n, n}$, $\Delta_k > 0$, and $c \in (0, 1]$. Assume $f \in \mathcal{C}^1$, $A_k$ is symmetric, and $\nabla f(x_k) \neq 0$. Set $m_k$ as the [[#^quadratic-model|Definition 1 (Quadratic Model)]] and $\bar{p}_k$ as the [[#^cauchy-point|Definition 3 (Cauchy Point)]]. If $\|p_k\| \leq \Delta_k$ and $m_k(0) - m_k(p_k) \geq c[m_k(0) - m_k(\bar{p}_k)]$, then $m_k(0) - m_k(p_k) \geq \frac{c}{2}\|\nabla f(x_k)\|\min\left\{\Delta_k, \frac{\|\nabla f(x_k)\|}{\|A_k\|}\right\}$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$, $\mathbf{A}_{k} \in \mathbb{R}^{n, n}$, $\Delta_{k} > 0$, and $c \in (0, 1]$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$, $\mathbf{A}_{k}$ is symmetric, and $\nabla f(\mathbf{x}_{k}) \neq 0$. Set $m_{k}$ as the [[#^quadratic-model|Definition 1 (Quadratic Model)]] and $\bar{\mathbf{p}}_{k}$ as the [[#^cauchy-point|Definition 3 (Cauchy Point)]]. If $\lVert \mathbf{p}_{k}\rVert_{2} \leq \Delta_{k}$ and $m_{k}(0) - m_{k}(\mathbf{p}_{k}) \geq c[m_{k}(0) - m_{k}(\bar{\mathbf{p}}_{k})]$, then $m_{k}(0) - m_{k}(\mathbf{p}_{k}) \geq \frac{c}{2}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}\min\{\Delta_{k}, \frac{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}}{\lVert \mathbf{A}_{k}\rVert_{2}}\}$.
 ::: ^cauchy-decrease
 
 *Proof.*
-Set $\alpha = \min\left\{\Delta_k, \frac{\|\nabla f(x_k)\|}{\|A_k\|}\right\}$. Since $\alpha \leq \Delta_k$, $\bar{p}_k$ minimizes $m_k$ along $-\nabla f(x_k)$ within the ball, and $\alpha\|A_k\| \leq \|\nabla f(x_k)\|$,
+Set $\alpha := \min\{\Delta_{k}, \frac{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}}{\lVert \mathbf{A}_{k}\rVert_{2}}\}$. Since $\alpha \leq \Delta_{k}$, $\bar{\mathbf{p}}_{k}$ minimizes $m_{k}$ along $-\nabla f(\mathbf{x}_{k})$ within the ball, and $\alpha\lVert \mathbf{A}_{k}\rVert_{2} \leq \lVert \nabla f(\mathbf{x}_{k})\rVert_{2}$,
 $$
 \begin{aligned}
-m_k(0) - m_k(\bar{p}_k) &\geq m_k(0) - m_k\left(-\alpha\frac{\nabla f(x_k)}{\|\nabla f(x_k)\|}\right) \\
-&= \alpha\|\nabla f(x_k)\| - \frac{\alpha^2}{2}\frac{\nabla f(x_k)^TA_k\nabla f(x_k)}{\|\nabla f(x_k)\|^2} \\
-&\geq \alpha\|\nabla f(x_k)\| - \frac{\alpha^2}{2}\|A_k\| \\
-&\geq \frac{\alpha}{2}\|\nabla f(x_k)\|.
+m_{k}(0) - m_{k}(\bar{\mathbf{p}}_{k}) &\geq m_{k}(0) - m_{k}(-\alpha\frac{\nabla f(\mathbf{x}_{k})}{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}}) \\
+&= \alpha\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} - \frac{\alpha^{2}}{2}\frac{\nabla f(\mathbf{x}_{k})^{T} \mathbf{A}_{k} \nabla f(\mathbf{x}_{k})}{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{2}} \\
+&\geq \alpha\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} - \frac{\alpha^{2}}{2}\lVert \mathbf{A}_{k}\rVert_{2} \\
+&\geq \frac{\alpha}{2}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}.
 \end{aligned}
 $$
-Multiplying by $c$ and using $m_k(0) - m_k(p_k) \geq c[m_k(0) - m_k(\bar{p}_k)]$ gives the bound.
+Multiplying by $c$ and using $m_{k}(0) - m_{k}(\mathbf{p}_{k}) \geq c[m_{k}(0) - m_{k}(\bar{\mathbf{p}}_{k})]$ gives the bound.
 
 ::: definition:Dogleg Method
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k \in \mathbb{R}^n$, $A_k \in \mathbb{R}^{n, n}$, and $\Delta_k > 0$. Assume $f \in \mathcal{C}^1$, $A_k$ is symmetric, $A_k \succ 0$, and $\nabla f(x_k) \neq 0$. Set $u_k = -\frac{\nabla f(x_k)^T\nabla f(x_k)}{\nabla f(x_k)^TA_k\nabla f(x_k)}\nabla f(x_k)$ and $v_k = -A_k^{-1}\nabla f(x_k)$. The dogleg method chooses $p_k = v_k$ if $\|v_k\| \leq \Delta_k$, and otherwise the point where the polygonal path from $0$ through $u_k$ to $v_k$ meets $\|p\| = \Delta_k$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k} \in \mathbb{R}^{n}$, $\mathbf{A}_{k} \in \mathbb{R}^{n, n}$, and $\Delta_{k} > 0$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$, $\mathbf{A}_{k}$ is symmetric, $\mathbf{A}_{k} \succ 0$, and $\nabla f(\mathbf{x}_{k}) \neq 0$. Set $\mathbf{u}_{k} := -\frac{\nabla f(\mathbf{x}_{k})^{T}\nabla f(\mathbf{x}_{k})}{\nabla f(\mathbf{x}_{k})^{T} \mathbf{A}_{k} \nabla f(\mathbf{x}_{k})}\nabla f(\mathbf{x}_{k})$ and $\mathbf{v}_{k} := -\mathbf{A}_{k}^{-1} \nabla f(\mathbf{x}_{k})$. The dogleg method chooses $\mathbf{p}_{k} = \mathbf{v}_{k}$ if $\lVert \mathbf{v}_{k}\rVert_{2} \leq \Delta_{k}$, and otherwise the point where the polygonal path from $0$ through $\mathbf{u}_{k}$ to $\mathbf{v}_{k}$ meets $\lVert \mathbf{p}\rVert_{2} = \Delta_{k}$.
 :::
 
 ::: definition:Truncated Conjugate Gradient Method
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k \in \mathbb{R}^n$, $A_k \in \mathbb{R}^{n, n}$, and $\Delta_k > 0$. Assume $f \in \mathcal{C}^1$ and $A_k$ is symmetric. The truncated conjugate gradient method applies [[Conjugate Gradient Method#^conjugate-gradient-method|Definition 7 (Conjugate Gradient Method)]] to $A_kp = -\nabla f(x_k)$ from $0$ until the residual is small, a search direction $d$ has $d^TA_kd \leq 0$, or the next iterate leaves $\|p\| \leq \Delta_k$. In the last two cases, it returns the point where the current search ray meets $\|p\| = \Delta_k$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k} \in \mathbb{R}^{n}$, $\mathbf{A}_{k} \in \mathbb{R}^{n, n}$, and $\Delta_{k} > 0$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$ and $\mathbf{A}_{k}$ is symmetric. The truncated conjugate gradient method applies [[Conjugate Gradient Method#^conjugate-gradient-method|Definition 7 (Conjugate Gradient Method)]] to $\mathbf{A}_{k} \mathbf{p} = -\nabla f(\mathbf{x}_{k})$ from $0$ until the residual is small, a search direction $\mathbf{d}$ has $\mathbf{d}^{T} \mathbf{A}_{k} \mathbf{d} \leq 0$, or the next iterate leaves $\lVert \mathbf{p}\rVert_{2} \leq \Delta_{k}$. In the last two cases, it returns the point where the current search ray meets $\lVert \mathbf{p}\rVert_{2} = \Delta_{k}$.
 :::
 
 ::: theorem:Global Convergence of Trust-Region Method
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, $\widehat{\Delta} > 0$, $\Delta_0 \in (0, \widehat{\Delta})$, $\eta \in \left(0, \frac{1}{4}\right)$, $c \in (0, 1]$, and $L, \beta > 0$. Assume $f \in \mathcal{C}^1$, $f$ is bounded below on $\{x : f(x) \leq f(x_0)\}$, $\nabla f$ is Lipschitz continuous with constant $L$ on an open set containing every point within distance $\widehat{\Delta}$ of this set, and $\|A_k\| \leq \beta$ for any $k$. Set $\{x_k\}$ as the iterates of [[#^trust-region-method|Definition 2 (Trust-Region Method)]] with $m_k(0) - m_k(p_k) \geq c[m_k(0) - m_k(\bar{p}_k)]$ for any $k$, where $\bar{p}_k$ is the [[#^cauchy-point|Definition 3 (Cauchy Point)]]. Either the method stops at $x_k$ with $\nabla f(x_k) = 0$, or $\underset{k \to \infty}{\lim}\|\nabla f(x_k)\| = 0$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{0} \in \mathbb{R}^{n}$, $\hat{\Delta} > 0$, $\Delta_{0} \in (0, \hat{\Delta})$, $\eta \in (0, \frac{1}{4})$, $c \in (0, 1]$, and $L, \beta > 0$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$, $f$ is bounded below on $\{\mathbf{x} : f(\mathbf{x}) \leq f(\mathbf{x}_{0})\}$, $\nabla f$ is Lipschitz continuous with constant $L$ on an open set containing every point within distance $\hat{\Delta}$ of this set, and $\lVert \mathbf{A}_{k}\rVert_{2} \leq \beta$ for any $k$. Set $\{\mathbf{x}_{k}\}$ as the iterates of [[#^trust-region-method|Definition 2 (Trust-Region Method)]] with $m_{k}(0) - m_{k}(\mathbf{p}_{k}) \geq c[m_{k}(0) - m_{k}(\bar{\mathbf{p}}_{k})]$ for any $k$, where $\bar{\mathbf{p}}_{k}$ is the [[#^cauchy-point|Definition 3 (Cauchy Point)]]. Either the method stops at $\mathbf{x}_{k}$ with $\nabla f(\mathbf{x}_{k}) = 0$, or $\underset{k \to \infty}{\lim}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} = 0$.
 :::
 
 *Proof.*
-Assume the method does not stop. Each accepted step has $\rho_k > \eta > 0$, so $f(x_{k + 1}) < f(x_k)$, and every $x_k$ lies in $\{x : f(x) \leq f(x_0)\}$. Taylor's theorem gives
+Assume the method does not stop. Each accepted step has $\rho_{k} > \eta > 0$, so $f(\mathbf{x}_{k + 1}) < f(\mathbf{x}_{k})$, and every $\mathbf{x}_{k}$ lies in $\{\mathbf{x} : f(\mathbf{x}) \leq f(\mathbf{x}_{0})\}$. Taylor's theorem gives
 $$
 \begin{aligned}
-|f(x_k + p_k) - m_k(p_k)| &= \left|\int_0^1[\nabla f(x_k + tp_k) - \nabla f(x_k)]^Tp_k\,dt - \frac{1}{2}p_k^TA_kp_k\right| \\
-&\leq \int_0^1Lt\|p_k\|^2\,dt + \frac{\beta}{2}\|p_k\|^2 \\
-&\leq \frac{L + \beta}{2}\Delta_k^2.
+\lvert f(\mathbf{x}_{k} + \mathbf{p}_{k}) - m_{k}(\mathbf{p}_{k})\rvert &= \lvert \int_{0}^{1}[\nabla f(\mathbf{x}_{k} + t \mathbf{p}_{k}) - \nabla f(\mathbf{x}_{k})]^{T} \mathbf{p}_{k} dt - \frac{1}{2} \mathbf{p}_{k}^{T} \mathbf{A}_{k} \mathbf{p}_{k}\rvert \\
+&\leq \int_{0}^{1}Lt\lVert \mathbf{p}_{k}\rVert_{2}^{2} dt + \frac{\beta}{2}\lVert \mathbf{p}_{k}\rVert_{2}^{2} \\
+&\leq \frac{L + \beta}{2}\Delta_{k}^{2}.
 \end{aligned}
 $$
-Let $\varepsilon > 0$. If $\|\nabla f(x_k)\| \geq \varepsilon$, [[#^cauchy-decrease|Lemma 4]] and $\|A_k\| \leq \beta$ give
+Let $\varepsilon > 0$. If $\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} \geq \varepsilon$, [[#^cauchy-decrease|Lemma 4]] and $\lVert \mathbf{A}_{k}\rVert_{2} \leq \beta$ give
 $$
-m_k(0) - m_k(p_k) \geq \frac{c}{2}\varepsilon\min\left\{\Delta_k, \frac{\varepsilon}{\beta}\right\}.
+m_{k}(0) - m_{k}(\mathbf{p}_{k}) \geq \frac{c}{2}\varepsilon\min\{\Delta_{k}, \frac{\varepsilon}{\beta}\}.
 $$
-If moreover $\Delta_k \leq \frac{\varepsilon}{\beta}$, then $m_k(0) - m_k(p_k) \geq \frac{c}{2}\varepsilon\Delta_k$ and
+If moreover $\Delta_{k} \leq \frac{\varepsilon}{\beta}$, then $m_{k}(0) - m_{k}(\mathbf{p}_{k}) \geq \frac{c}{2}\varepsilon\Delta_{k}$ and
 $$
-|1 - \rho_k| = \frac{|f(x_k + p_k) - m_k(p_k)|}{m_k(0) - m_k(p_k)} \leq \frac{L + \beta}{c\varepsilon}\Delta_k.
+\lvert 1 - \rho_{k}\rvert = \frac{\lvert f(\mathbf{x}_{k} + \mathbf{p}_{k}) - m_{k}(\mathbf{p}_{k})\rvert}{m_{k}(0) - m_{k}(\mathbf{p}_{k})} \leq \frac{L + \beta}{c\varepsilon}\Delta_{k}.
 $$
-First suppose $\|\nabla f(x_k)\| \geq \varepsilon$ for any $k$, and set $\delta = \min\left\{\frac{\varepsilon}{\beta}, \frac{c\varepsilon}{4(L + \beta)}\right\}$. If $\Delta_k \leq \delta$, then $\rho_k \geq \frac{3}{4}$, so $\Delta_{k + 1} \geq \Delta_k$. If $\Delta_k > \delta$, then $\Delta_{k + 1} \geq \frac{1}{4}\Delta_k > \frac{\delta}{4}$. By induction, $\Delta_k \geq \min\left\{\Delta_0, \frac{\delta}{4}\right\}$ for any $k$. The radius shrinks exactly when $\rho_k < \frac{1}{4}$, so $\rho_k \geq \frac{1}{4} > \eta$ for infinitely many $k$, and each such step is accepted with
+First suppose $\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} \geq \varepsilon$ for any $k$, and set $\delta := \min\{\frac{\varepsilon}{\beta}, \frac{c\varepsilon}{4(L + \beta)}\}$. If $\Delta_{k} \leq \delta$, then $\rho_{k} \geq \frac{3}{4}$, so $\Delta_{k + 1} \geq \Delta_{k}$. If $\Delta_{k} > \delta$, then $\Delta_{k + 1} \geq \frac{1}{4}\Delta_{k} > \frac{\delta}{4}$. By induction, $\Delta_{k} \geq \min\{\Delta_{0}, \frac{\delta}{4}\}$ for any $k$. The radius shrinks exactly when $\rho_{k} < \frac{1}{4}$, so $\rho_{k} \geq \frac{1}{4} > \eta$ for infinitely many $k$, and each such step is accepted with
 $$
-f(x_k) - f(x_{k + 1}) \geq \eta[m_k(0) - m_k(p_k)] \geq \frac{\eta c}{2}\varepsilon\min\left\{\Delta_0, \frac{\delta}{4}, \frac{\varepsilon}{\beta}\right\} > 0.
+f(\mathbf{x}_{k}) - f(\mathbf{x}_{k + 1}) \geq \eta[m_{k}(0) - m_{k}(\mathbf{p}_{k})] \geq \frac{\eta c}{2}\varepsilon\min\{\Delta_{0}, \frac{\delta}{4}, \frac{\varepsilon}{\beta}\} > 0.
 $$
-This contradicts that $f$ is bounded below, so $\underset{k \to \infty}{\liminf}\|\nabla f(x_k)\| = 0$.
-Now suppose $\|\nabla f(x_k)\| \geq 2\varepsilon$ for infinitely many $k$. Let $l > k$ be the first index with $\|\nabla f(x_l)\| < \varepsilon$. Then $\|\nabla f(x_i)\| \geq \varepsilon$ for $k \leq i < l$, and with $\mathcal{A}$ the set of accepted steps $i \in [k, l)$,
+This contradicts that $f$ is bounded below, so $\underset{k \to \infty}{\liminf}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} = 0$.
+Now suppose $\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} \geq 2\varepsilon$ for infinitely many $k$. Let $l > k$ be the first index with $\lVert \nabla f(\mathbf{x}_{l})\rVert_{2} < \varepsilon$. Then $\lVert \nabla f(\mathbf{x}_{i})\rVert_{2} \geq \varepsilon$ for $k \leq i < l$, and with $\mathcal{A}$ the set of accepted steps $i \in [k, l)$,
 $$
-\varepsilon \leq \|\nabla f(x_k)\| - \|\nabla f(x_l)\| \leq L\|x_k - x_l\| \leq L\sum_{i \in \mathcal{A}}\|p_i\| \leq L\sum_{i \in \mathcal{A}}\Delta_i.
+\varepsilon \leq \lVert \nabla f(\mathbf{x}_{k})\rVert_{2} - \lVert \nabla f(\mathbf{x}_{l})\rVert_{2} \leq L\lVert \mathbf{x}_{k} - \mathbf{x}_{l}\rVert_{2} \leq L\sum_{i \in \mathcal{A}}\lVert \mathbf{p}_{i}\rVert_{2} \leq L\sum_{i \in \mathcal{A}}\Delta_{i}.
 $$
 Summing the decrease over $\mathcal{A}$ gives
 $$
-f(x_k) - f(x_l) \geq \frac{\eta c}{2}\varepsilon\sum_{i \in \mathcal{A}}\min\left\{\Delta_i, \frac{\varepsilon}{\beta}\right\} \geq \frac{\eta c}{2}\varepsilon\min\left\{\frac{\varepsilon}{L}, \frac{\varepsilon}{\beta}\right\},
+f(\mathbf{x}_{k}) - f(\mathbf{x}_{l}) \geq \frac{\eta c}{2}\varepsilon\sum_{i \in \mathcal{A}}\min\{\Delta_{i}, \frac{\varepsilon}{\beta}\} \geq \frac{\eta c}{2}\varepsilon\min\{\frac{\varepsilon}{L}, \frac{\varepsilon}{\beta}\},
 $$
-since either some $\Delta_i > \frac{\varepsilon}{\beta}$ or $\sum_{i \in \mathcal{A}}\Delta_i \geq \frac{\varepsilon}{L}$. But $\{f(x_k)\}$ is nonincreasing and bounded below, so it converges and $f(x_k) - f(x_l) \to 0$ along these $k$, a contradiction. Since $\varepsilon$ is arbitrary, $\underset{k \to \infty}{\lim}\|\nabla f(x_k)\| = 0$.
+since either some $\Delta_{i} > \frac{\varepsilon}{\beta}$ or $\sum_{i \in \mathcal{A}}\Delta_{i} \geq \frac{\varepsilon}{L}$. But $\{f(\mathbf{x}_{k})\}$ is nonincreasing and bounded below, so it converges and $f(\mathbf{x}_{k}) - f(\mathbf{x}_{l}) \to 0$ along these $k$, a contradiction. Since $\varepsilon$ is arbitrary, $\underset{k \to \infty}{\lim}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} = 0$.
 
 ::: definition:Trust-Region Newton Method
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_0 \in \mathbb{R}^n$, and $\bar{c} \in (0, 1]$. Assume $f \in \mathcal{C}^2$. The trust-region Newton method is [[#^trust-region-method|Definition 2 (Trust-Region Method)]] with $A_k = \nabla^2 f(x_k)$ and $m_k(0) - m_k(p_k) \geq \bar{c}\left[m_k(0) - \underset{\|p\| \leq \Delta_k}{\min}m_k(p)\right]$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{0} \in \mathbb{R}^{n}$, and $\bar{c} \in (0, 1]$. Assume $f \in \mathcal{C}^{2}(\mathbb{R}^{n}, \mathbb{R})$. The trust-region Newton method is [[#^trust-region-method|Definition 2 (Trust-Region Method)]] with $\mathbf{A}_{k} = \nabla^{2} f(\mathbf{x}_{k})$ and $m_{k}(0) - m_{k}(\mathbf{p}_{k}) \geq \bar{c}[m_{k}(0) - \underset{\lVert \mathbf{p}\rVert_{2} \leq \Delta_{k}}{\min}m_{k}(\mathbf{p})]$.
 :::
 
-::: note
-Near a local minimizer $x^*$ with $\nabla^2 f(x^*) \succ 0$, $f(x_k + p_k) - m_k(p_k) = o(\|p_k\|^2)$ and $m_k(0) - m_k(p_k) \geq a\|p_k\|^2$ for some $a > 0$, so
+::: remark
+Near a local minimizer $\mathbf{x}_{*}$ with $\nabla^{2} f(\mathbf{x}_{*}) \succ 0$, $f(\mathbf{x}_{k} + \mathbf{p}_{k}) - m_{k}(\mathbf{p}_{k}) = o(\lVert \mathbf{p}_{k}\rVert_{2}^{2})$ and $m_{k}(0) - m_{k}(\mathbf{p}_{k}) \geq a\lVert \mathbf{p}_{k}\rVert_{2}^{2}$ for some $a > 0$, so
 $$
-|1 - \rho_k| = \frac{|f(x_k + p_k) - m_k(p_k)|}{m_k(0) - m_k(p_k)} \leq \frac{|f(x_k + p_k) - m_k(p_k)|}{a\|p_k\|^2} \to 0.
+\lvert 1 - \rho_{k}\rvert = \frac{\lvert f(\mathbf{x}_{k} + \mathbf{p}_{k}) - m_{k}(\mathbf{p}_{k})\rvert}{m_{k}(0) - m_{k}(\mathbf{p}_{k})} \leq \frac{\lvert f(\mathbf{x}_{k} + \mathbf{p}_{k}) - m_{k}(\mathbf{p}_{k})\rvert}{a\lVert \mathbf{p}_{k}\rVert_{2}^{2}} \to 0.
 $$
-The radius then stops shrinking while the Newton step $-\nabla^2 f(x_k)^{-1}\nabla f(x_k) \to 0$, so the step eventually lies inside the ball and the method becomes [[Newton's Method#^newtons-method|Definition 1 (Newton's Method)]].
+The radius then stops shrinking while the Newton step $-\nabla^{2} f(\mathbf{x}_{k})^{-1}\nabla f(\mathbf{x}_{k}) \to 0$, so the step eventually lies inside the ball and the method becomes [[Newton's Method#^newtons-method|Definition 1 (Newton's Method)]].
 :::

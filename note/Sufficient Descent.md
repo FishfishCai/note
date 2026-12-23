@@ -1,78 +1,78 @@
 ::: definition:Descent Direction
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x \in \mathbb{R}^n$ and $d \in \mathbb{R}^n$. $d$ is a descent direction for $f$ at $x$ if $f(x + t d) < f(x)$ for all $t > 0$ sufficiently small.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x} \in \mathbb{R}^{n}$ and $\mathbf{p} \in \mathbb{R}^{n}$. $\mathbf{p}$ is a descent direction for $f$ at $\mathbf{x}$ if for any $t > 0$ sufficiently small, $f(\mathbf{x} + t \mathbf{p}) < f(\mathbf{x})$.
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x \in \mathbb{R}^n$ and $d \in \mathbb{R}^n$. Assume $f \in \mathcal{C}^1$. If $d^T \nabla f(x) < 0$, then $d$ is a descent direction for $f$ at $x$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x} \in \mathbb{R}^{n}$ and $\mathbf{p} \in \mathbb{R}^{n}$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$. If $\mathbf{p}^{T} \nabla f(\mathbf{x}) < 0$, then $\mathbf{p}$ is a descent direction for $f$ at $\mathbf{x}$.
 :::
 
 ::: definition:Sufficient Decrease Property
-Let $f : \mathbb{R}^n \to \mathbb{R}$ and $\{x_k\}$ be a sequence in $\mathbb{R}^n$. Assume $f \in \mathcal{C}^1$. The sequence has the sufficient decrease property with constant $\beta > 0$ if $f(x_{k + 1}) \leq f(x_k) - \frac{\beta}{2}\|\nabla f(x_k)\|^2$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$ and $\{\mathbf{x}_{k}\}$ be a sequence in $\mathbb{R}^{n}$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$. The sequence has the sufficient decrease property with constant $\beta > 0$ if $f(\mathbf{x}_{k + 1}) \leq f(\mathbf{x}_{k}) - \frac{\beta}{2}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{2}$.
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $\bar{f} \in \mathbb{R}$, and $\{x_k\}$ be a sequence in $\mathbb{R}^n$. Assume $f \in \mathcal{C}^1$, $f(x) \geq \bar{f}$ for any $x \in \mathbb{R}^n$, and $\{x_k\}$ has the sufficient decrease property with constant $\beta$. $\underset{0 \leq k \leq T - 1}{\min}\|\nabla f(x_k)\| \leq \sqrt{\frac{2(f(x_0) - \bar{f})}{\beta T}}$ and $\underset{k \to \infty}{\lim}\|\nabla f(x_k)\| = 0$. In particular, $\underset{0 \leq k \leq T - 1}{\min}\|\nabla f(x_k)\| \leq \varepsilon$ for any $\varepsilon > 0$ and integer $T \geq \max\left\{1, \frac{2(f(x_0) - \bar{f})}{\beta\varepsilon^2}\right\}$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\bar{f} \in \mathbb{R}$, and $\{\mathbf{x}_{k}\}$ be a sequence in $\mathbb{R}^{n}$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$, $f(\mathbf{x}) \geq \bar{f}$ for any $\mathbf{x} \in \mathbb{R}^{n}$, and $\{\mathbf{x}_{k}\}$ has the sufficient decrease property with constant $\beta$. $\underset{0 \leq k \leq T - 1}{\min}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} \leq (\frac{2(f(\mathbf{x}_{0}) - \bar{f})}{\beta T})^{\frac{1}{2}}$ and $\underset{k \to \infty}{\lim}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} = 0$. In particular, for any $\varepsilon > 0$ and integer $T \geq \max\{1, \frac{2(f(\mathbf{x}_{0}) - \bar{f})}{\beta\varepsilon^{2}}\}$, $\underset{0 \leq k \leq T - 1}{\min}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2} \leq \varepsilon$.
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x^* \in \mathbb{R}^n$, and $\{x_k\}$ be a sequence in $\mathbb{R}^n$. Assume $f \in \mathcal{C}^1$ is convex, $x^*$ is its global minimizer, $\{x_k\}$ has the sufficient decrease property with constant $\beta$, and $R_0 = \underset{f(x) \leq f(x_0)}{\sup}\|x - x^*\| > 0$.  $f(x_T) - f(x^*) \leq \frac{2R_0^2}{\beta T}$ for $T \geq 1$. In particular, $f(x_T) - f(x^*) \leq \varepsilon$ for any $\varepsilon > 0$ and integer $T \geq \frac{2R_0^2}{\beta\varepsilon}$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{*} \in \mathbb{R}^{n}$, and $\{\mathbf{x}_{k}\}$ be a sequence in $\mathbb{R}^{n}$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$ is convex, $\mathbf{x}_{*}$ is its global minimizer, $\{\mathbf{x}_{k}\}$ has the sufficient decrease property with constant $\beta$, and $R_{0} := \underset{f(\mathbf{x}) \leq f(\mathbf{x}_{0})}{\sup}\lVert \mathbf{x} - \mathbf{x}_{*}\rVert_{2} > 0$. For any $T \geq 1$, $f(\mathbf{x}_{T}) - f(\mathbf{x}_{*}) \leq \frac{2R_{0}^{2}}{\beta T}$. In particular, for any $\varepsilon > 0$ and integer $T \geq \frac{2R_{0}^{2}}{\beta\varepsilon}$, $f(\mathbf{x}_{T}) - f(\mathbf{x}_{*}) \leq \varepsilon$.
 ::: ^sufficient-decrease-convex-rate
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x^* \in \mathbb{R}^n$, and $\{x_k\}$ be a sequence in $\mathbb{R}^n$. Assume $f \in \mathcal{C}^1$ is strongly convex with modulus $m$, $x^*$ is its global minimizer, $\{x_k\}$ has the sufficient decrease property with constant $\beta$, and $m\beta \leq 1$. $f(x_T) - f(x^*) \leq (1 - m\beta)^T(f(x_0) - f(x^*))$. In particular, $f(x_T) - f(x^*) \leq \varepsilon$ for any $\varepsilon > 0$ and integer $T \geq \frac{1}{m\beta}\ln\frac{f(x_0) - f(x^*)}{\varepsilon}$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{*} \in \mathbb{R}^{n}$, and $\{\mathbf{x}_{k}\}$ be a sequence in $\mathbb{R}^{n}$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$ is strongly convex with modulus $m$, $\mathbf{x}_{*}$ is its global minimizer, $\{\mathbf{x}_{k}\}$ has the sufficient decrease property with constant $\beta$, and $m\beta \leq 1$. $f(\mathbf{x}_{T}) - f(\mathbf{x}_{*}) \leq (1 - m\beta)^{T}(f(\mathbf{x}_{0}) - f(\mathbf{x}_{*}))$. In particular, for any $\varepsilon > 0$ and integer $T \geq \frac{1}{m\beta}\log\frac{f(\mathbf{x}_{0}) - f(\mathbf{x}_{*})}{\varepsilon}$, $f(\mathbf{x}_{T}) - f(\mathbf{x}_{*}) \leq \varepsilon$.
 ::: ^sufficient-decrease-strongly-convex-rate
 
-::: note
+::: remark
 The same bound of [[#^sufficient-decrease-strongly-convex-rate|Proposition 6]] holds under the Polyak-Łojasiewicz condition.
 :::
 
 ::: definition:Line-Search Direction Conditions
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, and $\varepsilon, \gamma_1, \gamma_2 > 0$. Assume $f \in \mathcal{C}^1$. $d_k$ satisfies the line-search direction conditions if $\nabla f(x_k) \neq 0$, $d_k \neq 0$, $\varepsilon \leq \frac{-d_k^T\nabla f(x_k)}{\|\nabla f(x_k)\|\|d_k\|}$, and $\gamma_1 \leq \frac{\|d_k\|}{\|\nabla f(x_k)\|} \leq \gamma_2$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$, and $\varepsilon, \gamma_{1}, \gamma_{2} > 0$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$. $\mathbf{p}_{k}$ satisfies the line-search direction conditions if $\nabla f(\mathbf{x}_{k}) \neq 0$, $\mathbf{p}_{k} \neq 0$, $\varepsilon \leq \frac{-\mathbf{p}_{k}^{T} \nabla f(\mathbf{x}_{k})}{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}\lVert \mathbf{p}_{k}\rVert_{2}}$, and $\gamma_{1} \leq \frac{\lVert \mathbf{p}_{k}\rVert_{2}}{\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}} \leq \gamma_{2}$.
 :::
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, and $\alpha > 0$. Assume $f$ is $L$-smooth and $d_k$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_1, \gamma_2$. Set $x_{k + 1} = x_k + \alpha d_k$. $f(x_{k + 1}) \leq f(x_k) - \alpha\left(\varepsilon - \frac{L\alpha\gamma_2}{2}\right)\|\nabla f(x_k)\|\|d_k\|$. If $0 < \alpha < \frac{2\varepsilon}{L\gamma_2}$, then $f(x_{k + 1}) \leq f(x_k) - \alpha\gamma_1\left(\varepsilon - \frac{L\alpha\gamma_2}{2}\right)\|\nabla f(x_k)\|^2.$ The sequence has the sufficient decrease property with constant $\beta = 2\alpha\gamma_1\left(\varepsilon - \frac{L\alpha\gamma_2}{2}\right)$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$, and $\alpha > 0$. Assume $f$ is $L$-smooth and $\mathbf{p}_{k}$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_{1}, \gamma_{2}$. Set $\mathbf{x}_{k + 1} := \mathbf{x}_{k} + \alpha \mathbf{p}_{k}$. $f(\mathbf{x}_{k + 1}) \leq f(\mathbf{x}_{k}) - \alpha(\varepsilon - \frac{L\alpha\gamma_{2}}{2})\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}\lVert \mathbf{p}_{k}\rVert_{2}$. If $0 < \alpha < \frac{2\varepsilon}{L\gamma_{2}}$, then $f(\mathbf{x}_{k + 1}) \leq f(\mathbf{x}_{k}) - \alpha\gamma_{1}(\varepsilon - \frac{L\alpha\gamma_{2}}{2})\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{2}$. The sequence has the sufficient decrease property with constant $\beta = 2\alpha\gamma_{1}(\varepsilon - \frac{L\alpha\gamma_{2}}{2})$.
 :::
 
 ::: definition:Fixed Steplength
-Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x_k, d_k \in \mathbb{R}^n$. Assume $f$ is $L$-smooth and $d_k$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_1, \gamma_2$. Fixed-steplength line search chooses $\alpha_k = \frac{\varepsilon}{L\gamma_2}$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$ and $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$. Assume $f$ is $L$-smooth and $\mathbf{p}_{k}$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_{1}, \gamma_{2}$. Fixed-steplength line search chooses $\alpha_{k} = \frac{\varepsilon}{L\gamma_{2}}$.
 :::
 
 ::: definition:Exact Line Search
-Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x_k, d_k \in \mathbb{R}^n$. Assume the minimum along the ray is attained at a positive steplength. Exact line search chooses $\alpha_k \in \underset{\alpha > 0}{\arg\min}f(x_k + \alpha d_k)$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$ and $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$. Assume the minimum along the ray is attained at a positive steplength. Exact line search chooses $\alpha_{k} \in \underset{\alpha > 0}{\operatorname{argmin}}f(\mathbf{x}_{k} + \alpha \mathbf{p}_{k})$.
 :::
 
 ::: definition:Armijo Line Search
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, $\bar{\alpha} > 0$, $\rho \in (0, 1)$, and $c_1 \in (0, 1)$. Assume $f \in \mathcal{C}^1$ and $\nabla f(x_k)^T d_k < 0$. Armijo line search chooses $\alpha_k$ as the first value in $\bar{\alpha}, \rho\bar{\alpha}, \rho^2\bar{\alpha}, \ldots$ satisfying $f(x_k + \alpha_k d_k) \leq f(x_k) + c_1\alpha_k\nabla f(x_k)^T d_k$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$, $\bar{\alpha} > 0$, $\rho \in (0, 1)$, and $c_{1} \in (0, 1)$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$ and $\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k} < 0$. Armijo line search chooses $\alpha_{k}$ as the first value in $\bar{\alpha}, \rho\bar{\alpha}, \rho^{2}\bar{\alpha}, \ldots$ satisfying $f(\mathbf{x}_{k} + \alpha_{k} \mathbf{p}_{k}) \leq f(\mathbf{x}_{k}) + c_{1}\alpha_{k}\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k}$.
 ::: ^armijo-line-search
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$ and $x_k, d_k \in \mathbb{R}^n$. Assume $f$ is $L$-smooth, $d_k$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_1, \gamma_2$, and $\alpha_k$ is chosen by Armijo line search with parameters $\bar{\alpha}, \rho, c_1$. Set $x_{k + 1} = x_k + \alpha_k d_k$. If $\alpha_k = \bar{\alpha}$, then $f(x_{k + 1}) \leq f(x_k) - c_1\bar{\alpha}\varepsilon\gamma_1\|\nabla f(x_k)\|^2$. Otherwise $f(x_{k + 1}) \leq f(x_k) - \frac{2\rho c_1(1 - c_1)\varepsilon^2}{L}\|\nabla f(x_k)\|^2$. The sequence has the sufficient decrease property with constant $\beta = 2\min\left\{c_1\bar{\alpha}\varepsilon\gamma_1, \frac{2\rho c_1(1 - c_1)\varepsilon^2}{L}\right\}$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$ and $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$. Assume $f$ is $L$-smooth, $\mathbf{p}_{k}$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_{1}, \gamma_{2}$, and $\alpha_{k}$ is chosen by Armijo line search with parameters $\bar{\alpha}, \rho, c_{1}$. Set $\mathbf{x}_{k + 1} := \mathbf{x}_{k} + \alpha_{k} \mathbf{p}_{k}$. If $\alpha_{k} = \bar{\alpha}$, then $f(\mathbf{x}_{k + 1}) \leq f(\mathbf{x}_{k}) - c_{1}\bar{\alpha}\varepsilon\gamma_{1}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{2}$. Otherwise $f(\mathbf{x}_{k + 1}) \leq f(\mathbf{x}_{k}) - \frac{2\rho c_{1}(1 - c_{1})\varepsilon^{2}}{L}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{2}$. The sequence has the sufficient decrease property with constant $\beta = 2\min\{c_{1}\bar{\alpha}\varepsilon\gamma_{1}, \frac{2\rho c_{1}(1 - c_{1})\varepsilon^{2}}{L}\}$.
 :::
 
 ::: definition:Weak Wolfe Conditions
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, $\alpha > 0$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$ and $\nabla f(x_k)^T d_k < 0$. $\alpha$ satisfies the weak Wolfe conditions if $f(x_k + \alpha d_k) \leq f(x_k) + c_1\alpha\nabla f(x_k)^T d_k$ and $\nabla f(x_k + \alpha d_k)^T d_k \geq c_2\nabla f(x_k)^T d_k$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$, $\alpha > 0$, and $0 < c_{1} < c_{2} < 1$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$ and $\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k} < 0$. $\alpha$ satisfies the weak Wolfe conditions if $f(\mathbf{x}_{k} + \alpha \mathbf{p}_{k}) \leq f(\mathbf{x}_{k}) + c_{1}\alpha\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k}$ and $\nabla f(\mathbf{x}_{k} + \alpha \mathbf{p}_{k})^{T} \mathbf{p}_{k} \geq c_{2}\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k}$.
 ::: ^weak-wolfe-conditions
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, and $\alpha_k > 0$. Assume $f$ is $L$-smooth, $d_k$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_1, \gamma_2$, and $\alpha_k$ satisfies the weak Wolfe conditions with constants $c_1, c_2$. Set $x_{k + 1} = x_k + \alpha_k d_k$. $f(x_{k + 1}) \leq f(x_k) - \frac{c_1(1 - c_2)\varepsilon^2}{L}\|\nabla f(x_k)\|^2$. The sequence has the sufficient decrease property with constant $\beta = \frac{2c_1(1 - c_2)\varepsilon^2}{L}$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$, and $\alpha_{k} > 0$. Assume $f$ is $L$-smooth, $\mathbf{p}_{k}$ satisfies the line-search direction conditions with constants $\varepsilon, \gamma_{1}, \gamma_{2}$, and $\alpha_{k}$ satisfies the weak Wolfe conditions with constants $c_{1}, c_{2}$. Set $\mathbf{x}_{k + 1} := \mathbf{x}_{k} + \alpha_{k} \mathbf{p}_{k}$. $f(\mathbf{x}_{k + 1}) \leq f(\mathbf{x}_{k}) - \frac{c_{1}(1 - c_{2})\varepsilon^{2}}{L}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{2}$. The sequence has the sufficient decrease property with constant $\beta = \frac{2c_{1}(1 - c_{2})\varepsilon^{2}}{L}$.
 ::: ^weak-wolfe-decrease
 
 ::: proposition
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$, $\nabla f(x_k)^T d_k < 0$, and $f$ is bounded below along the ray $x_k + \alpha d_k$ for $\alpha > 0$. There exists an open interval in $(0, \infty)$ s.t. every $\alpha$ in it satisfies the weak Wolfe conditions.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$, and $0 < c_{1} < c_{2} < 1$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$, $\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k} < 0$, and $f$ is bounded below along the ray $\mathbf{x}_{k} + \alpha \mathbf{p}_{k}$ for $\alpha > 0$. There exists an open interval in $(0, \infty)$ s.t. every $\alpha$ in it satisfies the weak Wolfe conditions.
 :::
 
 *Proof.*
-Since $f(x_k + \alpha d_k) = f(x_k) + \alpha\nabla f(x_k)^T d_k + o(\alpha)$, $\nabla f(x_k)^T d_k < 0$, and $c_1 < 1$, the first condition holds strictly for small $\alpha > 0$, and since $f$ is bounded below along the ray, it fails for large $\alpha$. Let $\alpha_1 > 0$ be the smallest $\alpha$ with equality in the first condition, so the first condition holds strictly on $(0, \alpha_1)$. The mean value theorem gives $\alpha_2 \in (0, \alpha_1)$ s.t.
+Since $f(\mathbf{x}_{k} + \alpha \mathbf{p}_{k}) = f(\mathbf{x}_{k}) + \alpha\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k} + o(\alpha)$, $\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k} < 0$, and $c_{1} < 1$, the first condition holds strictly for small $\alpha > 0$, and since $f$ is bounded below along the ray, it fails for large $\alpha$. Let $\alpha_{1} > 0$ be the smallest $\alpha$ with equality in the first condition, so the first condition holds strictly on $(0, \alpha_{1})$. The mean value theorem gives $\alpha_{2} \in (0, \alpha_{1})$ s.t.
 $$
-\nabla f(x_k + \alpha_2 d_k)^T d_k = \frac{f(x_k + \alpha_1 d_k) - f(x_k)}{\alpha_1} = c_1\nabla f(x_k)^T d_k > c_2\nabla f(x_k)^T d_k.
+\nabla f(\mathbf{x}_{k} + \alpha_{2} \mathbf{p}_{k})^{T} \mathbf{p}_{k} = \frac{f(\mathbf{x}_{k} + \alpha_{1} \mathbf{p}_{k}) - f(\mathbf{x}_{k})}{\alpha_{1}} = c_{1}\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k} > c_{2}\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k}.
 $$
-By continuity of $\nabla f$, both conditions hold on an open interval around $\alpha_2$.
+By continuity of $\nabla f$, both conditions hold on an open interval around $\alpha_{2}$.
 
 ::: definition:Strong Wolfe Conditions
-Let $f : \mathbb{R}^n \to \mathbb{R}$, $x_k, d_k \in \mathbb{R}^n$, $\alpha > 0$, and $0 < c_1 < c_2 < 1$. Assume $f \in \mathcal{C}^1$ and $\nabla f(x_k)^T d_k < 0$. $\alpha$ satisfies the strong Wolfe conditions if $f(x_k + \alpha d_k) \leq f(x_k) + c_1\alpha\nabla f(x_k)^T d_k$ and $|\nabla f(x_k + \alpha d_k)^T d_k| \leq c_2|\nabla f(x_k)^T d_k|$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{k}, \mathbf{p}_{k} \in \mathbb{R}^{n}$, $\alpha > 0$, and $0 < c_{1} < c_{2} < 1$. Assume $f \in \mathcal{C}^{1}(\mathbb{R}^{n}, \mathbb{R})$ and $\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k} < 0$. $\alpha$ satisfies the strong Wolfe conditions if $f(\mathbf{x}_{k} + \alpha \mathbf{p}_{k}) \leq f(\mathbf{x}_{k}) + c_{1}\alpha\nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k}$ and $\lvert \nabla f(\mathbf{x}_{k} + \alpha \mathbf{p}_{k})^{T} \mathbf{p}_{k}\rvert \leq c_{2}\lvert \nabla f(\mathbf{x}_{k})^{T} \mathbf{p}_{k}\rvert$.
 ::: ^strong-wolfe-conditions
 
-::: note
-A steplength satisfying the strong Wolfe conditions also satisfies the weak Wolfe conditions with the same constants, so [[#^weak-wolfe-decrease|Proposition 14]] gives the same sufficient decrease property with constant $\beta = \frac{2c_1(1 - c_2)\varepsilon^2}{L}$.
+::: remark
+A steplength satisfying the strong Wolfe conditions also satisfies the weak Wolfe conditions with the same constants, so [[#^weak-wolfe-decrease|Proposition 14]] gives the same sufficient decrease property with constant $\beta = \frac{2c_{1}(1 - c_{2})\varepsilon^{2}}{L}$.
 :::
