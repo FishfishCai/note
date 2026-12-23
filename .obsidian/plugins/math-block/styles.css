@@ -1,6 +1,7 @@
 .math-block-container {
   margin: 0.4em 0;
   color: var(--text-normal);
+  font-size: 1em;
   line-height: 1.55;
 }
 
