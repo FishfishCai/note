@@ -40,7 +40,7 @@ For a measurable map into a topological space, this $\sigma$-algebra contains al
 :::
 
 ::: proposition
-Let $(X, \mathcal{M})$ be a measurable space and $f : X \to \bar{\mathbb{R}}$. If $f^{-1}((\alpha, \infty]) \in \mathcal{M}$ for any $\alpha \in \mathbb{R}$, then $f$ is measurable with respect to the Borel $\sigma$-algebra of the extended real line.
+Let $(X, \mathcal{M})$ be a measurable space and $f : X \to \bar{\mathbb{R}}$. If for any $\alpha \in \mathbb{R}$, $f^{-1}((\alpha, \infty]) \in \mathcal{M}$, then $f$ is measurable with respect to the Borel $\sigma$-algebra of the extended real line.
 :::
 
 ::: remark
@@ -172,11 +172,11 @@ Let $(X, \mathcal{M}, \mu)$ be a measure space, $f : X \to [0, \infty]$ be measu
 :::
 
 ::: proposition
-Let $(X, \mathcal{M}, \mu)$ be a measure space and $f \in L^{1}(\mu)$. If $\int_{E} f d\mu = 0$ for any $E \in \mathcal{M}$, then $f = 0$ a.e. on $X$.
+Let $(X, \mathcal{M}, \mu)$ be a measure space and $f \in L^{1}(\mu)$. If for any $E \in \mathcal{M}$, $\int_{E} f d\mu = 0$, then $f = 0$ a.e. on $X$.
 :::
 
 ::: proposition
-Let $(X, \mathcal{M}, \mu)$ be a measure space, $f \in L^{1}(\mu)$, and $S \subseteq \mathbb{C}$ be closed. Assume $\mu(X) < \infty$. Set $A_{E}(f) := \frac{1}{\mu(E)}\int_{E} f d\mu$ for measurable $E$ with $\mu(E) > 0$. If $A_{E}(f) \in S$ for every such $E$, then $f(x) \in S$ for almost every $x \in X$.
+Let $(X, \mathcal{M}, \mu)$ be a measure space, $f \in L^{1}(\mu)$, and $S \subseteq \mathbb{C}$ be closed. Assume $\mu(X) < \infty$. Set $A_{E}(f) := \frac{1}{\mu(E)}\int_{E} f d\mu$ for measurable $E$ with $\mu(E) > 0$. If for any such $E$, $A_{E}(f) \in S$, then $f(x) \in S$ for almost every $x \in X$.
 :::
 
 ::: theorem:First Borel–Cantelli Lemma

@@ -42,7 +42,7 @@ Let $Q \subseteq \mathcal{E}$. If $Q$ is convex, then $\operatorname{aff}(\opera
 :::
 
 ::: theorem:Accessibility
-Let $Q \subseteq \mathcal{E}$. If $Q$ is convex, then $(1 - t) \mathbf{x} + t \mathbf{y} \in \operatorname{ri} Q$ for any $\mathbf{x} \in \operatorname{ri} Q$, $\mathbf{y} \in \operatorname{cl} Q$, and $t \in [0, 1)$.
+Let $Q \subseteq \mathcal{E}$. If $Q$ is convex, then for any $\mathbf{x} \in \operatorname{ri} Q$, $\mathbf{y} \in \operatorname{cl} Q$, and $t \in [0, 1)$, $(1 - t) \mathbf{x} + t \mathbf{y} \in \operatorname{ri} Q$.
 :::
 
 ::: corollary

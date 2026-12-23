@@ -55,7 +55,7 @@ Let $\mathbf{Q} \in \mathbb{R}^{n, n}$. $\mathbf{Q}$ is an orthogonal matrix iff
 ::: ^orthogonal-norm-preservation
 
 ::: proposition
-Let $\mathbf{Q} \in \mathbb{R}^{n, n}$. If $\mathbf{Q}$ is an orthogonal matrix, then $\lVert \mathbf{Q} \mathbf{x} - \mathbf{Q} \mathbf{y}\rVert_{2} = \lVert \mathbf{x} - \mathbf{y}\rVert_{2}$ for any $\mathbf{x}, \mathbf{y} \in \mathbb{R}^{n}$.
+Let $\mathbf{Q} \in \mathbb{R}^{n, n}$. If $\mathbf{Q}$ is an orthogonal matrix, then for any $\mathbf{x}, \mathbf{y} \in \mathbb{R}^{n}$, $\lVert \mathbf{Q} \mathbf{x} - \mathbf{Q} \mathbf{y}\rVert_{2} = \lVert \mathbf{x} - \mathbf{y}\rVert_{2}$.
 ::: ^orthogonal-distance-preservation
 
 ::: proposition

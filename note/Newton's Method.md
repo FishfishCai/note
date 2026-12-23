@@ -3,7 +3,7 @@ Let $f : \mathbb{R}^{n} \to \mathbb{R}$ and $\mathbf{x}_{0} \in \mathbb{R}^{n}$.
 ::: ^newtons-method
 
 ::: theorem:Local Quadratic Convergence of Newton's Method
-Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathbb{R}^{n}$. Assume $f \in \mathcal{C}^{2}(\mathbb{R}^{n}, \mathbb{R})$, its Hessian is Lipschitz continuous with constant $L$, $\nabla f(\mathbf{x}_{*}) = 0$, and $\nabla^{2} f(\mathbf{x}_{*}) \succeq m \mathbf{I}$. Set $\{\mathbf{x}_{k}\}$ as the iterates of Newton's method. If $\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2} \leq \frac{m}{2L}$, then $\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{*}\rVert_{2} \leq \frac{L}{m}\lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2}^{2}$ and $\lVert \nabla f(\mathbf{x}_{k + 1})\rVert_{2} \leq \frac{2L}{m^{2}}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{2}$ for any integer $k \geq 0$.
+Let $f : \mathbb{R}^{n} \to \mathbb{R}$, $\mathbf{x}_{*}, \mathbf{x}_{0} \in \mathbb{R}^{n}$. Assume $f \in \mathcal{C}^{2}(\mathbb{R}^{n}, \mathbb{R})$, its Hessian is Lipschitz continuous with constant $L$, $\nabla f(\mathbf{x}_{*}) = 0$, and $\nabla^{2} f(\mathbf{x}_{*}) \succeq m \mathbf{I}$. Set $\{\mathbf{x}_{k}\}$ as the iterates of Newton's method. If $\lVert \mathbf{x}_{0} - \mathbf{x}_{*}\rVert_{2} \leq \frac{m}{2L}$, then for any integer $k \geq 0$, $\lVert \mathbf{x}_{k + 1} - \mathbf{x}_{*}\rVert_{2} \leq \frac{L}{m}\lVert \mathbf{x}_{k} - \mathbf{x}_{*}\rVert_{2}^{2}$ and $\lVert \nabla f(\mathbf{x}_{k + 1})\rVert_{2} \leq \frac{2L}{m^{2}}\lVert \nabla f(\mathbf{x}_{k})\rVert_{2}^{2}$.
 :::
 
 *Proof.*

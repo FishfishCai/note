@@ -7,7 +7,7 @@ Let $Q \subseteq \mathcal{E}$. Assume $Q$ is nonempty. For any $\mathbf{y}, \mat
 ::: ^distance-lipschitz
 
 ::: proposition
-Let $Q \subseteq \mathcal{E}$. If $Q$ is nonempty and closed, then $\operatorname{proj}_{Q}(\mathbf{y}) \neq \emptyset$ for any $\mathbf{y} \in \mathcal{E}$.
+Let $Q \subseteq \mathcal{E}$. If $Q$ is nonempty and closed, then for any $\mathbf{y} \in \mathcal{E}$, $\operatorname{proj}_{Q}(\mathbf{y}) \neq \emptyset$.
 ::: ^projection-existence
 
 *Proof.*
