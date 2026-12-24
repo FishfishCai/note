@@ -2,14 +2,13 @@
 
 Public Obsidian notes written by Wenxi Cai.
 
-An Obsidian vault of mathematics notes on analysis, topology, linear algebra, and optimization, with the textbooks they follow, papers and web articles on AI and its theory, shared training code, and personal tool configurations.
+An Obsidian vault of mathematics notes on analysis, topology, linear algebra, and optimization, with the textbooks they follow, papers and web articles on AI and its theory, and shared training code.
 
 ## Repository structure
 
 ```
 library/    papers and saved web articles on AI and its theory, in one flat folder
 note/       mathematics notes, one file per topic
-setting/    configurations for Latex Suite, SSH, VPN, and VS Code
 textbook/   textbooks the notes follow
 .obsidian/  vault settings, Catppuccin theme, and plugins
 ```
@@ -28,6 +27,5 @@ Clone the repository and open the folder as a vault in Obsidian. The theme, plug
 - Editor Width Slider: adjust the editor line width with a slider.
 - File Explorer Note Count: show the number of notes in each folder of the file explorer.
 - Lapel: mark heading levels in the editor gutter.
-- Latex Suite: snippets and shortcuts for fast LaTeX input; the snippets used here are in `setting/latexSuite.md`.
 - Live Background: video wallpaper behind the workspace.
 - Style Settings: adjust theme and plugin CSS variables from a settings panel.
