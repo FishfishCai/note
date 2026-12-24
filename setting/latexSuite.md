@@ -3,7 +3,7 @@
 [
     // blocks
 	{trigger: "beg", replacement: "\\begin{$0}\n$1\n\\end{$0}", options: "mA"},
-	{trigger: "align", replacement: "\\begin{align}\n$0\n\\end{align}", options: "mA"},
+	{trigger: "align", replacement: "\\begin{aligned}\n$0\n\\end{aligned}", options: "mA"},
 	{trigger: "cases", replacement: "\\begin{cases}\n$0\n\\end{cases}", options: "mA"},
 	{trigger: "array", replacement: "\\begin{array}\n$0\n\\end{array}", options: "mA"},
 	{trigger: "matrix", replacement: "\\begin{matrix}\n$0\n\\end{matrix}", options: "MA"},
@@ -53,8 +53,8 @@
     {trigger: "^", replacement: "^{$0}", options: "mA"},
 
     // brackets
-	{trigger: "mod", replacement: "|$0|$1", options: "mA"},
-	{trigger: "norm", replacement: "\\|$0\\|", options: "mA"},
+	{trigger: "mod", replacement: "\\lvert $0\\rvert$1", options: "mA"},
+	{trigger: "norm", replacement: "\\lVert $0\\rVert", options: "mA"},
 	{trigger: "ceil", replacement: "\\lceil$0\\rceil", options: "mA"},
 	{trigger: "floor", replacement: "\\lfloor$0\\rfloor", options: "mA"},
 	{trigger: "(", replacement: "(${VISUAL})", options: "mA"},
@@ -79,7 +79,7 @@
 	{trigger: "===", replacement: "\\equiv", options: "mA"},
     {trigger: "!=", replacement: "\\neq", options: "mA"},
 	{trigger: ">=", replacement: "\\geq", options: "mA"},
-	{trigger: "<=", replacement: "\\leqslant", options: "mA"},
+	{trigger: "<=", replacement: "\\leq", options: "mA"},
 	{trigger: ">>", replacement: "\\gg", options: "mA"},
 	{trigger: "<<", replacement: "\\ll", options: "mA"},
 	{trigger: "sim", replacement: "\\sim", options: "mA"},
@@ -123,18 +123,18 @@
     // linear
 	{trigger: "ip", replacement: "\\langle $0 \\rangle", options: "m"},
 	{trigger: "invs", replacement: "^{-1}", options: "m"},
-	{trigger: "tran", replacement: "^{\\top}", options: "m"},
-	{trigger: "tr", replacement: "\\mathrm{Tr}($0)", options: "m"},
+	{trigger: "tran", replacement: "^{T}", options: "m"},
+	{trigger: "tr", replacement: "\\operatorname{tr}($0)", options: "m"},
     {trigger: "det", replacement: "\\det($0)", options: "m"},
-    {trigger: "span", replacement: "\\text{span}($0)", options: "m"},
-    {trigger: "range", replacement: "\\mathrm{range}($0)", options: "m"},
-    {trigger: "nll", replacement: "\\mathrm{null}($0)", options: "m"},
-    {trigger: "rank", replacement: "\\mathrm{rank}($0)", options: "m"},
+    {trigger: "span", replacement: "\\operatorname{span}($0)", options: "m"},
+    {trigger: "range", replacement: "\\operatorname{range}($0)", options: "m"},
+    {trigger: "nll", replacement: "\\operatorname{null}($0)", options: "m"},
+    {trigger: "rank", replacement: "\\operatorname{rank}($0)", options: "m"},
 
     // complex
 	{trigger: "conj", replacement: "^{*}", options: "m"},
-	{trigger: "re", replacement: "\\mathrm{Re}", options: "mA"},
-	{trigger: "im", replacement: "\\mathrm{Im}", options: "m"},
+	{trigger: "re", replacement: "\\operatorname{Re}", options: "mA"},
+	{trigger: "im", replacement: "\\operatorname{Im}", options: "m"},
 
     // number
 	{trigger: "CC", replacement: "\\mathbb{C}", options: "mA"},
