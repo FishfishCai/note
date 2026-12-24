@@ -2,9 +2,5 @@
 .obsidian/workspace.json
 .obsidian/graph.json
 
-# ai
-.agents/
-.claude/
-
 # system
 .DS_Store
